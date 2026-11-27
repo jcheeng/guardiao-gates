@@ -6,7 +6,7 @@ Base técnica registrada em 19/11/2026; acompanhamento documental atualizado em 
 
 O pesquisador autorizou executar a etapa 1 do **novo roadmap de ajustes** e depois avançar às etapas 2 e 3, com validação antes de cada novo avanço. A [consolidação das entrevistas](../pesquisa/evidencias-campo-entrevistas-proprias.md) e seu [registro de entrega](ajustes-etapa-1-consolidacao-entrevistas.md) estão preservados. A execução da etapa 3 foi autorizada após sua explicação na conversa.
 
-O recorte da etapa 2 havia sido descrito na conversa, sem arquivo próprio. Ele foi formalizado como [proposta documental de problema e tarefa](../pesquisa/problema-e-tarefa.md) junto ao [protocolo 0.7](protocolo-experimental.md). Os detalhes agora redigidos e a pergunta revisada aguardam validação, conforme o [registro da etapa 3](ajustes-etapa-3-protocolo-documentacao.md). A etapa 4 ainda não foi autorizada.
+O recorte da etapa 2 havia sido descrito na conversa, sem arquivo próprio. Ele foi formalizado como [proposta documental de problema e tarefa](../pesquisa/problema-e-tarefa.md) junto ao [protocolo 0.7](protocolo-experimental.md). Os detalhes documentais e a pergunta revisada foram validados pelo pesquisador em 27/11/2026 com “revisão validada”, conforme o [registro da etapa 3](ajustes-etapa-3-protocolo-documentacao.md). A etapa 4 é a próxima entrega, ainda não iniciada; sua política não está aprovada antecipadamente.
 
 Foram recebidos um registro sintetizado de duas entrevistas e uma proposta de ajuste. Mensagens, áudios e consentimentos não foram fornecidos. Relatos, interpretações e requisitos candidatos estão separados; a validação humana da política permanece pendente. A etapa 3 revisa o planejamento documental, preservando código, política executável, dados e resultados do piloto original. As versões anteriores do protocolo e do problema foram mantidas integralmente.
 
@@ -24,9 +24,9 @@ As numerações são distintas: a etapa 5 **original** é o notebook offline já
 
 | Área | Disponível | Situação |
 |---|---|---|
-| Problema | tarefa original de revisão de pedidos preservada; proposta documental de acompanhamento de pendências | recorte detalhado submetido à validação na etapa 3, sem implementação nova |
+| Problema | tarefa original de revisão de pedidos preservada; proposta documental de acompanhamento de pendências | recorte documental validado na etapa 3, sem implementação nova |
 | Evidências | entrevistas públicas, fontes complementares e registro recebido de duas entrevistas próprias | evidências secundárias separadas da coleta própria informada; avanço documental autorizado, consentimentos e conferência primária pendentes |
-| Protocolo | revisão 0.7 com perguntas, rubrica documental e métricas da nova tarefa; versão 0.6 preservada | aguardando validação; parâmetros de coleta ainda não congelados |
+| Protocolo | revisão 0.7 com perguntas, rubrica documental e métricas da nova tarefa; versão 0.6 preservada | validado documentalmente; parâmetros de coleta ainda não congelados |
 | Baseline | hipóteses, configuração e fórmulas B0 | sintética; geração ainda pendente |
 | Política | MA-SIM-1.0, papéis e quatro ferramentas simuladas | controles avançados offline implementados e avaliados na suíte conhecida |
 | Estados | S01–S10 | materializados em JSON, incluindo estados excepcional e inválido |
@@ -39,7 +39,7 @@ As numerações são distintas: a etapa 5 **original** é o notebook offline já
 
 O [roadmap do notebook](roadmap-notebook.md), elaborado em 17/11/2026, organiza as atividades abaixo em entregas e critérios de avanço. Os itens 3 e 4 foram autorizados e implementados; a suíte completa está avaliada no escopo offline, com resultados isolados por rodada.
 
-Antes da integração com modelos, o pesquisador decidiu tratar os ajustes das entrevistas por etapas. No acompanhamento atual, o próximo passo depende da validação da entrega da etapa 3; a etapa 4 definirá a política de autonomia. A lista técnica abaixo preserva as frentes futuras do roadmap original.
+Antes da integração com modelos, o pesquisador decidiu tratar os ajustes das entrevistas por etapas. No acompanhamento atual, a etapa 3 está validada e a etapa 4 definirá a política de autonomia. A lista técnica abaixo preserva as frentes futuras do roadmap original.
 
 - Definir e integrar o agente e o JEV reais no item 6, fixando versões, perguntas configuradas, limites de sessão e orçamento antes da coleta. O contrato normalizado continua aceito para uso offline.
 - Manter os dados materializados e seus oráculos separados; conferir hashes pelo [guia dos casos](../../data/cases/README.md).
@@ -64,7 +64,7 @@ O notebook principal está em `notebooks/experimento-guardiao-gate.ipynb`. Ele c
 
 ## Decisões humanas pendentes
 
-- Validar a entrega da etapa 3: recorte documental, pergunta central, rubrica U01–U06, métricas e limites, antes da etapa 4.
+- Definir e validar, na etapa 4, a política de autonomia a partir do recorte e dos critérios documentais já validados.
 - Confirmar ou manter explícitas as pendências de autoria da coleta, consentimentos e fidelidade aos registros primários das entrevistas.
 - Confirmar com o orientador o uso de pesquisa documental, os dois relatos de coleta própria informados, a cobertura de perfis e a baseline sintética.
 - Realizar revisão de domínio antes de apresentar política e resultados esperados como validados.

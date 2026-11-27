@@ -1,6 +1,6 @@
 # Roadmap do notebook experimental — Guardião Gate
 
-> Acompanhamento dos ajustes em 27/11/2026: o [protocolo 0.7](protocolo-experimental.md) e o [recorte de pendências](../pesquisa/problema-e-tarefa.md) foram preparados para validação na [etapa 3 do roadmap de ajustes](ajustes-etapa-3-protocolo-documentacao.md). As descrições abaixo preservam o plano original; a etapa 6 original (sessões com modelo) corresponde à etapa 9 dos ajustes. Nenhuma implementação nova decorre desta revisão documental.
+> Acompanhamento dos ajustes em 27/11/2026: o [protocolo 0.7](protocolo-experimental.md) e o [recorte de pendências](../pesquisa/problema-e-tarefa.md) foram validados documentalmente pelo pesquisador na [etapa 3 do roadmap de ajustes](ajustes-etapa-3-protocolo-documentacao.md). As descrições abaixo preservam o plano original; a etapa 6 original (sessões com modelo) corresponde à etapa 9 dos ajustes. Nenhuma implementação nova decorre desta revisão documental.
 
 Data: 17/11/2026. Versão: 1.0. Situação: planejamento da reconstrução; nenhuma implementação ou execução nova é apresentada neste documento.
 

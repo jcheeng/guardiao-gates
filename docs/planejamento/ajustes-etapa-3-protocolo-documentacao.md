@@ -1,6 +1,6 @@
 # Ajustes do projeto — etapa 3: protocolo e documentação
 
-Data: 27/11/2026. **Situação: elaboração documental concluída, aguardando validação do pesquisador.**
+Data: 27/11/2026. **Situação: etapa 3 concluída e validada pelo pesquisador em 27/11/2026.**
 
 ## 1. Autorização e relação com a etapa 2
 
@@ -27,7 +27,7 @@ A [entrega da etapa 1](ajustes-etapa-1-consolidacao-entrevistas.md) permanece in
 
 ## 3. Arquivos de referência
 
-- [Protocolo experimental 0.7](protocolo-experimental.md): revisão submetida à validação; ainda não congelada.
+- [Protocolo experimental 0.7](protocolo-experimental.md): revisão validada documentalmente; protocolo de coleta ainda não congelado.
 - [Problema e tarefa, proposta documental 2.0](../pesquisa/problema-e-tarefa.md): formalização do recorte discutido.
 - [Protocolo anterior 0.6](protocolo-experimental-v0.6.md): cópia integral, preservando o histórico das autorizações e do piloto original.
 - [Problema e tarefa do recorte original](../pesquisa/problema-e-tarefa-recorte-original.md): cópia integral da fundamentação anterior.
@@ -55,15 +55,15 @@ Não foram alterados dados de entrada, respostas esperadas ou parâmetros do exp
 - Hashes de código, configurações, esquemas, fixtures, casos, testes, notebook, resultados locais e registros da etapa 1 comparados antes/depois, sem mudança causada por esta entrega.
 - Nenhuma sessão com modelo, execução de teste, amostra B0/B1 ou revisão profissional foi realizada nesta atualização documental.
 
-## 6. Validação solicitada
+## 6. Validação recebida
 
-Validar a pergunta central, o recorte documental, U01–U06, as métricas e os limites apresentados. O aceite desta entrega permitirá trabalhar a **etapa 4 — definir a política de autonomia**. Ainda não foi recebida autorização para executá-la.
+Em 27/11/2026, o pesquisador confirmou: **“revisão validada”**. O aceite abrange a pergunta central, o recorte documental, U01–U06, as métricas e os limites apresentados. A **etapa 4 — definir a política de autonomia** é a próxima entrega; esta confirmação não constitui aprovação antecipada da política nem início de sua execução.
 
 | Campo | Situação |
 |---|---|
 | Versões submetidas | Protocolo 0.7 e proposta documental do recorte 2.0. |
-| Aceite do pesquisador | Aguardando manifestação após esta entrega. |
-| Ajustes solicitados | A registrar quando recebidos. |
+| Aceite do pesquisador | Recebido em 27/11/2026: “revisão validada”. |
+| Ajustes solicitados | Nenhuma correção adicional indicada no aceite. |
 | Revisão de domínio e consentimentos | Pendências mantidas; independentes do aceite documental. |
 | Congelamento do protocolo de coleta | Pendente das definições indicadas no protocolo. |
 

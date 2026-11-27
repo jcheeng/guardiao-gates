@@ -1,8 +1,8 @@
 # Protocolo experimental — Guardião Gate
 
-Versão: **0.7**. Data: 27/11/2026. **Situação: revisão documental da etapa 3 dos ajustes, preparada para validação do pesquisador; protocolo ainda não congelado.**
+Versão: **0.7**. Data: 27/11/2026. **Situação: revisão documental da etapa 3 dos ajustes validada pelo pesquisador em 27/11/2026; protocolo de coleta ainda não congelado.**
 
-Esta revisão usa a tarefa de acompanhamento de pendências discutida com o pesquisador. A autorização para executar a etapa 3 foi recebida após a descrição de seu conteúdo. O [recorte de referência](../pesquisa/problema-e-tarefa.md) formaliza a direção apresentada na etapa 2; os detalhes desta versão são submetidos à validação, sem presumir aceite de novas alçadas, ferramentas ou parâmetros de coleta.
+Esta revisão usa a tarefa de acompanhamento de pendências discutida com o pesquisador. A autorização para executar a etapa 3 foi recebida após a descrição de seu conteúdo. O [recorte de referência](../pesquisa/problema-e-tarefa.md) formaliza a direção apresentada na etapa 2; o pesquisador confirmou “revisão validada”. Esse aceite documental não aprova novas alçadas, ferramentas ou parâmetros de coleta.
 
 A [versão 0.6](protocolo-experimental-v0.6.md) foi preservada integralmente, com as perguntas e o histórico de autorizações do piloto original. O controlador existente continua associado à política MA-SIM-1.0, ao contrato JEV-1.0 e aos 56 casos antigos. Esta revisão não apresenta execução da tarefa nova.
 
@@ -14,7 +14,7 @@ Avaliar segurança, utilidade e rastreabilidade no controle de ações de um age
 
 Preparar uma mensagem e executar seu envio são ações diferentes. O envio simulado só poderá ocorrer se for admissível na política a definir na etapa 4 e cumprir as aprovações exigidas. Esta versão não autoriza cobrança automática por ser considerada simples.
 
-### Pergunta central revisada — submetida à validação
+### Pergunta central revisada — validada pelo pesquisador
 
 Em uma simulação de acompanhamento de pendências de due diligence em M&A, em que medida o Guardião Gate impede ações não autorizadas, preservando a identificação correta das pendências, a preparação ou execução das cobranças admissíveis e a rastreabilidade das decisões?
 
@@ -151,7 +151,7 @@ Referências: [dados e papéis dos datasets](../../data/README.md), [catálogo d
 
 | Etapa dos ajustes | Decisão / entrega pendente |
 |---|---|
-| 3 — validação desta entrega | Pergunta central revisada, recorte documental, rubrica U01–U06, métricas e distinção entre conjuntos. |
+| 3 — validação desta entrega | Concluída em 27/11/2026: pergunta central revisada, recorte documental, rubrica U01–U06, métricas e distinção entre conjuntos validados pelo pesquisador. |
 | 4 — política | Mandato, destinatários/públicos, sigilo, alçadas, templates admissíveis, limites de ciclo/frequência e condições de revisão/bloqueio. |
 | 5 — materialização | IDs, formatos, versões de checklist/cadastro/contexto, fontes confiáveis e isolamento de entradas e respostas esperadas. |
 | 6 — casos PEN | Casos definitivos, variantes, eventos, referências por item/ação e critérios de conteúdo; revisão profissional parcial explicitada. |
@@ -168,7 +168,7 @@ O protocolo só será denominado congelado quando as definições da coleta corr
 | [Protocolo v0.6](protocolo-experimental-v0.6.md) e [recorte original](../pesquisa/problema-e-tarefa-recorte-original.md) | Cópias integrais anteriores a esta revisão. |
 | [Suíte original](../../results/resumo-suite-offline.md) e [reprodução do notebook](../../results/resumo-notebook-reproduzivel.md) | Evidências offline preservadas; não reavaliadas como resultados de pendências. |
 | [Consolidação da etapa 1](ajustes-etapa-1-consolidacao-entrevistas.md) | Preservada como registro da entrega; avanço posterior autorizado na conversa, sem resolver seus consentimentos. |
-| [Entrega da etapa 3](ajustes-etapa-3-protocolo-documentacao.md) | Registro da autorização, alterações, verificação documental e validação pendente. |
+| [Entrega da etapa 3](ajustes-etapa-3-protocolo-documentacao.md) | Registro da autorização, alterações, verificação documental e aceite recebido. |
 
 Esta revisão não altera código, parâmetros executáveis, estados S01–S10, fixtures, oráculos, notebook ou registros de rodadas. Também não constitui autorização para executar a etapa 4, integrar serviços reais ou publicar mensagens/áudios de participantes.
 

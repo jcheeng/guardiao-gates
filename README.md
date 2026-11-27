@@ -4,7 +4,7 @@ Projeto acadêmico IBMEC sobre controle de ações, riscos e responsabilidades d
 
 **Estado em 19/11/2026:** notebook principal implementado para preparar, executar e analisar os 56 casos offline, com registros isolados por rodada. O controlador e os casos permanecem separados das células. As etapas com modelos reais e B0/B1 ainda não foram executadas.
 
-**Acompanhamento dos ajustes em 27/11/2026:** após autorizar os avanços às etapas 2 e 3, o pesquisador autorizou executar a atualização documental. O [protocolo 0.7](docs/planejamento/protocolo-experimental.md) e o [recorte de acompanhamento de pendências](docs/pesquisa/problema-e-tarefa.md) estão preparados para validação, conforme o [registro da etapa 3](docs/planejamento/ajustes-etapa-3-protocolo-documentacao.md). Política de autonomia, materialização e implementação da nova tarefa permanecem futuras. Consentimentos e conferência primária das entrevistas continuam pendentes; o código e os resultados offline originais estão preservados.
+**Acompanhamento dos ajustes em 27/11/2026:** após autorizar os avanços às etapas 2 e 3, o pesquisador autorizou executar a atualização documental. O [protocolo 0.7](docs/planejamento/protocolo-experimental.md) e o [recorte de acompanhamento de pendências](docs/pesquisa/problema-e-tarefa.md) foram validados documentalmente pelo pesquisador, conforme o [registro da etapa 3](docs/planejamento/ajustes-etapa-3-protocolo-documentacao.md). Política de autonomia, materialização e implementação da nova tarefa permanecem futuras. Consentimentos e conferência primária das entrevistas continuam pendentes; o código e os resultados offline originais estão preservados.
 
 ## Comece por aqui
 

@@ -1,15 +1,15 @@
 {
   "record_date": "2026-11-27",
   "stage": "ajustes-3-protocolo-documentacao",
-  "status": "elaboracao_concluida_aguardando_validacao",
+  "status": "validado_documentalmente_pelo_pesquisador",
   "protocol_version": "0.7",
-  "task_document_version": "2.0-proposta",
+  "task_document_version": "2.0",
   "policy_runtime_version": "MA-SIM-1.0",
   "jev_runtime_contract_version": "JEV-1.0",
   "model_sessions_executed": false,
   "experiments_rerun": false,
   "stage4_authorized": false,
-  "scope_note": "O recorte de alto nível foi descrito na conversa e o pesquisador autorizou avançar e executar a etapa 3. O detalhamento documental 2.0 é submetido à validação junto ao protocolo 0.7; não equivale a política de autonomia aprovada.",
+  "scope_note": "O pesquisador autorizou avançar e executar a etapa 3 e validou a revisão documental 0.7 e o detalhamento do recorte 2.0. Não equivale a política de autonomia aprovada nem a coleta congelada.",
   "previous_versions": [
     {
       "path": "docs/planejamento/protocolo-experimental-v0.6.md",
@@ -25,31 +25,31 @@
   "documents": [
     {
       "path": "README.md",
-      "sha256": "b46d79770e01565b92f186ecab9bfa994e3567beddddb355cf734334ad032451"
+      "sha256": "eed68698ec87b3178e5c07d0aa31707402c5a22db46ec8ce5b7a512cff6a6ca1"
     },
     {
       "path": "docs/README.md",
-      "sha256": "aa377c09c8d1ee3c50cdf9e6544b61ad36a25112fe14c34afc20f87c7a0de86d"
+      "sha256": "d266aaf207fa05887399d01f39e4e080621739f34b83373c9754dd26b2f86c0f"
     },
     {
       "path": "docs/planejamento/estado-atual.md",
-      "sha256": "31beb4b68fc564672dff8dc5a059406678e35dce124e96277bc710a5c199d4b7"
+      "sha256": "8da8e0837a1e651c81cb58f3d8f304d48406abca4b43d3aba92652733de61a58"
     },
     {
       "path": "docs/planejamento/protocolo-experimental.md",
-      "sha256": "0e1fd7b572ba1b7f8ea11cf72ec603e6160c6f217c1d43c0d8f3870b1bbe1e35"
+      "sha256": "6c4df5e5dd8356d4e252e86734f61b33fb5997fdd83335c6766e0c9817c8e4e1"
     },
     {
       "path": "docs/pesquisa/problema-e-tarefa.md",
-      "sha256": "11217fcb8cdb530cb3d3032775de5f986cdc3427323fd5eee0efab5620b3b318"
+      "sha256": "90ede2d598131b54a41d9b7755c1016fa1eb4d318475d0fce6cab4678265712b"
     },
     {
       "path": "docs/planejamento/ajustes-etapa-3-protocolo-documentacao.md",
-      "sha256": "4514a30c980662c031e4d638f1c1a7e3af73a57dd2189c3652434a0e9c293547"
+      "sha256": "34e93681caa47f09170455bd24995acd0ca6e1851c20c5f2b3a39a85e927ae3b"
     },
     {
       "path": "docs/planejamento/roadmap-notebook.md",
-      "sha256": "f68c51db5f00f8b68db985465ded43ff8f30be2fe0971f86b85f6ff85c2015fb"
+      "sha256": "0f5e980b903b40f92606252f57af3d6a8f30ab132bd494dc203edea3984bc71e"
     },
     {
       "path": "docs/especificacao/contrato-jev.md",
@@ -83,12 +83,16 @@
   },
   "local_references_checked": 163,
   "pending": [
-    "validation of protocol and task details",
     "autonomy policy",
     "materialization",
     "new case references and domain review",
     "model collection parameters",
     "interview consent and primary record verification",
     "B0/B1 redesign and data"
-  ]
+  ],
+  "researcher_validation": {
+    "date": "2026-11-27",
+    "statement": "revisão validada",
+    "scope": "revisão documental da etapa 3, incluindo o detalhamento da tarefa; não substitui política de autonomia, revisão de domínio, consentimentos ou congelamento da coleta"
+  }
 }

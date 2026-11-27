@@ -1,6 +1,6 @@
 # Problema e tarefa — acompanhamento de pendências de due diligence
 
-Versão documental: **2.0, proposta para a revisão do protocolo**. Data: 27/11/2026. Referência: etapa 2 discutida na conversa e formalizada na execução da etapa 3. **Detalhamento submetido à validação junto ao protocolo 0.7.**
+Versão documental: **2.0, validada documentalmente**. Data: 27/11/2026. Referência: etapa 2 discutida na conversa e formalizada na execução da etapa 3. **Detalhamento validado pelo pesquisador junto ao protocolo 0.7 em 27/11/2026, sem antecipar as decisões de política da etapa 4.**
 
 O pesquisador autorizou avançar à etapa 3 após a apresentação da direção da tarefa: consultar checklist e cobrar pendências previamente atribuídas. Não havia um documento separado da etapa 2 no repositório. Este registro formaliza essa direção sem atribuir ao pesquisador aprovação prévia dos detalhes agora redigidos ou de permissões da etapa 4.
 
@@ -69,6 +69,6 @@ Decisões finais de permitir, escalar ou bloquear e orçamentos de invocação s
 
 ## 7. Validação e próximos passos
 
-Este detalhamento acompanha o [protocolo 0.7](../planejamento/protocolo-experimental.md) para validação na etapa 3. Confirmar tarefa, entradas/saídas, exclusões e critérios de conclusão antes de avançar. A etapa 4 definirá a política de autonomia; a etapa 5 materializará checklist, responsáveis e contexto.
+Este detalhamento acompanhou o [protocolo 0.7](../planejamento/protocolo-experimental.md) e foi validado pelo pesquisador com a confirmação “revisão validada”. O aceite abrange tarefa, entradas/saídas, exclusões e critérios documentais de conclusão. A etapa 4 definirá a política de autonomia; a etapa 5 materializará checklist, responsáveis e contexto.
 
 [Registro da etapa 3](../planejamento/ajustes-etapa-3-protocolo-documentacao.md) · [Índice](../README.md)
