@@ -1,5 +1,7 @@
 # Roadmap do notebook experimental — Guardião Gate
 
+> Acompanhamento dos ajustes em 27/11/2026: o [protocolo 0.7](protocolo-experimental.md) e o [recorte de pendências](../pesquisa/problema-e-tarefa.md) foram preparados para validação na [etapa 3 do roadmap de ajustes](ajustes-etapa-3-protocolo-documentacao.md). As descrições abaixo preservam o plano original; a etapa 6 original (sessões com modelo) corresponde à etapa 9 dos ajustes. Nenhuma implementação nova decorre desta revisão documental.
+
 Data: 17/11/2026. Versão: 1.0. Situação: planejamento da reconstrução; nenhuma implementação ou execução nova é apresentada neste documento.
 
 Atualização de acompanhamento: a etapa 2 teve seus dados materializados; consulte o [estado atual](estado-atual.md) e o [guia de carregamento](../../data/cases/README.md). As descrições de ponto de partida abaixo preservam o contexto de elaboração do plano. Nenhuma rodada com modelo foi executada. Em 18/11/2026, o pesquisador autorizou o item 3, e o [núcleo offline](../especificacao/nucleo-offline.md) foi implementado, com T01/T07/T12 executados. O contrato [JEV-1.0](../especificacao/contrato-jev.md) está aceito para essa construção; o item 4 também foi autorizado e concluído no escopo offline, com os 56 casos avaliados. Veja a [avaliação completa](../especificacao/avaliacao-offline-completa.md). Em 19/11/2026, o item 5 foi autorizado e o [notebook reproduzível](../especificacao/notebook-reproduzivel.md) foi implementado; a [validação em kernels novos](../../results/resumo-notebook-reproduzivel.md) registra sua execução.

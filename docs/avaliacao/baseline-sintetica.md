@@ -44,6 +44,8 @@ Esses valores são **expectativas matemáticas**, calculadas dos parâmetros aba
 6. Manter aprovação humana e restrições da política nas duas condições quando exigidas pelo caso. Menor participação humana não significa, isoladamente, melhor resultado.
 7. Não apresentar o processo reconstruído como rotina observada de uma empresa, nem atribuir entrevistas próprias a este levantamento documental. O [registro recebido de duas entrevistas próprias](../pesquisa/evidencias-campo-entrevistas-proprias.md), consolidado separadamente em 27/11/2026, não fornece tempos, frequências ou ganhos medidos e não altera os parâmetros sintéticos de B0 nesta etapa.
 
+**Planejamento da nova tarefa:** o [protocolo 0.7](../planejamento/protocolo-experimental.md) propõe comparar carteiras equivalentes de acompanhamento de pendências. A configuração de B0 existente ainda não foi adaptada, gerada ou comparada para esse recorte. O relato de uso prévio de IA por E1 impede presumir que o processo de referência seja necessariamente manual ou sem IA; hipóteses futuras precisam ser identificadas. Esta atualização é documental e não altera fórmulas ou parâmetros existentes.
+
 ## 2. Recorte extraído dos arquivos do projeto
 
 Foram consultados os documentos locais:

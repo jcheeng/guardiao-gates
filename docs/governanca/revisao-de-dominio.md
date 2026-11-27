@@ -11,6 +11,8 @@ new_agent_tests_executed: false
 
 # Revisão de domínio
 
+> Escopo em 27/11/2026: o procedimento abaixo se refere à política provisória e aos casos originais. O [protocolo 0.7](../planejamento/protocolo-experimental.md) propõe a tarefa de pendências, ainda em revisão documental. A futura avaliação de regras/casos novos deve identificar versões, IDs e abrangência examinada; revisar parte dos casos não valida o conjunto inteiro. Nenhuma revisão profissional nova foi realizada nesta etapa.
+
 Documento específico do projeto acadêmico Guardião de Gates de M&A. Empresas, atores, preços, aprovações e estados são simulados. Regras e resultados são referências provisórias do pesquisador; a revisão humana qualificada permanece pendente. Não houve nova execução de testes do agente.
 
 A numeração das seções foi preservada para manter as referências cruzadas da especificação consolidada. Documentos relacionados (caminhos relativos a este arquivo): ../especificacao/permissoes-e-responsaveis.md até ../especificacao/aprovacoes-e-falhas.md.

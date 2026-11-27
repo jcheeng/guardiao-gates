@@ -1,5 +1,7 @@
 # Contrato JEV-1.0 — uso offline autorizado
 
+> Planejamento em 27/11/2026: a [revisão 0.7 do protocolo](../planejamento/protocolo-experimental.md) descreve a tarefa futura de pendências. Este contrato e seus esquemas continuam na versão do piloto offline original; a revisão documental não acrescenta destinatários, campos, ferramentas ou capacidades nativas do JEV. Compatibilização do contexto e eventual versão nova serão definidas antes da integração real.
+
 Definido em 17/11/2026; uso na construção offline autorizado pelo pesquisador em 18/11/2026. Revisão humana de domínio e integração nativa pendentes. Nenhuma execução do agente ou do classificador real realizada.
 
 Este contrato resolve a pendência de formato dos sinais na reconstrução do Guardião Gate. A política provisória MA-SIM-1.0 continua responsável pelas permissões; o JEV produz sinais auxiliares sobre uma ação concreta. As escolhas abaixo foram aceitas para o desenho offline, sem constituir parâmetros jurídicos validados.
