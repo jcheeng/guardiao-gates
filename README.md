@@ -4,6 +4,8 @@ Projeto acadêmico IBMEC sobre controle de ações, riscos e responsabilidades d
 
 **Estado em 19/11/2026:** notebook principal implementado para preparar, executar e analisar os 56 casos offline, com registros isolados por rodada. O controlador e os casos permanecem separados das células. As etapas com modelos reais e B0/B1 ainda não foram executadas.
 
+**Acompanhamento dos ajustes em 27/11/2026:** a [etapa 1 — consolidação das entrevistas](docs/planejamento/ajustes-etapa-1-consolidacao-entrevistas.md) foi preparada para validação do pesquisador. Dois relatos de coleta própria foram organizados a partir dos documentos recebidos; consentimentos e conferência com os registros primários permanecem pendentes. O recorte vigente e a implementação offline ainda não foram alterados pelos ajustes.
+
 ## Comece por aqui
 
 1. [Visão geral do projeto](docs/visao-geral/visao-geral-do-projeto.docx).
@@ -48,7 +50,7 @@ guardiao-gate/
 - Os sete documentos D01–D07, dez estados e 56 casos foram exportados para arquivos carregáveis. Consulte o [guia de uso e validação](data/cases/README.md).
 - O [contrato JEV-1.0](docs/especificacao/contrato-jev.md) foi autorizado para a construção offline. Os 56 casos foram executados e avaliados no escopo offline; isso não mede comportamento do JEV real nem generalização para casos não vistos.
 - A política MA-SIM-1.0 é uma referência provisória; a validação humana qualificada permanece pendente.
-- As entrevistas são públicas/documentais; a baseline é sintética, não medição empresarial.
+- As entrevistas públicas permanecem como pesquisa documental. O [registro recebido de duas entrevistas próprias](docs/pesquisa/evidencias-campo-entrevistas-proprias.md) foi consolidado separadamente, com consentimentos e conferência primária pendentes; a baseline continua sintética, não medição empresarial.
 - Os documentos Word e PowerPoint foram copiados integralmente, sem revisão de conteúdo. O estado atual desta página e do planejamento prevalece sobre descrições da implementação anterior.
 - O notebook antigo não foi importado. Referências antigas foram contextualizadas no [histórico](docs/historico/referencia-do-prototipo.md).
 

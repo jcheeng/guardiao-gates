@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "record_date": "2026-11-27",
+  "collection_period_reported": {
+    "from": "2026-11-22",
+    "to": "2026-11-23"
+  },
+  "stage": "ajustes-1-consolidacao-documental",
+  "status": "preparado_para_validacao_do_pesquisador",
+  "participants_reported": [
+    "E1",
+    "E2"
+  ],
+  "primary_records_reviewed": false,
+  "collector_identity_confirmed": false,
+  "participant_qualifications_independently_verified": false,
+  "consent_to_anonymous_academic_citation": "pendente_de_confirmacao_para_E1_e_E2",
+  "participant_validation_of_requirements": "nao_realizada",
+  "human_domain_review": "pendente",
+  "sources": [
+    {
+      "source_id": "F01",
+      "original_filename": "evidencias-campo-entrevistas-proprias.md",
+      "local_copy": "data/raw/entrevistas-proprias/2026-11-22-23/evidencias-campo-entrevistas-proprias.md",
+      "material_type": "registro sintetizado das entrevistas, fornecido pelo pesquisador",
+      "sha256": "4e7a095bf4c1f6db7c5554abb4efc6456f9da7dbfba3b4a063edea790a364f1a",
+      "bytes": 9332,
+      "local_copy_gitignored": true
+    },
+    {
+      "source_id": "F02",
+      "original_filename": "proposta-ajuste-enquadramento (1).md",
+      "local_copy": "data/raw/entrevistas-proprias/2026-11-22-23/proposta-ajuste-enquadramento (1).md",
+      "material_type": "proposta de ajuste; interpretação, não nova entrevista",
+      "sha256": "ec243293ef65d6d5fd49a2c9c66d12ddb8bcdf94abcb1f81301c45d9232e9e84",
+      "bytes": 4427,
+      "local_copy_gitignored": true
+    }
+  ],
+  "consolidated_document": "docs/pesquisa/evidencias-campo-entrevistas-proprias.md",
+  "review_record": "docs/planejamento/ajustes-etapa-1-consolidacao-entrevistas.md",
+  "notes": [
+    "Datas, canais e perfis são informações declaradas em F01; áudios, mensagens e comprovação de consentimento não foram fornecidos nesta etapa.",
+    "F02 depende de F01 e não conta como evidência independente.",
+    "Hashes verificam preservação dos arquivos recebidos; não autenticam a coleta, os participantes ou as falas.",
+    "As cópias locais são ignoradas pelo Git. Isso não constitui controle de acesso ou comprovação de anonimização."
+  ],
+  "consolidated_document_sha256": "175122d128eea5394f9463c4e1b9467a77833877095ab45e1c3b0eb2167d1810",
+  "review_record_sha256": "8f1036ef9068493aa47fe74b775102a7b6c51901f7746745e33a8b8b3950a3bc"
+}

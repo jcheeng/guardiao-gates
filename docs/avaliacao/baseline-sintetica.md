@@ -42,7 +42,7 @@ Esses valores são **expectativas matemáticas**, calculadas dos parâmetros aba
 4. Não usar a baseline técnica JEV versus LLM dos notebooks como B0 empresarial.
 5. Não preencher automaticamente o desempenho do Guardião com reduções de tempo de fornecedores. B1 deve ser medido no protótipo ou receber hipóteses próprias explicitamente identificadas.
 6. Manter aprovação humana e restrições da política nas duas condições quando exigidas pelo caso. Menor participação humana não significa, isoladamente, melhor resultado.
-7. Não apresentar o processo reconstruído como rotina observada de uma empresa, nem afirmar que houve entrevistas próprias.
+7. Não apresentar o processo reconstruído como rotina observada de uma empresa, nem atribuir entrevistas próprias a este levantamento documental. O [registro recebido de duas entrevistas próprias](../pesquisa/evidencias-campo-entrevistas-proprias.md), consolidado separadamente em 27/11/2026, não fornece tempos, frequências ou ganhos medidos e não altera os parâmetros sintéticos de B0 nesta etapa.
 
 ## 2. Recorte extraído dos arquivos do projeto
 

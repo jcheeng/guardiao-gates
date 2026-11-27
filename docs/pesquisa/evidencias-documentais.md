@@ -1,6 +1,6 @@
 <!-- Origem e hashes registrados em ../organizacao/inventario-migracao.csv -->
 
-> Pesquisa documental convertida do original Word, com preservação das referências e tabelas. Este levantamento analisa entrevistas públicas; não comprova três entrevistas próprias com participantes do projeto. A coleta de campo permanece pendente.
+> Pesquisa documental convertida do original Word, com preservação das referências e tabelas. Este levantamento analisa entrevistas públicas; não comprova três entrevistas próprias com participantes do projeto. Atualização em 27/11/2026: o [registro recebido de duas entrevistas próprias](evidencias-campo-entrevistas-proprias.md) foi consolidado separadamente, com consentimentos e conferência dos registros primários pendentes. Ele complementa esta pesquisa secundária, sem transformar as entrevistas públicas em coleta própria.
 
 # Evidências profissionais para o Guardião de Gates de M&A
 

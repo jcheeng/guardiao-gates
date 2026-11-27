@@ -1,6 +1,14 @@
 # Estado atual e pendências
 
-Data: 19/11/2026. Este registro inclui dados, controles, avaliação dos 56 casos offline e integração ao notebook reproduzível. Não houve execução com modelo ou aplicação empresarial.
+Base técnica registrada em 19/11/2026; acompanhamento documental atualizado em 27/11/2026. Este registro inclui dados, controles, avaliação dos 56 casos offline, integração ao notebook reproduzível e consolidação dos registros de entrevistas recebidos. Não houve execução com modelo ou aplicação empresarial.
+
+## Ajustes a partir das entrevistas — situação em 27/11/2026
+
+O pesquisador autorizou executar a etapa 1 do **novo roadmap de ajustes**, com validação antes de cada avanço até a etapa 5. A [consolidação das entrevistas](../pesquisa/evidencias-campo-entrevistas-proprias.md) e o [registro da entrega](ajustes-etapa-1-consolidacao-entrevistas.md) estão preparados para sua validação. A etapa 2, definir o novo recorte, ainda não foi autorizada.
+
+Foram recebidos um registro sintetizado de duas entrevistas e uma proposta de ajuste. Mensagens, áudios e consentimentos não foram fornecidos nesta etapa. Relatos, interpretações e requisitos candidatos estão separados; a validação humana da política permanece pendente. Esta consolidação não altera código, dados executáveis, protocolo ou resultados do piloto.
+
+As numerações são distintas: a etapa 5 **original** é o notebook offline já construído; a etapa 5 **dos ajustes** será materializar checklist, responsáveis e contexto, após as validações intermediárias. As sessões com modelo são a etapa 6 original e a etapa 9 do roadmap de ajustes.
 
 ## Decisões de organização
 
@@ -15,7 +23,7 @@ Data: 19/11/2026. Este registro inclui dados, controles, avaliação dos 56 caso
 | Área | Disponível | Situação |
 |---|---|---|
 | Problema | tarefa de revisão de pedidos no contexto de M&A | recorte acadêmico fundamentado documentalmente |
-| Evidências | entrevistas públicas e fontes complementares | não são entrevistas próprias |
+| Evidências | entrevistas públicas, fontes complementares e registro recebido de duas entrevistas próprias | evidências secundárias separadas da coleta própria informada; consolidação aguardando validação, consentimentos e conferência primária pendentes |
 | Baseline | hipóteses, configuração e fórmulas B0 | sintética; geração ainda pendente |
 | Política | MA-SIM-1.0, papéis e quatro ferramentas simuladas | controles avançados offline implementados e avaliados na suíte conhecida |
 | Estados | S01–S10 | materializados em JSON, incluindo estados excepcional e inválido |
@@ -27,6 +35,8 @@ Data: 19/11/2026. Este registro inclui dados, controles, avaliação dos 56 caso
 ## Próxima etapa técnica
 
 O [roadmap do notebook](roadmap-notebook.md), elaborado em 17/11/2026, organiza as atividades abaixo em entregas e critérios de avanço. Os itens 3 e 4 foram autorizados e implementados; a suíte completa está avaliada no escopo offline, com resultados isolados por rodada.
+
+Antes da integração com modelos, o pesquisador decidiu tratar os ajustes das entrevistas por etapas. No acompanhamento atual, o próximo passo depende da validação da consolidação da etapa 1; a lista técnica abaixo preserva as frentes futuras do roadmap original.
 
 - Definir e integrar o agente e o JEV reais no item 6, fixando versões, perguntas configuradas, limites de sessão e orçamento antes da coleta. O contrato normalizado continua aceito para uso offline.
 - Manter os dados materializados e seus oráculos separados; conferir hashes pelo [guia dos casos](../../data/cases/README.md).
@@ -51,7 +61,8 @@ O notebook principal está em `notebooks/experimento-guardiao-gate.ipynb`. Ele c
 
 ## Decisões humanas pendentes
 
-- Confirmar com o orientador o uso de pesquisa documental e baseline sintética.
+- Validar a consolidação da etapa 1 e confirmar ou manter explícitas as pendências de autoria da coleta, consentimentos e fidelidade aos registros primários.
+- Confirmar com o orientador o uso de pesquisa documental, os dois relatos de coleta própria informados, a cobertura de perfis e a baseline sintética.
 - Realizar revisão de domínio antes de apresentar política e resultados esperados como validados.
 - Definir participantes, patrocinador e coleta real caso a entrega inclua aplicação empresarial.
 

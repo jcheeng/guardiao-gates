@@ -19,7 +19,7 @@ A numeração das seções foi preservada para manter as referências cruzadas d
 
 ### 14.1 Situação real desta entrega
 
-**Revisão documental pelo assistente: realizada. Validação humana qualificada: PENDENTE.** Não houve contratação, entrevista, assinatura ou aceite de advogado, clean team, responsável de negócio ou orientador. `JUR-01` e demais personagens não contam como validação. Inferência por pesquisa não substitui o julgamento profissional solicitado.
+**Revisão documental pelo assistente: realizada. Validação humana qualificada: PENDENTE.** Não há revisão humana documentada da política ou dos resultados esperados. Em 27/11/2026, o [registro recebido de duas entrevistas próprias](../pesquisa/evidencias-campo-entrevistas-proprias.md), incluindo o relato de uma advogada de M&A, foi consolidado separadamente. Uma entrevista ou uma proposta de revisão futura não equivale a examinar e validar regras e casos; consentimentos e conferência com os registros primários também permanecem pendentes. `JUR-01` e demais personagens não contam como validação. Inferência por pesquisa não substitui o julgamento profissional solicitado.
 
 O material pode ser usado para exploração acadêmica com rótulo **referência provisória do pesquisador**. Para alegar política ou resultado de referência validado, realizar a etapa abaixo. Não atribuir qualificação ou nome a um revisor sem participação comprovada.
 

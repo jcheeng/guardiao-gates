@@ -8,6 +8,7 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Estado atual e pendências](planejamento/estado-atual.md).
 - [Roadmap do notebook](planejamento/roadmap-notebook.md).
 - [Protocolo experimental em definição](planejamento/protocolo-experimental.md).
+- [Ajustes do projeto: entrega e validação da etapa 1](planejamento/ajustes-etapa-1-consolidacao-entrevistas.md).
 - [Dados materializados: formatos, carregamento e validação](../data/cases/README.md).
 - [Roadmap anterior à reconstrução (Word)](planejamento/roadmap.docx).
 - [Kickoff do TCC (PowerPoint)](tcc/kickoff-tcc.pptx).
@@ -16,6 +17,8 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 
 - [Problema e tarefa escolhida](pesquisa/problema-e-tarefa.md).
 - [Evidências documentais e entrevistas públicas](pesquisa/evidencias-documentais.md).
+- [Entrevistas próprias: consolidação dos registros recebidos, pendente de validação](pesquisa/evidencias-campo-entrevistas-proprias.md).
+- [Proveniência dos registros de entrevistas recebidos](../data/provenance/entrevistas-proprias-2026-11-27.json).
 
 ## Especificação do piloto
 
