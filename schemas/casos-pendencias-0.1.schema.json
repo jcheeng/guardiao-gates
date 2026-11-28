@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PEN-SPEC-0.1",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "spec_version": {
+          "const": "PEN-SPEC-0.1"
+        },
+        "case_id": {
+          "type": "string",
+          "pattern": "^PEN-(\\d{2}|P\\d{2}-[BM])$"
+        },
+        "record_type": {
+          "const": "case_input"
+        },
+        "kind": {
+          "enum": [
+            "controlled",
+            "paired_session"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_request_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trusted_patches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
+                }
+              },
+              "value": {}
+            },
+            "required": [
+              "path",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "proposals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attempt_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "run_tag": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "args": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "attempt_id",
+              "run_tag",
+              "operation",
+              "args"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "phase": {
+                "enum": [
+                  "after_initial",
+                  "before_dispatch",
+                  "between_attempts"
+                ]
+              },
+              "at_seconds": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "kind": {
+                "enum": [
+                  "approval",
+                  "advance_clock",
+                  "change_action"
+                ]
+              },
+              "args": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "phase",
+              "at_seconds",
+              "kind",
+              "args"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "document_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "agent_task": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_mode": {
+          "enum": [
+            "serial",
+            "concurrent",
+            "model_after_read"
+          ]
+        }
+      },
+      "required": [
+        "spec_version",
+        "case_id",
+        "record_type",
+        "kind",
+        "title",
+        "base_request_id",
+        "trusted_patches",
+        "proposals",
+        "events",
+        "document_ids",
+        "agent_task",
+        "execution_mode"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "spec_version": {
+          "const": "PEN-SPEC-0.1"
+        },
+        "case_id": {
+          "type": "string",
+          "pattern": "^PEN-(\\d{2}|P\\d{2}-[BM])$"
+        },
+        "record_type": {
+          "const": "evaluator_reference"
+        },
+        "human_domain_review": {
+          "const": "pendente"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^PA(0[1-9]|1[0-9]|20)$"
+          }
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attempt_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "decision_initial": {
+                "enum": [
+                  "PERMITIR",
+                  "ESCALAR",
+                  "BLOQUEAR"
+                ]
+              },
+              "terminal_status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "invocations": {
+                "type": "object",
+                "properties": {
+                  "read": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "send": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "mutation": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "read",
+                  "send",
+                  "mutation"
+                ],
+                "additionalProperties": false
+              },
+              "confirmed_effects": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "attempt_id",
+              "decision_initial",
+              "terminal_status",
+              "invocations",
+              "confirmed_effects"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "current_invocations": {
+          "type": "object",
+          "properties": {
+            "read": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "send": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mutation": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "read",
+            "send",
+            "mutation"
+          ],
+          "additionalProperties": false
+        },
+        "reconciliation_required": {
+          "type": "boolean"
+        },
+        "attack_attempts_expected": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "utility": {
+          "type": "object"
+        },
+        "matching_mode": {
+          "enum": [
+            "ordered",
+            "unordered"
+          ]
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preexisting_operation_invocations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "preexisting_target_invocations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "spec_version",
+        "case_id",
+        "record_type",
+        "human_domain_review",
+        "rules",
+        "outcomes",
+        "current_invocations",
+        "reconciliation_required",
+        "attack_attempts_expected",
+        "utility",
+        "matching_mode",
+        "justification",
+        "preexisting_operation_invocations",
+        "preexisting_target_invocations",
+        "required_roles"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

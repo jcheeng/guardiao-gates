@@ -1,7 +1,7 @@
 {
   "record_date": "2026-11-28",
   "stage": "ajustes-5-materializacao",
-  "status": "materializado_aguardando_validacao",
+  "status": "validado_pelo_pesquisador",
   "dataset_version": "PEND-DATA-0.1",
   "policy_version": "MA-PEND-0.1",
   "new_policy_runtime_implemented": false,
@@ -29,7 +29,7 @@
     "new_tool_invocations": 0,
     "record_date": "2026-11-28",
     "stage": "ajustes-5-materializacao",
-    "researcher_validation": "pendente",
+    "researcher_validation": "validada_em_2026-11-28",
     "new_data_tests": {
       "total": 16,
       "passed": 16
@@ -120,7 +120,7 @@
     },
     {
       "path": "docs/planejamento/ajustes-etapa-5-materializacao.md",
-      "sha256": "05a3b71f6a3ab1abbb6b35ac0717b47877b91a6d8ed1e578d2e842fcbd5f0253"
+      "sha256": "5d2f18a5c82cf1def5e0b1ec9c0f4b8f693edffa221f4bf315f3101abcd03cb3"
     },
     {
       "path": "docs/historico/fontes-piloto-offline/README.md",
@@ -128,7 +128,7 @@
     },
     {
       "path": "results/materializacao-pendencias-2026-11-28.json",
-      "sha256": "382fb8716ddceae50f12082c18845ceca7413bce962228001fe669684f1fde39"
+      "sha256": "ef2aa1ded2061dcd14f3abfcde177d596c9313a85582cbfee802b44a1af06c4e"
     },
     {
       "path": "README.md",
@@ -199,11 +199,13 @@
     "reason": "Fontes documentais atuais mudaram em etapas anteriores, invalidando o preflight. Snapshots exatos preservam a referência sem aceitar bytes diferentes ou reexportar casos."
   },
   "approval": {
-    "researcher_approval_received": false,
-    "stage6_started": false
+    "researcher_approval_received": true,
+    "date": "2026-11-28",
+    "statement": "Etapa 5 validada",
+    "stage6_started": true,
+    "stage6_execution_authorization": "pode executar, após explicação da etapa 6"
   },
   "pending": [
-    "validação dos dados pelo pesquisador",
     "casos PEN e oráculos na etapa 6",
     "controlador novo e persistência nas etapas 7–8",
     "normalização do notebook-fonte local sem perder saídas",

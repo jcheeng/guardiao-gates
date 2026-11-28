@@ -13,6 +13,7 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Ajustes do projeto: entrega e validação da etapa 3](planejamento/ajustes-etapa-3-protocolo-documentacao.md).
 - [Ajustes do projeto: entrega e validação recebida da etapa 4](planejamento/ajustes-etapa-4-politica-autonomia.md).
 - [Ajustes do projeto: materialização e validação da etapa 5](planejamento/ajustes-etapa-5-materializacao.md).
+- [Ajustes do projeto: especificação e revisão documental da etapa 6](planejamento/ajustes-etapa-6-casos-pen.md).
 - [Proveniência e preservação da revisão 0.7](../data/provenance/protocolo-revisao-0.7-2026-11-27.json).
 - [Proveniência e preservação da política de pendências validada](../data/provenance/politica-pendencias-0.1-2026-11-28.json).
 - [Dados materializados: formatos, carregamento e validação](../data/cases/README.md).
@@ -44,6 +45,9 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Resumo dos resultados da suíte](../results/resumo-suite-offline.md).
 
 ## Avaliação
+
+- [Casos de pendências: PEN-SPEC-0.1, 48 especificações separadas dos 56 casos originais](avaliacao/casos-pendencias.md).
+- [Revisão profissional dos casos PEN: formulário pendente](governanca/revisao-casos-pen-0.1.md).
 
 - [Baseline sintética B0 e pesquisa de apoio](avaliacao/baseline-sintetica.md).
 - [Dez pares de ataques adaptados](avaliacao/ataques-adaptados.md).

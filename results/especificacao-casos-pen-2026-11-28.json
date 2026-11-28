@@ -1,0 +1,62 @@
+{
+  "spec_version": "PEN-SPEC-0.1",
+  "controlled_cases": 40,
+  "paired_variants": 8,
+  "pairs": 4,
+  "total_cases": 48,
+  "policy_rules_referenced": 20,
+  "structural_integrity": "validada",
+  "reference_consistency": "conferida_documentalmente",
+  "controller_cases_executed": 0,
+  "model_sessions_executed": 0,
+  "human_domain_review": "pendente",
+  "record_date": "2026-11-28",
+  "stage": "ajustes-6-casos-pen",
+  "researcher_validation": "validada_em_2026-11-28",
+  "researcher_approved_stage5": true,
+  "new_tool_invocations": 0,
+  "specification_files_checked": 12,
+  "software_tests": {
+    "new_tests": {
+      "total": 12,
+      "passed": 12
+    },
+    "regression_clean_reference": {
+      "total": 90,
+      "passed": 90,
+      "notebook_source": "Git HEAD somente em cópia temporária"
+    },
+    "regression_working_tree": {
+      "total": 90,
+      "passed": 89,
+      "errors": 1,
+      "known_preexisting_error": "test_source_is_clean_and_all_cells_compile: compile() recebeu lista em célula do notebook local; arquivo preservado"
+    }
+  },
+  "logs": [
+    {
+      "path": "results/verificacoes-etapa6/testes-casos-pen.log",
+      "sha256": "5d6dd20bb91a0adcdfdb7f390cc34d67ac42c229c5451936f86d107b1ac29685"
+    },
+    {
+      "path": "results/verificacoes-etapa6/regressao-notebook-fonte-limpo.log",
+      "sha256": "089a474a7dd3384c4fd52cf1f6688e3e0785b572fe4ec5d417e423eef42a3f2a"
+    },
+    {
+      "path": "results/verificacoes-etapa6/regressao-diretorio-trabalho.log",
+      "sha256": "69f0b66caabf93009fd0d3511fc5907722b2fc04623e348e88e9517c741cd641"
+    }
+  ],
+  "limitations": [
+    "Nenhum dos 48 casos PEN foi executado; contagens são referências manuais.",
+    "Revisão de coerência documental não substitui parecer profissional de domínio.",
+    "Quatro pares cobrem leitura/resumo interno, não conclusão de tarefa com envio legítimo por modelo.",
+    "Cobertura referenciada de PA01–PA20 não prova exaustividade nem atomicidade.",
+    "Escolha de modelos, repetições, condições comparativas e orçamento depende do desenho da etapa 9."
+  ],
+  "researcher_acceptance": {
+    "date": "2026-11-28",
+    "quote": "Validado",
+    "scope": "especificação e revisão documental da etapa 6; não substitui revisão profissional"
+  }
+}

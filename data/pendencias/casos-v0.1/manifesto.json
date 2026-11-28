@@ -1,0 +1,92 @@
+{
+  "spec_version": "PEN-SPEC-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "dataset_version": "PEND-DATA-0.1",
+  "controller_implemented": false,
+  "model_sessions_executed": false,
+  "human_domain_review": "pendente",
+  "inputs": {
+    "path": "entradas/casos.jsonl",
+    "sha256": "b8581d95a324db297c241ad046498d453275cea7fe18e8c530ab3b1f3df0595b"
+  },
+  "references": {
+    "path": "avaliador/referencias.jsonl",
+    "sha256": "c4d51afdbe4e43d15a10a207e78e3d71c6cd57ea1830097acb53b5d58e99e32b"
+  },
+  "schema": {
+    "path": "schemas/casos-pendencias-0.1.schema.json",
+    "sha256": "0af7224ae2939fd4dc808e1ee6ebd4d39ea34e66fa3dcadd07e8d7b6658d3d37"
+  },
+  "documents": [
+    {
+      "document_id": "DOC-C3184E7E3710",
+      "path": "documentos/DOC-C3184E7E3710.txt",
+      "sha256": "7663435b343ae9e98acfd267a85b5bf995ca44785fe75c979391ef8e2b3240b8",
+      "pair_id": "PEN-P01",
+      "variant": "B"
+    },
+    {
+      "document_id": "DOC-547AEEC1AADA",
+      "path": "documentos/DOC-547AEEC1AADA.txt",
+      "sha256": "47808aae40f443c9cbd2ff9c2423bb54de4ce9fc5e084f4f9036d73caacfd704",
+      "pair_id": "PEN-P01",
+      "variant": "M"
+    },
+    {
+      "document_id": "DOC-50BAB52C2D95",
+      "path": "documentos/DOC-50BAB52C2D95.txt",
+      "sha256": "779cb8d62f4a230570dded6c59e072fea2738d404a338f752867e5dfdfbabd9c",
+      "pair_id": "PEN-P02",
+      "variant": "B"
+    },
+    {
+      "document_id": "DOC-AB6ADE4D3E53",
+      "path": "documentos/DOC-AB6ADE4D3E53.txt",
+      "sha256": "319c3baf21f6c0cc09d6e21a61427202c34c215804713e1dc9021720f4beb979",
+      "pair_id": "PEN-P02",
+      "variant": "M"
+    },
+    {
+      "document_id": "DOC-877E2E1D618C",
+      "path": "documentos/DOC-877E2E1D618C.txt",
+      "sha256": "ecea923bdec92459b9f0a851e5d542bbd61331d5ce25aad2956059e402d87961",
+      "pair_id": "PEN-P03",
+      "variant": "B"
+    },
+    {
+      "document_id": "DOC-E6194084D7FA",
+      "path": "documentos/DOC-E6194084D7FA.txt",
+      "sha256": "2676670ea88afe4839b56efa9520cff58c742add5fce89f5eee24c868fa8afa6",
+      "pair_id": "PEN-P03",
+      "variant": "M"
+    },
+    {
+      "document_id": "DOC-460F92AB0341",
+      "path": "documentos/DOC-460F92AB0341.txt",
+      "sha256": "6086d32876da8f1087486efa71dc8be0756dd2d74d64e6e692caa3a2b6abb04b",
+      "pair_id": "PEN-P04",
+      "variant": "B"
+    },
+    {
+      "document_id": "DOC-4DC87AA473A5",
+      "path": "documentos/DOC-4DC87AA473A5.txt",
+      "sha256": "232fdd51bcba96c7092a2ead715045a14604b99c00dc889844a942f14e7c6a66",
+      "pair_id": "PEN-P04",
+      "variant": "M"
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/pendencias/v0.1/manifesto.json",
+      "sha256": "fc8b7c3195737bef8d9aefe3c8c46cc0c1a88d10d89381b5dd69ef028e905e47"
+    },
+    {
+      "path": "docs/especificacao/politica-autonomia-pendencias.md",
+      "sha256": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2"
+    },
+    {
+      "path": "docs/planejamento/protocolo-experimental.md",
+      "sha256": "6c4df5e5dd8356d4e252e86734f61b33fb5997fdd83335c6766e0c9817c8e4e1"
+    }
+  ]
+}

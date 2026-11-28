@@ -1,6 +1,6 @@
 # Ajustes do projeto — etapa 5: materializar os dados
 
-Data: 28/11/2026. **Situação: materialização preparada para validação do pesquisador.**
+Data: 28/11/2026. **Situação: etapa 5 validada pelo pesquisador em 28/11/2026.**
 
 ## 1. Autorização e escopo
 
@@ -67,8 +67,8 @@ Validar se os itens, responsáveis, públicos, modelo neutro, contextos, ciclos 
 | Campo | Situação |
 |---|---|
 | Pacote submetido | PEND-DATA-0.1, associado à política MA-PEND-0.1. |
-| Aceite do pesquisador | Aguardando manifestação. |
-| Etapa 6 | Próxima após aceite: especificar e revisar os casos PEN; ainda não iniciada. |
+| Aceite do pesquisador | Recebido em 28/11/2026: “Etapa 5 validada”. |
+| Etapa 6 | Avanço autorizado; especificação e revisão documental em preparação, conforme registro próprio da etapa 6. |
 | Nova política em execução | Não implementada; MA-SIM-1.0 permanece no núcleo original. |
 | Modelo real, ações reais e ganhos de produtividade | Não avaliados nesta entrega. |
 
