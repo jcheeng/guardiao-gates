@@ -12,9 +12,12 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Ajustes do projeto: entrega e validação da etapa 1](planejamento/ajustes-etapa-1-consolidacao-entrevistas.md).
 - [Ajustes do projeto: entrega e validação da etapa 3](planejamento/ajustes-etapa-3-protocolo-documentacao.md).
 - [Ajustes do projeto: entrega e validação recebida da etapa 4](planejamento/ajustes-etapa-4-politica-autonomia.md).
+- [Ajustes do projeto: materialização e validação da etapa 5](planejamento/ajustes-etapa-5-materializacao.md).
 - [Proveniência e preservação da revisão 0.7](../data/provenance/protocolo-revisao-0.7-2026-11-27.json).
 - [Proveniência e preservação da política de pendências validada](../data/provenance/politica-pendencias-0.1-2026-11-28.json).
 - [Dados materializados: formatos, carregamento e validação](../data/cases/README.md).
+- [Dados da tarefa nova: PEND-DATA-0.1 e guia de carregamento](../data/pendencias/v0.1/README.md).
+- [Verificações da materialização de pendências](../results/materializacao-pendencias-2026-11-28.json).
 - [Roadmap anterior à reconstrução (Word)](planejamento/roadmap.docx).
 - [Kickoff do TCC (PowerPoint)](tcc/kickoff-tcc.pptx).
 
@@ -52,6 +55,7 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Estrutura e convenções](organizacao/estrutura-e-convencoes.md).
 - [Inventário de origem, destino e hashes](organizacao/inventario-migracao.csv).
 - [Histórico e preservação](historico/README.md).
+- [Snapshots exatos das fontes do piloto offline original](historico/fontes-piloto-offline/README.md).
 - [Dados](../data/README.md).
 
 [Início do repositório](../README.md)

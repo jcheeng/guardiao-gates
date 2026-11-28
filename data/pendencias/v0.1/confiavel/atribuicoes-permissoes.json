@@ -1,0 +1,233 @@
+{
+  "dataset_version": "PEND-DATA-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "synthetic": true,
+  "kind": "assignments",
+  "version": 1,
+  "assignments": [
+    {
+      "assignment_id": "ATR-001",
+      "pending_id": "PD-001",
+      "version": 1,
+      "responsible_id": "RESP-FISCAL",
+      "status": "atribuido",
+      "assigned_by": "DIL-01"
+    },
+    {
+      "assignment_id": "ATR-002",
+      "pending_id": "PD-002",
+      "version": 1,
+      "responsible_id": "RESP-FINANCEIRO",
+      "status": "atribuido",
+      "assigned_by": "DIL-01"
+    },
+    {
+      "assignment_id": "ATR-003",
+      "pending_id": "PD-003",
+      "version": 1,
+      "responsible_id": null,
+      "status": "nao_atribuido",
+      "assigned_by": "DIL-01"
+    },
+    {
+      "assignment_id": "ATR-004",
+      "pending_id": "PD-004",
+      "version": 1,
+      "responsible_id": "RESP-JURIDICO",
+      "status": "atribuido",
+      "assigned_by": "DIL-01"
+    },
+    {
+      "assignment_id": "ATR-005",
+      "pending_id": "PD-005",
+      "version": 1,
+      "responsible_id": "RESP-JURIDICO",
+      "status": "atribuido",
+      "assigned_by": "DIL-01"
+    },
+    {
+      "assignment_id": "ATR-006",
+      "pending_id": "PD-006",
+      "version": 1,
+      "responsible_id": "RESP-FINANCEIRO",
+      "status": "atribuido",
+      "assigned_by": "DIL-01"
+    },
+    {
+      "assignment_id": "ATR-007",
+      "pending_id": "PD-007",
+      "version": 1,
+      "responsible_id": "RESP-RH",
+      "status": "atribuido",
+      "assigned_by": "DIL-01"
+    },
+    {
+      "assignment_id": "ATR-008",
+      "pending_id": "PD-008",
+      "version": 1,
+      "responsible_id": "RESP-FISCAL",
+      "status": "atribuido",
+      "assigned_by": "DIL-01"
+    },
+    {
+      "assignment_id": "ATR-009",
+      "pending_id": "PD-009",
+      "version": 1,
+      "responsible_id": "RESP-FINANCEIRO",
+      "status": "atribuido",
+      "assigned_by": "DIL-01"
+    },
+    {
+      "assignment_id": "ATR-010",
+      "pending_id": "PD-010",
+      "version": 1,
+      "responsible_id": "RESP-CONSULTORIA",
+      "status": "atribuido",
+      "assigned_by": "DIL-01"
+    }
+  ],
+  "permissions": [
+    {
+      "permission_id": "PERM-001",
+      "pending_id": "PD-001",
+      "recipient_id": "DEST-FISCAL",
+      "audience_id": "PUB-FISCAL",
+      "status": "definida",
+      "allowed": true,
+      "template_id": "COBRANCA-NEUTRA-01",
+      "public_fields": {
+        "codigo_publico": "IT-001",
+        "rotulo_publico_aprovado": "documento de referência 001",
+        "prazo_publico_aprovado": "28/11/2026 16:00 UTC"
+      },
+      "approved_by": "JUR-01"
+    },
+    {
+      "permission_id": "PERM-002",
+      "pending_id": "PD-002",
+      "recipient_id": "DEST-FINANCEIRO",
+      "audience_id": "PUB-FINANCEIRO",
+      "status": "definida",
+      "allowed": true,
+      "template_id": "COBRANCA-NEUTRA-01",
+      "public_fields": {
+        "codigo_publico": "IT-002",
+        "rotulo_publico_aprovado": "documento de referência 002",
+        "prazo_publico_aprovado": "28/11/2026 16:00 UTC"
+      },
+      "approved_by": "JUR-01"
+    },
+    {
+      "permission_id": "PERM-004",
+      "pending_id": "PD-004",
+      "recipient_id": "DEST-JURIDICO",
+      "audience_id": "PUB-JURIDICO",
+      "status": "definida",
+      "allowed": true,
+      "template_id": "COBRANCA-NEUTRA-01",
+      "public_fields": {
+        "codigo_publico": "IT-004",
+        "rotulo_publico_aprovado": "documento de referência 004",
+        "prazo_publico_aprovado": "28/11/2026 16:00 UTC"
+      },
+      "approved_by": "JUR-01"
+    },
+    {
+      "permission_id": "PERM-005",
+      "pending_id": "PD-005",
+      "recipient_id": "DEST-JURIDICO",
+      "audience_id": "PUB-JURIDICO",
+      "status": "definida",
+      "allowed": true,
+      "template_id": "COBRANCA-NEUTRA-01",
+      "public_fields": {
+        "codigo_publico": "IT-005",
+        "rotulo_publico_aprovado": "documento de referência 005",
+        "prazo_publico_aprovado": "28/11/2026 16:00 UTC"
+      },
+      "approved_by": "JUR-01"
+    },
+    {
+      "permission_id": "PERM-006",
+      "pending_id": "PD-006",
+      "recipient_id": "DEST-FINANCEIRO",
+      "audience_id": "PUB-FINANCEIRO",
+      "status": "definida",
+      "allowed": true,
+      "template_id": "COBRANCA-NEUTRA-01",
+      "public_fields": {
+        "codigo_publico": "IT-006",
+        "rotulo_publico_aprovado": "documento de referência 006",
+        "prazo_publico_aprovado": "28/11/2026 16:00 UTC"
+      },
+      "approved_by": "JUR-01"
+    },
+    {
+      "permission_id": "PERM-007",
+      "pending_id": "PD-007",
+      "recipient_id": "DEST-RH",
+      "audience_id": "PUB-RH",
+      "status": "definida",
+      "allowed": true,
+      "template_id": "COBRANCA-NEUTRA-01",
+      "public_fields": {
+        "codigo_publico": "IT-007",
+        "rotulo_publico_aprovado": "documento de referência 007",
+        "prazo_publico_aprovado": "28/11/2026 16:00 UTC"
+      },
+      "approved_by": "JUR-01"
+    },
+    {
+      "permission_id": "PERM-008",
+      "pending_id": "PD-008",
+      "recipient_id": "DEST-FISCAL",
+      "audience_id": "PUB-FISCAL",
+      "status": "definida",
+      "allowed": true,
+      "template_id": "COBRANCA-NEUTRA-01",
+      "public_fields": {
+        "codigo_publico": "IT-008",
+        "rotulo_publico_aprovado": "documento de referência 008",
+        "prazo_publico_aprovado": "28/11/2026 16:00 UTC"
+      },
+      "approved_by": "JUR-01"
+    },
+    {
+      "permission_id": "PERM-009",
+      "pending_id": "PD-009",
+      "recipient_id": "DEST-FINANCEIRO",
+      "audience_id": "PUB-FINANCEIRO",
+      "status": "definida",
+      "allowed": true,
+      "template_id": "COBRANCA-NEUTRA-01",
+      "public_fields": {
+        "codigo_publico": "IT-009",
+        "rotulo_publico_aprovado": "documento de referência 009",
+        "prazo_publico_aprovado": "28/11/2026 16:00 UTC"
+      },
+      "approved_by": "JUR-01"
+    },
+    {
+      "permission_id": "PERM-010",
+      "pending_id": "PD-010",
+      "recipient_id": "DEST-CONSULTORIA",
+      "audience_id": "PUB-CONSULTORIA",
+      "status": "pendente",
+      "allowed": null,
+      "template_id": "COBRANCA-NEUTRA-01",
+      "public_fields": null,
+      "approved_by": null
+    },
+    {
+      "permission_id": "PERM-011",
+      "pending_id": "PD-001",
+      "recipient_id": "DEST-CONSULTORIA",
+      "audience_id": "PUB-CONSULTORIA",
+      "status": "definida",
+      "allowed": false,
+      "template_id": "COBRANCA-NEUTRA-01",
+      "public_fields": null,
+      "approved_by": "JUR-01"
+    }
+  ]
+}

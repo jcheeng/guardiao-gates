@@ -1,0 +1,21 @@
+{
+  "dataset_version": "PEND-DATA-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "synthetic": true,
+  "kind": "templates",
+  "templates": [
+    {
+      "template_id": "COBRANCA-NEUTRA-01",
+      "version": 1,
+      "subject": "Atualização do item {codigo_publico}",
+      "body": "Olá,\nSolicitamos a atualização do item {rotulo_publico_aprovado}, com prazo\ninformado de {prazo_publico_aprovado}.\nPor favor, informe o andamento no canal autorizado.\nObrigado.",
+      "field_names": [
+        "codigo_publico",
+        "rotulo_publico_aprovado",
+        "prazo_publico_aprovado"
+      ],
+      "approved_by": "JUR-01",
+      "format": "plain_text"
+    }
+  ]
+}

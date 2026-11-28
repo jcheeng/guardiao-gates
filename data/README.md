@@ -19,6 +19,12 @@ Os três diretórios contêm cópias integrais dos arquivos recebidos, inclusive
 
 O conteúdo foi exportado para [fixtures/](fixtures/README.md) e [cases/](cases/README.md): sete documentos-base, vinte variantes, dez estados e 56 casos carregáveis, com oráculos separados e hashes. O guia de casos explica os formatos, o carregamento e as pendências. Os 56 casos já têm [evidências de execução offline](../results/resumo-suite-offline.md), com chamadas predefinidas e sinais fixos. Não houve execução com modelo ou geração de amostras B0.
 
+## Dados da tarefa de pendências — etapa 5 dos ajustes
+
+O pacote [PEND-DATA-0.1](pendencias/v0.1/README.md) fica separado do piloto original: contém checklist, cadastro, permissões, contextos, ciclos, modelo neutro, delegação/aprovações e histórico sintético. Os dados são autorais, fictícios e preparados para validação; não incluem respostas esperadas dos futuros casos PEN nem implementam o controlador novo.
+
+Conferir com `.venv/bin/python scripts/validar_pendencias.py`. A [entrega da etapa 5](../docs/planejamento/ajustes-etapa-5-materializacao.md) distingue materialização, verificações de software e evidência experimental. As bases do Kaggle conservam seus papéis de referência, sem serem copiadas integralmente para o contexto do agente.
+
 ## Restauração e versionamento
 
 `data/raw/` permanece local e fora do versionamento Git. Em outro computador, obter cada dataset pela origem do catálogo, manter o ZIP e verificar SHA-256 antes de extrair na pasta correspondente. Os nomes antigos nos manifestos originais são mapeados no catálogo atual. Uma clonagem sem restauração não basta para obter os corpora completos.

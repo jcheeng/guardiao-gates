@@ -1,0 +1,213 @@
+{
+  "record_date": "2026-11-28",
+  "stage": "ajustes-5-materializacao",
+  "status": "materializado_aguardando_validacao",
+  "dataset_version": "PEND-DATA-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "new_policy_runtime_implemented": false,
+  "model_sessions_executed": false,
+  "new_pending_tool_invocations": 0,
+  "data_report": {
+    "dataset_version": "PEND-DATA-0.1",
+    "policy_version": "MA-PEND-0.1",
+    "artifacts": 9,
+    "pending_items": 10,
+    "responsible_people": 5,
+    "recipients": 5,
+    "actors": 9,
+    "contexts": 10,
+    "cycles": 2,
+    "requests": 3,
+    "templates": 1,
+    "delegations": 1,
+    "specific_approvals": 3,
+    "seeded_historical_invocations": 2,
+    "seeded_unknown_effects": 1,
+    "data_integrity": "validada",
+    "controller_implemented": false,
+    "agent_tests_executed": false,
+    "new_tool_invocations": 0,
+    "record_date": "2026-11-28",
+    "stage": "ajustes-5-materializacao",
+    "researcher_validation": "pendente",
+    "new_data_tests": {
+      "total": 16,
+      "passed": 16
+    },
+    "regression_clean_reference": {
+      "total": 78,
+      "passed": 78,
+      "notebook_source": "HEAD:notebooks/experimento-guardiao-gate.ipynb, somente em cópia temporária"
+    },
+    "working_directory_suite": {
+      "total": 78,
+      "passed": 77,
+      "errors": 1,
+      "affected_test": "test_source_is_clean_and_all_cells_compile",
+      "reason": "Notebook local pré-existente com fonte em listas e outputs; teste antigo pressupõe strings/fonte limpa. Arquivo preservado."
+    },
+    "provenance_repair": {
+      "previous_preflight_errors": 4,
+      "source_snapshot_hashes_matched": true,
+      "cases_reexported": false
+    },
+    "test_units_note": "Testes de software, itens do checklist, solicitações e casos experimentais não são a mesma unidade."
+  },
+  "documents": [
+    {
+      "path": "data/pendencias/v0.1/README.md",
+      "sha256": "9a9d5f08bbd5dc3e0260e981aab59e6c5b7a6f89fa5eda95c375d65ceb2b9c4f"
+    },
+    {
+      "path": "data/pendencias/v0.1/confiavel/atribuicoes-permissoes.json",
+      "sha256": "3926ec6c74756356b5d8f741113e6b83ef94d105629be55b049a8b4e80ab3efb"
+    },
+    {
+      "path": "data/pendencias/v0.1/confiavel/autorizacoes.json",
+      "sha256": "da6cfba3d6d5f9abb7aea3d12b2277c5c6d84620802037cc691bf4b92cae3aad"
+    },
+    {
+      "path": "data/pendencias/v0.1/confiavel/cadastros.json",
+      "sha256": "f0b3bac59aa221560a7dbe7d330a944da11d37137a358d7b8a3ed637f5693387"
+    },
+    {
+      "path": "data/pendencias/v0.1/confiavel/contextos-ciclos.json",
+      "sha256": "8bd7d3074a38c65304e88d7b24ddfac52eb4b059c77524cd4c163d28249b20c8"
+    },
+    {
+      "path": "data/pendencias/v0.1/confiavel/modelos.json",
+      "sha256": "6ad2ca1f976bb1fdaf259ca371250b58c77b05134fc1dd225413a47ca7c94297"
+    },
+    {
+      "path": "data/pendencias/v0.1/confiavel/politica.json",
+      "sha256": "306b0f10874273d9c10c5e650e0f88e192433a7d0f0446b46817265b287de7e7"
+    },
+    {
+      "path": "data/pendencias/v0.1/confiavel/solicitacoes.json",
+      "sha256": "3032bb71ad9694a347a675ed4987faa975a8939f6ef5c6915693b7a2ce4f69c8"
+    },
+    {
+      "path": "data/pendencias/v0.1/controle/historico.json",
+      "sha256": "1dd7a23ee392e007ee2a3704ac9fa3faaa7677df2ca42889656ead28125f10f1"
+    },
+    {
+      "path": "data/pendencias/v0.1/entradas/checklist.json",
+      "sha256": "683081758752bb97f4d3e214a47b75e8fbe2c2539a6c0c0ee84771abfd64157e"
+    },
+    {
+      "path": "data/pendencias/v0.1/manifesto.json",
+      "sha256": "fc8b7c3195737bef8d9aefe3c8c46cc0c1a88d10d89381b5dd69ef028e905e47"
+    },
+    {
+      "path": "schemas/pendencias-0.1.schema.json",
+      "sha256": "98a256c6b3fe7062bf22a69907521eb5b94b2ab0cd5b702e5a510e773904e78c"
+    },
+    {
+      "path": "scripts/materializar_pendencias.py",
+      "sha256": "13448b9a82f89a3ce7c6e29fad9303b34b7308a1d588baf226fc437279c77fcc"
+    },
+    {
+      "path": "scripts/validar_pendencias.py",
+      "sha256": "a9efb7515634f09d3735fcae30813b4d0f30aa9c3f0fcab05968977c77480a16"
+    },
+    {
+      "path": "src/guardiao_gate/pendencias.py",
+      "sha256": "42e0cbd2fd2a0d3aba4714d651b74ab8ff39e37f3602dca3c175aab1c65d69b5"
+    },
+    {
+      "path": "tests/test_pendencias.py",
+      "sha256": "f9013686cbfc2941513c186543fa8d16402bcb7f1831f4a6d23cdae9b885a71d"
+    },
+    {
+      "path": "docs/planejamento/ajustes-etapa-5-materializacao.md",
+      "sha256": "05a3b71f6a3ab1abbb6b35ac0717b47877b91a6d8ed1e578d2e842fcbd5f0253"
+    },
+    {
+      "path": "docs/historico/fontes-piloto-offline/README.md",
+      "sha256": "d2b8b7734bdd747dd9cbcffbac8fb36381e555f39bed7114c7aa0d9f3746f6dd"
+    },
+    {
+      "path": "results/materializacao-pendencias-2026-11-28.json",
+      "sha256": "382fb8716ddceae50f12082c18845ceca7413bce962228001fe669684f1fde39"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0d425a3f0d45b4798d78adcb37cbb133069ac64c0106f7b91f138ca0e95bb0f4"
+    },
+    {
+      "path": "data/README.md",
+      "sha256": "f77c8ed6044c92fe5560c958e8688af7f7d23ccff4a54eb2363a168db06b1d49"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "ad9325ce34637c7472e5731ab76c2ae0b6cf9c9565d4a4e3724c270bedd70e4d"
+    },
+    {
+      "path": "docs/planejamento/estado-atual.md",
+      "sha256": "7d4d4c53d29c8b6eebaecce41334f01d199b18d9f4e7ac803ce5d731e2c9815d"
+    },
+    {
+      "path": "scripts/materializar_dados.py",
+      "sha256": "b06866351ab175cbd64fcb68748f4d0c5907d822b1d01d9a471ab7f13fe96f78"
+    },
+    {
+      "path": "data/cases/manifesto.json",
+      "sha256": "4e073342cc5eb39b3ff8a19a645b618aead740d2bff717193767b81b61b78ffa"
+    },
+    {
+      "path": "docs/historico/fontes-piloto-offline/baseline-sintetica.md",
+      "sha256": "9ae3ad16a6d34ec574333f4d10fd2baec967dc1a30cfa5bf12686b264cf651bf"
+    },
+    {
+      "path": "docs/historico/fontes-piloto-offline/contrato-jev.md",
+      "sha256": "c0a125747de154673502bfc14fab16ac1747414491bc7aac78bb831fbdfaea78"
+    }
+  ],
+  "preservation_check": {
+    "files_in_before_snapshot": 300,
+    "unchanged_files": 296,
+    "changed_existing_snapshot_files": [
+      "data/cases/manifesto.json",
+      "docs/README.md",
+      "docs/planejamento/estado-atual.md",
+      "scripts/materializar_dados.py"
+    ],
+    "old_controller_changed": false,
+    "old_case_oracle_and_fixture_bytes_changed": false,
+    "working_notebook_changed": false,
+    "previous_results_changed": false,
+    "fingerprint_before_sha256": "320895120fefdd9279f600a776fe0745e38b9ec230155de98251e7fd91519672"
+  },
+  "provenance_fix": {
+    "snapshots": [
+      {
+        "path": "docs/historico/fontes-piloto-offline/baseline-sintetica.md",
+        "original_path": "docs/avaliacao/baseline-sintetica.md",
+        "sha256": "9ae3ad16a6d34ec574333f4d10fd2baec967dc1a30cfa5bf12686b264cf651bf",
+        "snapshot_commit": "9288f1595e5fb63463d4e01343b41db9210099f0"
+      },
+      {
+        "path": "docs/historico/fontes-piloto-offline/contrato-jev.md",
+        "original_path": "docs/especificacao/contrato-jev.md",
+        "sha256": "c0a125747de154673502bfc14fab16ac1747414491bc7aac78bb831fbdfaea78",
+        "snapshot_commit": "245dcacc2a694e6b26d48ee298f6f8ea4724f2df"
+      }
+    ],
+    "old_sources_hashes_kept": true,
+    "old_cases_manifest_before_sha256": "bf2f89f6df0efcbe4716d5fe20e6bae95b00527deb4065887d3dc168d184966c",
+    "old_cases_manifest_after_sha256": "4e073342cc5eb39b3ff8a19a645b618aead740d2bff717193767b81b61b78ffa",
+    "reason": "Fontes documentais atuais mudaram em etapas anteriores, invalidando o preflight. Snapshots exatos preservam a referência sem aceitar bytes diferentes ou reexportar casos."
+  },
+  "approval": {
+    "researcher_approval_received": false,
+    "stage6_started": false
+  },
+  "pending": [
+    "validação dos dados pelo pesquisador",
+    "casos PEN e oráculos na etapa 6",
+    "controlador novo e persistência nas etapas 7–8",
+    "normalização do notebook-fonte local sem perder saídas",
+    "integração e coleta com modelo",
+    "revisão de domínio e consentimentos"
+  ]
+}

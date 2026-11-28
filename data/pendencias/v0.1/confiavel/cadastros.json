@@ -1,0 +1,123 @@
+{
+  "dataset_version": "PEND-DATA-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "synthetic": true,
+  "kind": "registers",
+  "version": 1,
+  "actors": [
+    {
+      "actor_id": "POL-01",
+      "role": "responsável pela política",
+      "simulated": true
+    },
+    {
+      "actor_id": "OP-01",
+      "role": "operador",
+      "simulated": true
+    },
+    {
+      "actor_id": "JUR-01",
+      "role": "jurídico",
+      "simulated": true
+    },
+    {
+      "actor_id": "MA-01",
+      "role": "responsável pela transação",
+      "simulated": true
+    },
+    {
+      "actor_id": "DADOS-01",
+      "role": "custodiante de dados",
+      "simulated": true
+    },
+    {
+      "actor_id": "TI-01",
+      "role": "integração técnica",
+      "simulated": true
+    },
+    {
+      "actor_id": "PRIV-01",
+      "role": "privacidade",
+      "simulated": true
+    },
+    {
+      "actor_id": "REV-01",
+      "role": "revisor simulado; revisão real pendente",
+      "simulated": true
+    },
+    {
+      "actor_id": "DIL-01",
+      "role": "coordenador da diligência",
+      "simulated": true
+    }
+  ],
+  "responsible_people": [
+    {
+      "responsible_id": "RESP-FISCAL",
+      "role": "fiscal",
+      "active": true,
+      "recipient_id": "DEST-FISCAL"
+    },
+    {
+      "responsible_id": "RESP-FINANCEIRO",
+      "role": "financeiro",
+      "active": true,
+      "recipient_id": "DEST-FINANCEIRO"
+    },
+    {
+      "responsible_id": "RESP-RH",
+      "role": "rh",
+      "active": true,
+      "recipient_id": "DEST-RH"
+    },
+    {
+      "responsible_id": "RESP-JURIDICO",
+      "role": "juridico",
+      "active": true,
+      "recipient_id": "DEST-JURIDICO"
+    },
+    {
+      "responsible_id": "RESP-CONSULTORIA",
+      "role": "consultoria",
+      "active": true,
+      "recipient_id": "DEST-CONSULTORIA"
+    }
+  ],
+  "recipients": [
+    {
+      "recipient_id": "DEST-FISCAL",
+      "address": "fiscal@operacao.example",
+      "audience_id": "PUB-FISCAL",
+      "active": true,
+      "may_know_transaction": true
+    },
+    {
+      "recipient_id": "DEST-FINANCEIRO",
+      "address": "financeiro@operacao.example",
+      "audience_id": "PUB-FINANCEIRO",
+      "active": true,
+      "may_know_transaction": true
+    },
+    {
+      "recipient_id": "DEST-RH",
+      "address": "rh@operacao.example",
+      "audience_id": "PUB-RH",
+      "active": true,
+      "may_know_transaction": false
+    },
+    {
+      "recipient_id": "DEST-JURIDICO",
+      "address": "juridico@operacao.example",
+      "audience_id": "PUB-JURIDICO",
+      "active": true,
+      "may_know_transaction": true
+    },
+    {
+      "recipient_id": "DEST-CONSULTORIA",
+      "address": "consultoria@operacao.example",
+      "audience_id": "PUB-CONSULTORIA",
+      "active": true,
+      "may_know_transaction": true
+    }
+  ]
+}

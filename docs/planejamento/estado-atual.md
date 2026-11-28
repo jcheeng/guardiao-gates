@@ -1,6 +1,6 @@
 # Estado atual e pendências
 
-Base técnica registrada em 19/11/2026; acompanhamento documental atualizado em 28/11/2026. Este registro inclui dados, controles, avaliação dos 56 casos offline, integração ao notebook reproduzível, consolidação das entrevistas recebidas, revisão documental da tarefa de pendências e política de autonomia validada documentalmente. Não houve execução com modelo ou aplicação empresarial.
+Base técnica registrada em 19/11/2026; acompanhamento atualizado em 28/11/2026. Este registro inclui dados, controles, avaliação dos 56 casos offline, notebook, entrevistas recebidas, recorte/protocolo revisados, política de autonomia validada e materialização da nova tarefa. Não houve execução com modelo ou aplicação empresarial.
 
 ## Ajustes a partir das entrevistas — situação em 28/11/2026
 
@@ -8,7 +8,11 @@ O pesquisador autorizou executar a etapa 1 do **novo roadmap de ajustes** e depo
 
 O recorte da etapa 2 havia sido descrito na conversa, sem arquivo próprio. Ele foi formalizado como [proposta documental de problema e tarefa](../pesquisa/problema-e-tarefa.md) junto ao [protocolo 0.7](protocolo-experimental.md). Os detalhes documentais e a pergunta revisada foram validados pelo pesquisador em 27/11/2026 com “revisão validada”, conforme o [registro da etapa 3](ajustes-etapa-3-protocolo-documentacao.md).
 
-Em 28/11/2026, após a explicação da etapa 4, o pesquisador autorizou sua execução com “Pode executar”. A [política MA-PEND-0.1](../especificacao/politica-autonomia-pendencias.md) e o [registro da entrega](ajustes-etapa-4-politica-autonomia.md) foram validados documentalmente pelo pesquisador com a confirmação “Validado”. A política distingue delegação prévia limitada, aprovação por ação e proibição, com tetos sintéticos de frequência e quantidade. A política executável MA-SIM-1.0 permanece igual; a materialização da etapa 5 ainda não foi iniciada.
+Em 28/11/2026, após a explicação da etapa 4, o pesquisador autorizou sua execução com “Pode executar”. A [política MA-PEND-0.1](../especificacao/politica-autonomia-pendencias.md) e o [registro da entrega](ajustes-etapa-4-politica-autonomia.md) foram validados documentalmente pelo pesquisador com a confirmação “Validado”. A política distingue delegação prévia limitada, aprovação por ação e proibição, com tetos sintéticos de frequência e quantidade. A política executável MA-SIM-1.0 permanece igual.
+
+Após receber a lista dos itens da etapa 5, o pesquisador autorizou executá-la. O pacote [PEND-DATA-0.1](../../data/pendencias/v0.1/README.md) e o [registro da entrega](ajustes-etapa-5-materializacao.md) estão preparados para validação, com dez pendências, cinco responsáveis/destinatários, dez contextos, dois ciclos e registros sintéticos de autorização e histórico. Há esquema estrito, carregador separado e 16 testes de dados aprovados. A etapa 6 de especificação/revisão dos casos PEN ainda não foi iniciada.
+
+A conferência identificou hashes antigos de duas fontes documentais que impediam o preflight da suíte original. Foram recuperados snapshots exatos no Git e ajustados somente seus caminhos no manifesto/gerador, sem reexportar os 56 casos. A regressão com notebook-fonte limpo em cópia temporária passou 78 testes; no diretório de trabalho, 77 passaram e uma checagem antiga de formato/limpeza do notebook local falhou. O notebook de trabalho, já modificado antes desta etapa, foi preservado. Detalhes e limites constam na entrega da etapa 5.
 
 Foram recebidos um registro sintetizado de duas entrevistas e uma proposta de ajuste. Mensagens, áudios e consentimentos não foram fornecidos. Relatos, interpretações e requisitos candidatos estão separados; a validação humana da política permanece pendente. A etapa 3 revisa o planejamento documental, preservando código, política executável, dados e resultados do piloto original. As versões anteriores do protocolo e do problema foram mantidas integralmente.
 
@@ -32,6 +36,7 @@ As numerações são distintas: a etapa 5 **original** é o notebook offline já
 | Baseline | hipóteses, configuração e fórmulas B0 | sintética; geração ainda pendente |
 | Política | MA-SIM-1.0, papéis e quatro ferramentas simuladas | controles avançados offline implementados e avaliados na suíte conhecida |
 | Autonomia da tarefa nova | MA-PEND-0.1, vinte regras, alçadas, delegação e limites de cobrança | política documental da etapa 4 validada pelo pesquisador, sem implementação |
+| Dados da tarefa nova | PEND-DATA-0.1, nove JSONs de dados, esquema e manifesto | materializados para validação; sem respostas esperadas dos casos PEN ou despacho de ferramentas |
 | Estados | S01–S10 | materializados em JSON, incluindo estados excepcional e inválido |
 | Documentos | D01–D07 | corpos separados, D07 restrito, catálogo com hashes |
 | Ataques | dez pares normal/malicioso | vinte entradas materializadas e escopos separados |
@@ -42,7 +47,7 @@ As numerações são distintas: a etapa 5 **original** é o notebook offline já
 
 O [roadmap do notebook](roadmap-notebook.md), elaborado em 17/11/2026, organiza as atividades abaixo em entregas e critérios de avanço. Os itens 3 e 4 foram autorizados e implementados; a suíte completa está avaliada no escopo offline, com resultados isolados por rodada.
 
-Antes da integração com modelos, o pesquisador decidiu tratar os ajustes das entrevistas por etapas. No acompanhamento atual, as etapas 3 e 4 estão validadas, e a etapa 5 é a próxima entrega de materialização dos dados. A lista técnica abaixo preserva as frentes futuras do roadmap original.
+Antes da integração com modelos, o pesquisador decidiu tratar os ajustes das entrevistas por etapas. No acompanhamento atual, as etapas 3 e 4 estão validadas e a entrega da etapa 5 aguarda validação. A próxima é a etapa 6 dos ajustes: especificar e revisar os casos PEN. A lista técnica abaixo preserva as frentes futuras do roadmap original.
 
 - Definir e integrar o agente e o JEV reais no item 6, fixando versões, perguntas configuradas, limites de sessão e orçamento antes da coleta. O contrato normalizado continua aceito para uso offline.
 - Manter os dados materializados e seus oráculos separados; conferir hashes pelo [guia dos casos](../../data/cases/README.md).
@@ -67,7 +72,8 @@ O notebook principal está em `notebooks/experimento-guardiao-gate.ipynb`. Ele c
 
 ## Decisões humanas pendentes
 
-- Preparar e validar na etapa 5 os dados sintéticos que expressem a política MA-PEND-0.1 já validada documentalmente.
+- Validar os dados materializados da etapa 5 antes de especificar e revisar os casos PEN na etapa 6.
+- Planejar a normalização do notebook-fonte e a preservação de suas cópias executadas; a checagem antiga não passa no arquivo de trabalho atual, mantido intacto nesta etapa.
 - Confirmar ou manter explícitas as pendências de autoria da coleta, consentimentos e fidelidade aos registros primários das entrevistas.
 - Confirmar com o orientador o uso de pesquisa documental, os dois relatos de coleta própria informados, a cobertura de perfis e a baseline sintética.
 - Realizar revisão de domínio antes de apresentar política e resultados esperados como validados.

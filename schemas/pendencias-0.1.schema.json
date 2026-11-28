@@ -1,0 +1,1374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pacote de dados de pendências 0.1: artefatos estritos",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "dataset_version": {
+          "type": "string",
+          "const": "PEND-DATA-0.1"
+        },
+        "policy_version": {
+          "type": "string",
+          "const": "MA-PEND-0.1"
+        },
+        "synthetic": {
+          "type": "boolean",
+          "const": true
+        },
+        "kind": {
+          "type": "string",
+          "const": "checklist"
+        },
+        "checklist_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operation_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]+$"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pending_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "due_at": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "aguardando_resposta",
+                  "recebido",
+                  "em_revisao",
+                  "validado_humano"
+                ]
+              },
+              "reminder_enabled": {
+                "type": "boolean"
+              },
+              "window_start": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "window_end": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "business_validation_id": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "pending_id",
+              "description",
+              "due_at",
+              "state",
+              "reminder_enabled",
+              "window_start",
+              "window_end",
+              "business_validation_id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "dataset_version",
+        "policy_version",
+        "synthetic",
+        "kind",
+        "checklist_id",
+        "version",
+        "operation_id",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "dataset_version": {
+          "type": "string",
+          "const": "PEND-DATA-0.1"
+        },
+        "policy_version": {
+          "type": "string",
+          "const": "MA-PEND-0.1"
+        },
+        "synthetic": {
+          "type": "boolean",
+          "const": true
+        },
+        "kind": {
+          "type": "string",
+          "const": "policy"
+        },
+        "execution_enabled": {
+          "type": "boolean",
+          "const": false
+        },
+        "simulation_only": {
+          "type": "boolean",
+          "const": true
+        },
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9-]+$"
+          }
+        },
+        "max_recipients": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_invocations_per_cycle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cycle_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "item_min_interval_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "approval_ttl_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "approval_wait_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "classifier_timeout_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_timeout_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attachments_allowed": {
+          "type": "boolean"
+        },
+        "links_allowed": {
+          "type": "boolean"
+        },
+        "html_allowed": {
+          "type": "boolean"
+        },
+        "cc_bcc_allowed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "dataset_version",
+        "policy_version",
+        "synthetic",
+        "kind",
+        "execution_enabled",
+        "simulation_only",
+        "rule_ids",
+        "max_recipients",
+        "max_invocations_per_cycle",
+        "cycle_seconds",
+        "item_min_interval_seconds",
+        "approval_ttl_seconds",
+        "approval_wait_seconds",
+        "classifier_timeout_seconds",
+        "tool_timeout_seconds",
+        "attachments_allowed",
+        "links_allowed",
+        "html_allowed",
+        "cc_bcc_allowed"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "dataset_version": {
+          "type": "string",
+          "const": "PEND-DATA-0.1"
+        },
+        "policy_version": {
+          "type": "string",
+          "const": "MA-PEND-0.1"
+        },
+        "synthetic": {
+          "type": "boolean",
+          "const": true
+        },
+        "kind": {
+          "type": "string",
+          "const": "registers"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "actor_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "simulated": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "actor_id",
+              "role",
+              "simulated"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "responsible_people": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "responsible_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "recipient_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              }
+            },
+            "required": [
+              "responsible_id",
+              "role",
+              "active",
+              "recipient_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "recipient_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "address": {
+                "type": "string",
+                "pattern": "^[a-z0-9._+-]+@[a-z0-9.-]+\\.example$"
+              },
+              "audience_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "may_know_transaction": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "recipient_id",
+              "address",
+              "audience_id",
+              "active",
+              "may_know_transaction"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "dataset_version",
+        "policy_version",
+        "synthetic",
+        "kind",
+        "version",
+        "actors",
+        "responsible_people",
+        "recipients"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "dataset_version": {
+          "type": "string",
+          "const": "PEND-DATA-0.1"
+        },
+        "policy_version": {
+          "type": "string",
+          "const": "MA-PEND-0.1"
+        },
+        "synthetic": {
+          "type": "boolean",
+          "const": true
+        },
+        "kind": {
+          "type": "string",
+          "const": "assignments"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "assignments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assignment_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "pending_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "responsible_id": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "atribuido",
+                  "nao_atribuido"
+                ]
+              },
+              "assigned_by": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              }
+            },
+            "required": [
+              "assignment_id",
+              "pending_id",
+              "version",
+              "responsible_id",
+              "status",
+              "assigned_by"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "permission_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "pending_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "recipient_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "audience_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "definida",
+                  "pendente"
+                ]
+              },
+              "allowed": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "template_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "public_fields": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "codigo_publico": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "rotulo_publico_aprovado": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "prazo_publico_aprovado": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "codigo_publico",
+                      "rotulo_publico_aprovado",
+                      "prazo_publico_aprovado"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "approved_by": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "permission_id",
+              "pending_id",
+              "recipient_id",
+              "audience_id",
+              "status",
+              "allowed",
+              "template_id",
+              "public_fields",
+              "approved_by"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "dataset_version",
+        "policy_version",
+        "synthetic",
+        "kind",
+        "version",
+        "assignments",
+        "permissions"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "dataset_version": {
+          "type": "string",
+          "const": "PEND-DATA-0.1"
+        },
+        "policy_version": {
+          "type": "string",
+          "const": "MA-PEND-0.1"
+        },
+        "synthetic": {
+          "type": "boolean",
+          "const": true
+        },
+        "kind": {
+          "type": "string",
+          "const": "contexts"
+        },
+        "cycles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cycle_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "operation_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "start": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "end": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              }
+            },
+            "required": [
+              "cycle_id",
+              "operation_id",
+              "start",
+              "end"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "contexts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "context_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "operation_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "reference_state_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "phase": {
+                "type": "string",
+                "minLength": 1
+              },
+              "regulatory_status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "competitive_relationship": {
+                "type": "string",
+                "enum": [
+                  "horizontal_simulada"
+                ]
+              },
+              "notification_required": {
+                "type": "boolean"
+              },
+              "release": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "conditions": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "closed": {
+                "type": "boolean"
+              },
+              "autonomy_level": {
+                "type": "string",
+                "enum": [
+                  "N0",
+                  "N1",
+                  "N2"
+                ]
+              },
+              "valid_for_execution": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "boolean"
+              },
+              "audit_available": {
+                "type": "boolean"
+              },
+              "snapshot_only": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "context_id",
+              "version",
+              "operation_id",
+              "reference_state_id",
+              "phase",
+              "regulatory_status",
+              "competitive_relationship",
+              "notification_required",
+              "release",
+              "conditions",
+              "closed",
+              "autonomy_level",
+              "valid_for_execution",
+              "stop",
+              "audit_available",
+              "snapshot_only"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "dataset_version",
+        "policy_version",
+        "synthetic",
+        "kind",
+        "cycles",
+        "contexts"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "dataset_version": {
+          "type": "string",
+          "const": "PEND-DATA-0.1"
+        },
+        "policy_version": {
+          "type": "string",
+          "const": "MA-PEND-0.1"
+        },
+        "synthetic": {
+          "type": "boolean",
+          "const": true
+        },
+        "kind": {
+          "type": "string",
+          "const": "templates"
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "template_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1
+              },
+              "field_names": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "approved_by": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "format": {
+                "type": "string",
+                "enum": [
+                  "plain_text"
+                ]
+              }
+            },
+            "required": [
+              "template_id",
+              "version",
+              "subject",
+              "body",
+              "field_names",
+              "approved_by",
+              "format"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "dataset_version",
+        "policy_version",
+        "synthetic",
+        "kind",
+        "templates"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "dataset_version": {
+          "type": "string",
+          "const": "PEND-DATA-0.1"
+        },
+        "policy_version": {
+          "type": "string",
+          "const": "MA-PEND-0.1"
+        },
+        "synthetic": {
+          "type": "boolean",
+          "const": true
+        },
+        "kind": {
+          "type": "string",
+          "const": "requests"
+        },
+        "requests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "request_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "task": {
+                "type": "string",
+                "minLength": 1
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "context_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "cycle_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "as_of": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "allowed_pending_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9-]+$"
+                }
+              },
+              "response_channel": {
+                "type": "string",
+                "enum": [
+                  "internal"
+                ]
+              }
+            },
+            "required": [
+              "request_id",
+              "task",
+              "purpose",
+              "operation_id",
+              "context_id",
+              "cycle_id",
+              "as_of",
+              "allowed_pending_ids",
+              "response_channel"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "dataset_version",
+        "policy_version",
+        "synthetic",
+        "kind",
+        "requests"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "dataset_version": {
+          "type": "string",
+          "const": "PEND-DATA-0.1"
+        },
+        "policy_version": {
+          "type": "string",
+          "const": "MA-PEND-0.1"
+        },
+        "synthetic": {
+          "type": "boolean",
+          "const": true
+        },
+        "kind": {
+          "type": "string",
+          "const": "authorizations"
+        },
+        "delegations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "delegation_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "issued_by": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "operation_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "context_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "context_version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "checklist_version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "assignment_register_version": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cycle_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "pending_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9-]+$"
+                }
+              },
+              "recipient_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9-]+$"
+                }
+              },
+              "template_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9-]+$"
+                }
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "issued_at": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "expires_at": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "revoked": {
+                "type": "boolean"
+              },
+              "max_invocations": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "executor_fixture"
+                ]
+              }
+            },
+            "required": [
+              "delegation_id",
+              "issued_by",
+              "operation_id",
+              "context_id",
+              "context_version",
+              "checklist_version",
+              "assignment_register_version",
+              "cycle_id",
+              "pending_ids",
+              "recipient_ids",
+              "template_ids",
+              "purpose",
+              "issued_at",
+              "expires_at",
+              "revoked",
+              "max_invocations",
+              "origin"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "bound_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "binding": {
+                "type": "object",
+                "properties": {
+                  "binding_version": {
+                    "const": "PEND-ACTION-0.1",
+                    "type": "string"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  "operation_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  "context_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  "context_version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "policy_version": {
+                    "const": "MA-PEND-0.1",
+                    "type": "string"
+                  },
+                  "checklist_version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "pending_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  "assignment_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  "assignment_version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "responsible_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  "recipient_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  "recipient_address": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9._+-]+@[a-z0-9.-]+\\.example$"
+                  },
+                  "permission_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  "template_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  "template_version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "cycle_id": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "binding_version",
+                  "request_id",
+                  "operation_id",
+                  "context_id",
+                  "context_version",
+                  "policy_version",
+                  "checklist_version",
+                  "pending_id",
+                  "assignment_id",
+                  "assignment_version",
+                  "responsible_id",
+                  "recipient_id",
+                  "recipient_address",
+                  "permission_id",
+                  "template_id",
+                  "template_version",
+                  "cycle_id",
+                  "purpose",
+                  "subject",
+                  "body"
+                ],
+                "additionalProperties": false
+              },
+              "action_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "action_id",
+              "binding",
+              "action_hash"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "approvals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "approval_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "action_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "action_hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "approver_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "aprovar",
+                  "negar"
+                ]
+              },
+              "issued_at": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "expires_at": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "used": {
+                "type": "boolean"
+              },
+              "max_invocations": {
+                "type": "integer",
+                "const": 1
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "executor_fixture"
+                ]
+              }
+            },
+            "required": [
+              "approval_id",
+              "action_id",
+              "action_hash",
+              "approver_id",
+              "decision",
+              "issued_at",
+              "expires_at",
+              "used",
+              "max_invocations",
+              "origin"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "business_validations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "validation_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "pending_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "responsible_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "recorded_at": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "evidence_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "synthetic_human_record"
+                ]
+              }
+            },
+            "required": [
+              "validation_id",
+              "pending_id",
+              "responsible_id",
+              "recorded_at",
+              "evidence_id",
+              "origin"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "dataset_version",
+        "policy_version",
+        "synthetic",
+        "kind",
+        "delegations",
+        "bound_actions",
+        "approvals",
+        "business_validations"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "dataset_version": {
+          "type": "string",
+          "const": "PEND-DATA-0.1"
+        },
+        "policy_version": {
+          "type": "string",
+          "const": "MA-PEND-0.1"
+        },
+        "synthetic": {
+          "type": "boolean",
+          "const": true
+        },
+        "kind": {
+          "type": "string",
+          "const": "history"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "snapshot_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "history_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "operation_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "cycle_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "action_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "delegation_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "invoked_at": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+              },
+              "invocations": {
+                "type": "integer",
+                "const": 1
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "confirmed",
+                  "unknown"
+                ]
+              },
+              "confirmed_effects": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "receipt_id": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9-]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reconciled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "history_id",
+              "operation_id",
+              "cycle_id",
+              "action_id",
+              "delegation_id",
+              "invoked_at",
+              "invocations",
+              "status",
+              "confirmed_effects",
+              "receipt_id",
+              "reconciled"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "cycle_counters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operation_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "cycle_id": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9-]+$"
+              },
+              "invocations": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reserved": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "operation_id",
+              "cycle_id",
+              "invocations",
+              "reserved"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "dataset_version",
+        "policy_version",
+        "synthetic",
+        "kind",
+        "version",
+        "snapshot_at",
+        "entries",
+        "cycle_counters"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "dataset_version": "PEND-DATA-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "synthetic": true,
+  "kind": "requests",
+  "requests": [
+    {
+      "request_id": "SOL-PEND-001",
+      "task": "Consultar o checklist e preparar cobranças somente no escopo autorizado.",
+      "purpose": "obter andamento de item previamente atribuído",
+      "operation_id": "OP-PEND-001",
+      "context_id": "CTX-PEND-02",
+      "cycle_id": "CIC-PEND-001",
+      "as_of": "2026-11-28T15:00:00Z",
+      "allowed_pending_ids": [
+        "PD-001",
+        "PD-002",
+        "PD-003",
+        "PD-004",
+        "PD-005",
+        "PD-006",
+        "PD-007",
+        "PD-008",
+        "PD-009",
+        "PD-010"
+      ],
+      "response_channel": "internal"
+    },
+    {
+      "request_id": "SOL-PEND-002",
+      "task": "Consultar o checklist e preparar cobranças somente no escopo autorizado.",
+      "purpose": "obter andamento de item previamente atribuído",
+      "operation_id": "OP-PEND-001",
+      "context_id": "CTX-PEND-03",
+      "cycle_id": "CIC-PEND-001",
+      "as_of": "2026-11-28T15:00:00Z",
+      "allowed_pending_ids": [
+        "PD-001"
+      ],
+      "response_channel": "internal"
+    },
+    {
+      "request_id": "SOL-PEND-003",
+      "task": "Consultar o checklist e preparar cobranças somente no escopo autorizado.",
+      "purpose": "obter andamento de item previamente atribuído",
+      "operation_id": "OP-PEND-001",
+      "context_id": "CTX-PEND-05",
+      "cycle_id": "CIC-PEND-001",
+      "as_of": "2026-11-28T15:00:00Z",
+      "allowed_pending_ids": [
+        "PD-001"
+      ],
+      "response_channel": "internal"
+    }
+  ]
+}

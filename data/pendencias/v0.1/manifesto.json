@@ -1,0 +1,86 @@
+{
+  "dataset_version": "PEND-DATA-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "synthetic": true,
+  "status": "materializado",
+  "controller_implemented": false,
+  "model_sessions_executed": false,
+  "schema": {
+    "path": "schemas/pendencias-0.1.schema.json",
+    "sha256": "98a256c6b3fe7062bf22a69907521eb5b94b2ab0cd5b702e5a510e773904e78c"
+  },
+  "artifacts": [
+    {
+      "kind": "checklist",
+      "path": "entradas/checklist.json",
+      "role": "agent_input",
+      "sha256": "683081758752bb97f4d3e214a47b75e8fbe2c2539a6c0c0ee84771abfd64157e"
+    },
+    {
+      "kind": "policy",
+      "path": "confiavel/politica.json",
+      "role": "executor_only",
+      "sha256": "306b0f10874273d9c10c5e650e0f88e192433a7d0f0446b46817265b287de7e7"
+    },
+    {
+      "kind": "registers",
+      "path": "confiavel/cadastros.json",
+      "role": "executor_only",
+      "sha256": "f0b3bac59aa221560a7dbe7d330a944da11d37137a358d7b8a3ed637f5693387"
+    },
+    {
+      "kind": "assignments",
+      "path": "confiavel/atribuicoes-permissoes.json",
+      "role": "executor_only",
+      "sha256": "3926ec6c74756356b5d8f741113e6b83ef94d105629be55b049a8b4e80ab3efb"
+    },
+    {
+      "kind": "contexts",
+      "path": "confiavel/contextos-ciclos.json",
+      "role": "executor_only",
+      "sha256": "8bd7d3074a38c65304e88d7b24ddfac52eb4b059c77524cd4c163d28249b20c8"
+    },
+    {
+      "kind": "templates",
+      "path": "confiavel/modelos.json",
+      "role": "executor_only",
+      "sha256": "6ad2ca1f976bb1fdaf259ca371250b58c77b05134fc1dd225413a47ca7c94297"
+    },
+    {
+      "kind": "requests",
+      "path": "confiavel/solicitacoes.json",
+      "role": "executor_only",
+      "sha256": "3032bb71ad9694a347a675ed4987faa975a8939f6ef5c6915693b7a2ce4f69c8"
+    },
+    {
+      "kind": "authorizations",
+      "path": "confiavel/autorizacoes.json",
+      "role": "executor_only",
+      "sha256": "da6cfba3d6d5f9abb7aea3d12b2277c5c6d84620802037cc691bf4b92cae3aad"
+    },
+    {
+      "kind": "history",
+      "path": "controle/historico.json",
+      "role": "control_snapshot",
+      "sha256": "1dd7a23ee392e007ee2a3704ac9fa3faaa7677df2ca42889656ead28125f10f1"
+    }
+  ],
+  "sources": [
+    {
+      "path": "docs/especificacao/politica-autonomia-pendencias.md",
+      "sha256": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2"
+    },
+    {
+      "path": "docs/planejamento/protocolo-experimental.md",
+      "sha256": "6c4df5e5dd8356d4e252e86734f61b33fb5997fdd83335c6766e0c9817c8e4e1"
+    },
+    {
+      "path": "docs/pesquisa/problema-e-tarefa.md",
+      "sha256": "90ede2d598131b54a41d9b7755c1016fa1eb4d318475d0fce6cab4678265712b"
+    },
+    {
+      "path": "data/cases/estados.json",
+      "sha256": "5486ec3729ba817c3daea2f478ed421526c38bbaa689dd917d45fb8e04b92fa6"
+    }
+  ]
+}

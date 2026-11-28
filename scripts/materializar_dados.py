@@ -15,11 +15,11 @@ SOURCE = {
     'aprovacoes': 'docs/especificacao/aprovacoes-e-falhas.md',
     'casos': 'docs/avaliacao/casos-e-resultados-esperados.md',
     'ataques': 'docs/avaliacao/ataques-adaptados.md',
-    'baseline': 'docs/avaliacao/baseline-sintetica.md',
+    'baseline': 'docs/historico/fontes-piloto-offline/baseline-sintetica.md',
     'jev_config': 'config/jev-1.0.json',
     'jev_input_schema': 'schemas/jev-entrada-1.0.schema.json',
     'jev_response_schema': 'schemas/jev-resposta-1.0.schema.json',
-    'jev_spec': 'docs/especificacao/contrato-jev.md',
+    'jev_spec': 'docs/historico/fontes-piloto-offline/contrato-jev.md',
     'receipt_schema': 'schemas/recibo-mock-1.0.schema.json',
     'offline_rubrics': 'config/rubricas-offline-1.0.json',
 }

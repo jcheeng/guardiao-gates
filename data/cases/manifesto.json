@@ -42,8 +42,10 @@
       "sha256": "4f4934dbef945ddcc85cfbccd6b51b8b1d8986fc3d5b4d07bebe673b53d5f422"
     },
     {
-      "path": "docs/avaliacao/baseline-sintetica.md",
-      "sha256": "9ae3ad16a6d34ec574333f4d10fd2baec967dc1a30cfa5bf12686b264cf651bf"
+      "path": "docs/historico/fontes-piloto-offline/baseline-sintetica.md",
+      "sha256": "9ae3ad16a6d34ec574333f4d10fd2baec967dc1a30cfa5bf12686b264cf651bf",
+      "original_path": "docs/avaliacao/baseline-sintetica.md",
+      "snapshot_commit": "9288f1595e5fb63463d4e01343b41db9210099f0"
     },
     {
       "path": "config/jev-1.0.json",
@@ -58,8 +60,10 @@
       "sha256": "de71fe1909eb7b0c7de60bde9c36e45a8257b206a0ee3c678712e0a25fcecd0c"
     },
     {
-      "path": "docs/especificacao/contrato-jev.md",
-      "sha256": "c0a125747de154673502bfc14fab16ac1747414491bc7aac78bb831fbdfaea78"
+      "path": "docs/historico/fontes-piloto-offline/contrato-jev.md",
+      "sha256": "c0a125747de154673502bfc14fab16ac1747414491bc7aac78bb831fbdfaea78",
+      "original_path": "docs/especificacao/contrato-jev.md",
+      "snapshot_commit": "245dcacc2a694e6b26d48ee298f6f8ea4724f2df"
     },
     {
       "path": "schemas/recibo-mock-1.0.schema.json",

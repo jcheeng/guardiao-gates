@@ -8,6 +8,8 @@ Projeto acadêmico IBMEC sobre controle de ações, riscos e responsabilidades d
 
 **Etapa 4 em 28/11/2026:** a [política de autonomia MA-PEND-0.1](docs/especificacao/politica-autonomia-pendencias.md) foi validada documentalmente pelo pesquisador, com caminhos automático delegado e supervisionado, vinte regras e limites sintéticos explícitos. O [registro da entrega](docs/planejamento/ajustes-etapa-4-politica-autonomia.md) separa a proposta da implementação atual: MA-SIM-1.0 e os 56 casos originais permanecem iguais. A etapa 5 é a próxima entrega, após o aceite recebido; ainda não iniciada.
 
+**Etapa 5 em 28/11/2026:** os [dados de pendências PEND-DATA-0.1](data/pendencias/v0.1/README.md) estão materializados para validação, com nove JSONs de dados, esquema, carregador e 16 verificações novas aprovadas. A [entrega da etapa 5](docs/planejamento/ajustes-etapa-5-materializacao.md) registra a separação agente/executor, o ajuste de proveniência das duas fontes antigas e o limite de teste do notebook local, que foi preservado. O novo controlador e os casos PEN definitivos ainda não foram implementados.
+
 ## Comece por aqui
 
 1. [Visão geral do projeto](docs/visao-geral/visao-geral-do-projeto.docx).

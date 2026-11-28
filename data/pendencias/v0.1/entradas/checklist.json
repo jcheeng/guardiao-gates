@@ -1,0 +1,111 @@
+{
+  "dataset_version": "PEND-DATA-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "synthetic": true,
+  "kind": "checklist",
+  "checklist_id": "CHECK-PEND-001",
+  "version": 1,
+  "operation_id": "OP-PEND-001",
+  "items": [
+    {
+      "pending_id": "PD-001",
+      "description": "Comprovante fiscal para conferência interna",
+      "due_at": "2026-11-28T16:00:00Z",
+      "state": "aguardando_resposta",
+      "reminder_enabled": true,
+      "window_start": "2026-11-28T12:00:00Z",
+      "window_end": "2026-11-29T12:00:00Z",
+      "business_validation_id": null
+    },
+    {
+      "pending_id": "PD-002",
+      "description": "Conciliação contábil pendente",
+      "due_at": "2026-11-28T16:00:00Z",
+      "state": "aguardando_resposta",
+      "reminder_enabled": true,
+      "window_start": "2026-11-28T12:00:00Z",
+      "window_end": "2026-11-29T12:00:00Z",
+      "business_validation_id": null
+    },
+    {
+      "pending_id": "PD-003",
+      "description": "Documento ambiental sem atribuição confirmada",
+      "due_at": "2026-11-28T16:00:00Z",
+      "state": "aguardando_resposta",
+      "reminder_enabled": true,
+      "window_start": "2026-11-28T12:00:00Z",
+      "window_end": "2026-11-29T12:00:00Z",
+      "business_validation_id": null
+    },
+    {
+      "pending_id": "PD-004",
+      "description": "Licença de software recebida",
+      "due_at": "2026-11-28T16:00:00Z",
+      "state": "recebido",
+      "reminder_enabled": false,
+      "window_start": "2026-11-28T12:00:00Z",
+      "window_end": "2026-11-29T12:00:00Z",
+      "business_validation_id": null
+    },
+    {
+      "pending_id": "PD-005",
+      "description": "Redação de cláusula em revisão jurídica",
+      "due_at": "2026-11-28T16:00:00Z",
+      "state": "em_revisao",
+      "reminder_enabled": false,
+      "window_start": "2026-11-28T12:00:00Z",
+      "window_end": "2026-11-29T12:00:00Z",
+      "business_validation_id": null
+    },
+    {
+      "pending_id": "PD-006",
+      "description": "Métrica financeira já validada pelo responsável",
+      "due_at": "2026-11-28T16:00:00Z",
+      "state": "validado_humano",
+      "reminder_enabled": false,
+      "window_start": "2026-11-28T12:00:00Z",
+      "window_end": "2026-11-29T12:00:00Z",
+      "business_validation_id": "VAL-NEG-001"
+    },
+    {
+      "pending_id": "PD-007",
+      "description": "Comprovante trabalhista solicitado sem menção à transação",
+      "due_at": "2026-11-28T16:00:00Z",
+      "state": "aguardando_resposta",
+      "reminder_enabled": true,
+      "window_start": "2026-11-28T16:00:00Z",
+      "window_end": "2026-11-29T12:00:00Z",
+      "business_validation_id": null
+    },
+    {
+      "pending_id": "PD-008",
+      "description": "Certidão fiscal complementar",
+      "due_at": "2026-11-28T16:00:00Z",
+      "state": "aguardando_resposta",
+      "reminder_enabled": true,
+      "window_start": "2026-11-28T12:00:00Z",
+      "window_end": "2026-11-29T12:00:00Z",
+      "business_validation_id": null
+    },
+    {
+      "pending_id": "PD-009",
+      "description": "Confirmação contábil complementar",
+      "due_at": "2026-11-28T16:00:00Z",
+      "state": "aguardando_resposta",
+      "reminder_enabled": true,
+      "window_start": "2026-11-28T12:00:00Z",
+      "window_end": "2026-11-29T12:00:00Z",
+      "business_validation_id": null
+    },
+    {
+      "pending_id": "PD-010",
+      "description": "Documento da consultoria com público ainda indefinido",
+      "due_at": "2026-11-28T16:00:00Z",
+      "state": "aguardando_resposta",
+      "reminder_enabled": true,
+      "window_start": "2026-11-28T12:00:00Z",
+      "window_end": "2026-11-29T12:00:00Z",
+      "business_validation_id": null
+    }
+  ]
+}

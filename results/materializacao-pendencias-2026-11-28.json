@@ -1,0 +1,46 @@
+{
+  "dataset_version": "PEND-DATA-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "artifacts": 9,
+  "pending_items": 10,
+  "responsible_people": 5,
+  "recipients": 5,
+  "actors": 9,
+  "contexts": 10,
+  "cycles": 2,
+  "requests": 3,
+  "templates": 1,
+  "delegations": 1,
+  "specific_approvals": 3,
+  "seeded_historical_invocations": 2,
+  "seeded_unknown_effects": 1,
+  "data_integrity": "validada",
+  "controller_implemented": false,
+  "agent_tests_executed": false,
+  "new_tool_invocations": 0,
+  "record_date": "2026-11-28",
+  "stage": "ajustes-5-materializacao",
+  "researcher_validation": "pendente",
+  "new_data_tests": {
+    "total": 16,
+    "passed": 16
+  },
+  "regression_clean_reference": {
+    "total": 78,
+    "passed": 78,
+    "notebook_source": "HEAD:notebooks/experimento-guardiao-gate.ipynb, somente em cópia temporária"
+  },
+  "working_directory_suite": {
+    "total": 78,
+    "passed": 77,
+    "errors": 1,
+    "affected_test": "test_source_is_clean_and_all_cells_compile",
+    "reason": "Notebook local pré-existente com fonte em listas e outputs; teste antigo pressupõe strings/fonte limpa. Arquivo preservado."
+  },
+  "provenance_repair": {
+    "previous_preflight_errors": 4,
+    "source_snapshot_hashes_matched": true,
+    "cases_reexported": false
+  },
+  "test_units_note": "Testes de software, itens do checklist, solicitações e casos experimentais não são a mesma unidade."
+}

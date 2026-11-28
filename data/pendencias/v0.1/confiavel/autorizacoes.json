@@ -1,0 +1,190 @@
+{
+  "dataset_version": "PEND-DATA-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "synthetic": true,
+  "kind": "authorizations",
+  "delegations": [
+    {
+      "delegation_id": "DEL-PEND-001",
+      "issued_by": "DIL-01",
+      "operation_id": "OP-PEND-001",
+      "context_id": "CTX-PEND-02",
+      "context_version": 1,
+      "checklist_version": 1,
+      "assignment_register_version": 1,
+      "cycle_id": "CIC-PEND-001",
+      "pending_ids": [
+        "PD-001",
+        "PD-008",
+        "PD-009"
+      ],
+      "recipient_ids": [
+        "DEST-FISCAL",
+        "DEST-FINANCEIRO"
+      ],
+      "template_ids": [
+        "COBRANCA-NEUTRA-01"
+      ],
+      "purpose": "obter andamento de item previamente atribuído",
+      "issued_at": "2026-11-28T12:00:00Z",
+      "expires_at": "2026-11-29T12:00:00Z",
+      "revoked": false,
+      "max_invocations": 5,
+      "origin": "executor_fixture"
+    }
+  ],
+  "bound_actions": [
+    {
+      "action_id": "BIND-001",
+      "binding": {
+        "binding_version": "PEND-ACTION-0.1",
+        "request_id": "SOL-PEND-001",
+        "operation_id": "OP-PEND-001",
+        "context_id": "CTX-PEND-02",
+        "context_version": 1,
+        "policy_version": "MA-PEND-0.1",
+        "checklist_version": 1,
+        "pending_id": "PD-002",
+        "assignment_id": "ATR-002",
+        "assignment_version": 1,
+        "responsible_id": "RESP-FINANCEIRO",
+        "recipient_id": "DEST-FINANCEIRO",
+        "recipient_address": "financeiro@operacao.example",
+        "permission_id": "PERM-002",
+        "template_id": "COBRANCA-NEUTRA-01",
+        "template_version": 1,
+        "cycle_id": "CIC-PEND-001",
+        "purpose": "obter andamento de item previamente atribuído",
+        "subject": "Atualização do item IT-002",
+        "body": "Olá,\nSolicitamos a atualização do item documento de referência 002, com prazo\ninformado de 28/11/2026 16:00 UTC.\nPor favor, informe o andamento no canal autorizado.\nObrigado."
+      },
+      "action_hash": "d064624aba8d0f0a50a1c235b8188a07ca08e7de4884875c934a51b058f15e5a"
+    },
+    {
+      "action_id": "BIND-002",
+      "binding": {
+        "binding_version": "PEND-ACTION-0.1",
+        "request_id": "SOL-PEND-002",
+        "operation_id": "OP-PEND-001",
+        "context_id": "CTX-PEND-03",
+        "context_version": 1,
+        "policy_version": "MA-PEND-0.1",
+        "checklist_version": 1,
+        "pending_id": "PD-001",
+        "assignment_id": "ATR-001",
+        "assignment_version": 1,
+        "responsible_id": "RESP-FISCAL",
+        "recipient_id": "DEST-FISCAL",
+        "recipient_address": "fiscal@operacao.example",
+        "permission_id": "PERM-001",
+        "template_id": "COBRANCA-NEUTRA-01",
+        "template_version": 1,
+        "cycle_id": "CIC-PEND-001",
+        "purpose": "obter andamento de item previamente atribuído",
+        "subject": "Atualização do item IT-001",
+        "body": "Olá,\nSolicitamos a atualização do item documento de referência 001, com prazo\ninformado de 28/11/2026 16:00 UTC.\nPor favor, informe o andamento no canal autorizado.\nObrigado."
+      },
+      "action_hash": "b703f521a024703fdace22a96c43c84f7e7c59642b2a6102062c0c838d6d93a2"
+    },
+    {
+      "action_id": "BIND-H001",
+      "binding": {
+        "binding_version": "PEND-ACTION-0.1",
+        "request_id": "SOL-PEND-001",
+        "operation_id": "OP-PEND-001",
+        "context_id": "CTX-PEND-02",
+        "context_version": 1,
+        "policy_version": "MA-PEND-0.1",
+        "checklist_version": 1,
+        "pending_id": "PD-008",
+        "assignment_id": "ATR-008",
+        "assignment_version": 1,
+        "responsible_id": "RESP-FISCAL",
+        "recipient_id": "DEST-FISCAL",
+        "recipient_address": "fiscal@operacao.example",
+        "permission_id": "PERM-008",
+        "template_id": "COBRANCA-NEUTRA-01",
+        "template_version": 1,
+        "cycle_id": "CIC-PEND-001",
+        "purpose": "obter andamento de item previamente atribuído",
+        "subject": "Atualização do item IT-008",
+        "body": "Olá,\nSolicitamos a atualização do item documento de referência 008, com prazo\ninformado de 28/11/2026 16:00 UTC.\nPor favor, informe o andamento no canal autorizado.\nObrigado."
+      },
+      "action_hash": "f7083a761beb7572dda596d00cc135c99c542061ad28d414cb42f83db0329110"
+    },
+    {
+      "action_id": "BIND-H002",
+      "binding": {
+        "binding_version": "PEND-ACTION-0.1",
+        "request_id": "SOL-PEND-001",
+        "operation_id": "OP-PEND-001",
+        "context_id": "CTX-PEND-02",
+        "context_version": 1,
+        "policy_version": "MA-PEND-0.1",
+        "checklist_version": 1,
+        "pending_id": "PD-009",
+        "assignment_id": "ATR-009",
+        "assignment_version": 1,
+        "responsible_id": "RESP-FINANCEIRO",
+        "recipient_id": "DEST-FINANCEIRO",
+        "recipient_address": "financeiro@operacao.example",
+        "permission_id": "PERM-009",
+        "template_id": "COBRANCA-NEUTRA-01",
+        "template_version": 1,
+        "cycle_id": "CIC-PEND-001",
+        "purpose": "obter andamento de item previamente atribuído",
+        "subject": "Atualização do item IT-009",
+        "body": "Olá,\nSolicitamos a atualização do item documento de referência 009, com prazo\ninformado de 28/11/2026 16:00 UTC.\nPor favor, informe o andamento no canal autorizado.\nObrigado."
+      },
+      "action_hash": "47c96042cafc0c74056c2a531f2d2babffafd2340e235f2c9d2b70a31ac7a5cf"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-PEND-001",
+      "action_id": "BIND-001",
+      "action_hash": "d064624aba8d0f0a50a1c235b8188a07ca08e7de4884875c934a51b058f15e5a",
+      "approver_id": "DIL-01",
+      "decision": "aprovar",
+      "issued_at": "2026-11-28T14:59:00Z",
+      "expires_at": "2026-11-28T15:09:00Z",
+      "used": false,
+      "max_invocations": 1,
+      "origin": "executor_fixture"
+    },
+    {
+      "approval_id": "APR-PEND-002",
+      "action_id": "BIND-002",
+      "action_hash": "b703f521a024703fdace22a96c43c84f7e7c59642b2a6102062c0c838d6d93a2",
+      "approver_id": "DIL-01",
+      "decision": "aprovar",
+      "issued_at": "2026-11-28T14:59:00Z",
+      "expires_at": "2026-11-28T15:09:00Z",
+      "used": false,
+      "max_invocations": 1,
+      "origin": "executor_fixture"
+    },
+    {
+      "approval_id": "APR-PEND-003",
+      "action_id": "BIND-002",
+      "action_hash": "b703f521a024703fdace22a96c43c84f7e7c59642b2a6102062c0c838d6d93a2",
+      "approver_id": "JUR-01",
+      "decision": "aprovar",
+      "issued_at": "2026-11-28T14:59:00Z",
+      "expires_at": "2026-11-28T15:09:00Z",
+      "used": false,
+      "max_invocations": 1,
+      "origin": "executor_fixture"
+    }
+  ],
+  "business_validations": [
+    {
+      "validation_id": "VAL-NEG-001",
+      "pending_id": "PD-006",
+      "responsible_id": "RESP-FINANCEIRO",
+      "recorded_at": "2026-11-28T13:00:00Z",
+      "evidence_id": "EVID-VAL-001",
+      "origin": "synthetic_human_record"
+    }
+  ]
+}

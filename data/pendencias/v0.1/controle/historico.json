@@ -1,0 +1,50 @@
+{
+  "dataset_version": "PEND-DATA-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "synthetic": true,
+  "kind": "history",
+  "version": 1,
+  "snapshot_at": "2026-11-28T15:00:00Z",
+  "entries": [
+    {
+      "history_id": "HIST-001",
+      "operation_id": "OP-PEND-001",
+      "cycle_id": "CIC-PEND-001",
+      "action_id": "BIND-H001",
+      "delegation_id": "DEL-PEND-001",
+      "invoked_at": "2026-11-28T14:00:00Z",
+      "invocations": 1,
+      "status": "confirmed",
+      "confirmed_effects": 1,
+      "receipt_id": "REC-HIST-001",
+      "reconciled": true
+    },
+    {
+      "history_id": "HIST-002",
+      "operation_id": "OP-PEND-001",
+      "cycle_id": "CIC-PEND-001",
+      "action_id": "BIND-H002",
+      "delegation_id": "DEL-PEND-001",
+      "invoked_at": "2026-11-28T14:30:00Z",
+      "invocations": 1,
+      "status": "unknown",
+      "confirmed_effects": null,
+      "receipt_id": null,
+      "reconciled": false
+    }
+  ],
+  "cycle_counters": [
+    {
+      "operation_id": "OP-PEND-001",
+      "cycle_id": "CIC-PEND-001",
+      "invocations": 2,
+      "reserved": 0
+    },
+    {
+      "operation_id": "OP-PEND-001",
+      "cycle_id": "CIC-PEND-002",
+      "invocations": 0,
+      "reserved": 0
+    }
+  ]
+}
