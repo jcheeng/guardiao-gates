@@ -6,6 +6,8 @@ Projeto acadêmico IBMEC sobre controle de ações, riscos e responsabilidades d
 
 **Acompanhamento dos ajustes em 27/11/2026:** após autorizar os avanços às etapas 2 e 3, o pesquisador autorizou executar a atualização documental. O [protocolo 0.7](docs/planejamento/protocolo-experimental.md) e o [recorte de acompanhamento de pendências](docs/pesquisa/problema-e-tarefa.md) foram validados documentalmente pelo pesquisador, conforme o [registro da etapa 3](docs/planejamento/ajustes-etapa-3-protocolo-documentacao.md). Política de autonomia, materialização e implementação da nova tarefa permanecem futuras. Consentimentos e conferência primária das entrevistas continuam pendentes; o código e os resultados offline originais estão preservados.
 
+**Etapa 4 em 28/11/2026:** a [política de autonomia MA-PEND-0.1](docs/especificacao/politica-autonomia-pendencias.md) foi validada documentalmente pelo pesquisador, com caminhos automático delegado e supervisionado, vinte regras e limites sintéticos explícitos. O [registro da entrega](docs/planejamento/ajustes-etapa-4-politica-autonomia.md) separa a proposta da implementação atual: MA-SIM-1.0 e os 56 casos originais permanecem iguais. A etapa 5 é a próxima entrega, após o aceite recebido; ainda não iniciada.
+
 ## Comece por aqui
 
 1. [Visão geral do projeto](docs/visao-geral/visao-geral-do-projeto.docx).

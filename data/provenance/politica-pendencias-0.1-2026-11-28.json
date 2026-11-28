@@ -1,0 +1,88 @@
+{
+  "record_date": "2026-11-28",
+  "stage": "ajustes-4-politica-autonomia",
+  "candidate_policy_version": "MA-PEND-0.1",
+  "status": "validado_documentalmente_pelo_pesquisador",
+  "runtime_policy_version": "MA-SIM-1.0",
+  "new_policy_implemented": false,
+  "researcher_approval_received": true,
+  "human_domain_review": "pendente",
+  "stage5_started": false,
+  "new_experiments_executed": false,
+  "rules": {
+    "prefix": "PA",
+    "count": 20
+  },
+  "illustrative_examples": {
+    "prefix": "E",
+    "count": 16,
+    "official_test_cases": false
+  },
+  "synthetic_proposed_parameters": {
+    "recipients_per_message": 1,
+    "max_invocations_per_operation_cycle": 5,
+    "cycle_hours": 24,
+    "minimum_hours_between_item_invocations": 24,
+    "specific_approval_ttl_seconds": 600,
+    "approval_wait_seconds_virtual": 30,
+    "classifier_timeout_seconds_virtual": 5,
+    "tool_timeout_seconds_virtual": 5,
+    "attachments_links_html_cc_bcc_allowed": false
+  },
+  "previous_stage_snapshot": {
+    "commit": "0eb8d06bb607b9caad59124191e6d49257f4ff67",
+    "manifest": "data/provenance/protocolo-revisao-0.7-2026-11-27.json",
+    "manifest_unchanged": true,
+    "note": "Hashes de páginas de navegação no manifesto anterior representam o snapshot daquela entrega; atualizações do README e dos índices são registradas nesta etapa, sem reescrever o manifesto anterior."
+  },
+  "documents": [
+    {
+      "path": "docs/especificacao/politica-autonomia-pendencias.md",
+      "sha256": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2"
+    },
+    {
+      "path": "docs/planejamento/ajustes-etapa-4-politica-autonomia.md",
+      "sha256": "cbeb313f1156da9a49885daf8953b62c5f8e5206a993f49f06890a3375f64e88"
+    },
+    {
+      "path": "README.md",
+      "sha256": "65f0c2acf36793017c6485d0d2c17cbd2e00eacd1eb0867a92b067eea704f693"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "8f2c4e6cf02a108e29af9514fc2af63be5a125e377a7657b1e62eb2045d2d211"
+    },
+    {
+      "path": "docs/planejamento/estado-atual.md",
+      "sha256": "22abdfaa8ebd48dc80cf038b062a5a2ded0b884f5a201929a9ed652a14776f0e"
+    }
+  ],
+  "preservation_check": {
+    "unchanged_files_compared": 258,
+    "all_unchanged": true,
+    "scope": [
+      "code",
+      "executable configurations and schemas",
+      "fixtures and cases",
+      "tests",
+      "notebook",
+      "results",
+      "original policy and approvals documents",
+      "stages 1 and 3 records and manifests"
+    ],
+    "fingerprint_before_sha256": "0ce485da1c7fc90db28b7dff7531bfbdf97af67aa3ab1c5c03ed3c7431854c2c"
+  },
+  "local_links_checked_before_manifest": 87,
+  "pending": [
+    "stage 5 materialization",
+    "case specifications and domain review",
+    "implementation and regression",
+    "model integration and collection settings",
+    "interview consent and primary record checks"
+  ],
+  "researcher_validation": {
+    "date": "2026-11-28",
+    "statement": "Validado",
+    "scope": "política MA-PEND-0.1 e limites sintéticos apresentados na etapa 4; não substitui revisão de domínio, materialização, implementação ou testes"
+  }
+}

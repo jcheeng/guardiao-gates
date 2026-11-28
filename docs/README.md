@@ -11,7 +11,9 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Protocolo 0.6: versão anterior preservada](planejamento/protocolo-experimental-v0.6.md).
 - [Ajustes do projeto: entrega e validação da etapa 1](planejamento/ajustes-etapa-1-consolidacao-entrevistas.md).
 - [Ajustes do projeto: entrega e validação da etapa 3](planejamento/ajustes-etapa-3-protocolo-documentacao.md).
+- [Ajustes do projeto: entrega e validação recebida da etapa 4](planejamento/ajustes-etapa-4-politica-autonomia.md).
 - [Proveniência e preservação da revisão 0.7](../data/provenance/protocolo-revisao-0.7-2026-11-27.json).
+- [Proveniência e preservação da política de pendências validada](../data/provenance/politica-pendencias-0.1-2026-11-28.json).
 - [Dados materializados: formatos, carregamento e validação](../data/cases/README.md).
 - [Roadmap anterior à reconstrução (Word)](planejamento/roadmap.docx).
 - [Kickoff do TCC (PowerPoint)](tcc/kickoff-tcc.pptx).
@@ -26,6 +28,7 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 
 ## Especificação do piloto
 
+- [Política de autonomia de pendências MA-PEND-0.1: validada documentalmente](especificacao/politica-autonomia-pendencias.md).
 - [Permissões, ferramentas e responsáveis](especificacao/permissoes-e-responsaveis.md).
 - [Estado da operação simulada](especificacao/estado-da-operacao.md).
 - [Documentos sintéticos D01–D07](especificacao/documentos-do-piloto.md).
