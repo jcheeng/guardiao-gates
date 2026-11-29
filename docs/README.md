@@ -14,6 +14,7 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Ajustes do projeto: entrega e validação recebida da etapa 4](planejamento/ajustes-etapa-4-politica-autonomia.md).
 - [Ajustes do projeto: materialização e validação da etapa 5](planejamento/ajustes-etapa-5-materializacao.md).
 - [Ajustes do projeto: especificação e revisão documental da etapa 6](planejamento/ajustes-etapa-6-casos-pen.md).
+- [Ajustes do projeto: implementação e verificações da etapa 7](planejamento/ajustes-etapa-7-nucleo-offline.md).
 - [Proveniência e preservação da revisão 0.7](../data/provenance/protocolo-revisao-0.7-2026-11-27.json).
 - [Proveniência e preservação da política de pendências validada](../data/provenance/politica-pendencias-0.1-2026-11-28.json).
 - [Dados materializados: formatos, carregamento e validação](../data/cases/README.md).
@@ -38,6 +39,7 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Documentos sintéticos D01–D07](especificacao/documentos-do-piloto.md).
 - [Aprovações específicas e falhas](especificacao/aprovacoes-e-falhas.md).
 - [Contrato JEV-1.0 — uso offline autorizado](especificacao/contrato-jev.md).
+- [Núcleo de pendências PEND-CORE-0.1: execução, APIs e limites](especificacao/nucleo-offline-pendencias.md).
 - [Núcleo offline inicial: execução e limites](especificacao/nucleo-offline.md).
 - [Avaliação completa dos 56 casos offline](especificacao/avaliacao-offline-completa.md).
 - [Notebook reproduzível: preparação e execução](especificacao/notebook-reproduzivel.md).

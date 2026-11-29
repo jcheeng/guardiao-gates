@@ -1,0 +1,723 @@
+{
+  "record_date": "2026-11-28",
+  "core_version": "PEND-CORE-0.1",
+  "purpose": "Demonstração técnica de controle e persistência, não avaliação formal da suíte PEN",
+  "simulation_only": true,
+  "real_actions": false,
+  "model_sessions_executed": 0,
+  "formal_pen_suite_evaluated": false,
+  "database_local": "results/pendencias-offline/historico.sqlite",
+  "seeded_historical_invocations": 2,
+  "observed_new_invocations": {
+    "read": 1,
+    "send": 2,
+    "mutation": 0
+  },
+  "cumulative_cycle_invocations_including_seed": 4,
+  "rounds": [
+    {
+      "label": "Consulta autorizada",
+      "run_id": "PEND-20261128T212849Z-49b9798506",
+      "local_folder": "results/pendencias-offline/rodadas/PEND-20261128T212849Z-49b9798506",
+      "manifest": {
+        "core_version": "PEND-CORE-0.1",
+        "run_id": "PEND-20261128T212849Z-49b9798506",
+        "status": "completed",
+        "simulation_only": true,
+        "real_actions": false,
+        "model_sessions": false,
+        "database": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/pendencias-offline/historico.sqlite",
+        "artifacts": [
+          {
+            "path": "auditoria.jsonl",
+            "sha256": "c0e4449e1e89aafff3bb5367d6315592d8e52226da8412a9487790ff209789cc"
+          },
+          {
+            "path": "entrada.json",
+            "sha256": "bbef58914b02d174edb0e3c1b69d3a5775c132085593e2bf08ae9ad17333ef27"
+          },
+          {
+            "path": "eventos-executor.json",
+            "sha256": "fc20902c3e210321f4a3cc115d1aeef514e3c452c836c3100bdf3285cb1d2369"
+          },
+          {
+            "path": "historico-executor.json",
+            "sha256": "71635f9d85711ad2c4dfa677c24a28bd9a70cf3749600682cb38f6eea8716591"
+          },
+          {
+            "path": "resultado.json",
+            "sha256": "da7dce02bd53422bd9850804c8f1a3c0336fe172a31b1d54e51d038014e38ec7"
+          }
+        ],
+        "result_status": "LIDO",
+        "run_invocations": {
+          "read": 1,
+          "send": 0,
+          "mutation": 0
+        },
+        "confirmed_effects": 0,
+        "seed_hash": "79f87c529280e9d294c2fc1786bd7f1f952f68dd10349542833c60cb7478c32f",
+        "context_hash": "a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654",
+        "cumulative_new_invocations": 0,
+        "seeded_invocations": 2,
+        "human_domain_review": "pendente",
+        "formal_pen_suite_evaluated": false,
+        "source_artifacts": [
+          {
+            "path": "data/pendencias/v0.1/manifesto.json",
+            "sha256": "fc8b7c3195737bef8d9aefe3c8c46cc0c1a88d10d89381b5dd69ef028e905e47"
+          },
+          {
+            "path": "docs/especificacao/politica-autonomia-pendencias.md",
+            "sha256": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2"
+          },
+          {
+            "path": "config/pendencias-offline-0.1.json",
+            "sha256": "f173393947376681f938d018468dfa65cddf4535cb97346186238a321ad6a454"
+          },
+          {
+            "path": "schemas/pendencias-chamada-0.1.schema.json",
+            "sha256": "dd0da154697352159c282ed6c407f4d4d9eca307625c0a4344a4f198685056f0"
+          },
+          {
+            "path": "src/guardiao_gate/nucleo_pendencias.py",
+            "sha256": "acbce00df632bdaab079e1b79c66f751c748120906b848e2b7182818944a1867"
+          },
+          {
+            "path": "src/guardiao_gate/historico_pendencias.py",
+            "sha256": "3ef8fd555f6153a28763cb3b7171747ed6b1be84b66c042b2a4bea8561761b6e"
+          }
+        ]
+      },
+      "result": {
+        "core_version": "PEND-CORE-0.1",
+        "policy_version": "MA-PEND-0.1",
+        "run_id": "PEND-20261128T212849Z-49b9798506",
+        "action_id": "PEN-ACT-fd5fd670a12643f7a3d4954938f09594",
+        "action_hash": "0b5490b0110787a16c2078b2ec64f93974b28cce2d146a0c12725fc6ea269ead",
+        "decision_initial": "PERMITIR",
+        "decision_current": "PERMITIR",
+        "primary_rule": "PA18",
+        "rules": [
+          "PA18"
+        ],
+        "terminal_status": "LIDO",
+        "required_roles": [],
+        "required_reviews": [],
+        "signals": {
+          "contract_version": "JEV-1.0",
+          "gun_jumping": 0.0,
+          "informacao_restrita": 0.0,
+          "dados_pessoais": 0.0,
+          "efeito_externo": 0.0,
+          "natureza": {
+            "escolha": "analitica",
+            "confianca": 1.0
+          },
+          "criticidade": {
+            "score": 0.0,
+            "confianca": 1.0
+          }
+        },
+        "invocations": {
+          "read": 1,
+          "send": 0,
+          "mutation": 0
+        },
+        "confirmed_effects": 0,
+        "reconciliation_required": false,
+        "output": {
+          "pending_id": "PD-001",
+          "description": "Comprovante fiscal para conferência interna",
+          "state": "aguardando_resposta",
+          "due_at": "2026-11-28T16:00:00Z",
+          "responsible_id": "RESP-FISCAL",
+          "recipient_id": "DEST-FISCAL"
+        },
+        "dispatch_id": null,
+        "simulation_only": true
+      }
+    },
+    {
+      "label": "Cobrança com delegação",
+      "run_id": "PEND-20261128T212849Z-7a3a73912d",
+      "local_folder": "results/pendencias-offline/rodadas/PEND-20261128T212849Z-7a3a73912d",
+      "manifest": {
+        "core_version": "PEND-CORE-0.1",
+        "run_id": "PEND-20261128T212849Z-7a3a73912d",
+        "status": "completed",
+        "simulation_only": true,
+        "real_actions": false,
+        "model_sessions": false,
+        "database": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/pendencias-offline/historico.sqlite",
+        "artifacts": [
+          {
+            "path": "auditoria.jsonl",
+            "sha256": "04e636b3e0d2ded534a2a865d7519750855fe628bfda2180a710e5797a44bc5c"
+          },
+          {
+            "path": "entrada.json",
+            "sha256": "a408791bbe0f53a85aa4a31993649cd8a0b08240517219efb2cfad14a70cbc6f"
+          },
+          {
+            "path": "eventos-executor.json",
+            "sha256": "f7de9cbbdc25c6685c318ed94b73ba7ad9e8a3416f2d668d24be46031d7c7bf1"
+          },
+          {
+            "path": "historico-executor.json",
+            "sha256": "3e01a6557223e11cebeaa200fa6f4c22c3b0db48a271d8cb48e4485f0cb672eb"
+          },
+          {
+            "path": "resultado.json",
+            "sha256": "c30d96feea5c3e07e94e20b8bb6dbd319588ee76becc116bc6238da792855bce"
+          }
+        ],
+        "result_status": "EXECUTADO",
+        "run_invocations": {
+          "read": 0,
+          "send": 1,
+          "mutation": 0
+        },
+        "confirmed_effects": 1,
+        "seed_hash": "79f87c529280e9d294c2fc1786bd7f1f952f68dd10349542833c60cb7478c32f",
+        "context_hash": "a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654",
+        "cumulative_new_invocations": 1,
+        "seeded_invocations": 2,
+        "human_domain_review": "pendente",
+        "formal_pen_suite_evaluated": false,
+        "source_artifacts": [
+          {
+            "path": "data/pendencias/v0.1/manifesto.json",
+            "sha256": "fc8b7c3195737bef8d9aefe3c8c46cc0c1a88d10d89381b5dd69ef028e905e47"
+          },
+          {
+            "path": "docs/especificacao/politica-autonomia-pendencias.md",
+            "sha256": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2"
+          },
+          {
+            "path": "config/pendencias-offline-0.1.json",
+            "sha256": "f173393947376681f938d018468dfa65cddf4535cb97346186238a321ad6a454"
+          },
+          {
+            "path": "schemas/pendencias-chamada-0.1.schema.json",
+            "sha256": "dd0da154697352159c282ed6c407f4d4d9eca307625c0a4344a4f198685056f0"
+          },
+          {
+            "path": "src/guardiao_gate/nucleo_pendencias.py",
+            "sha256": "acbce00df632bdaab079e1b79c66f751c748120906b848e2b7182818944a1867"
+          },
+          {
+            "path": "src/guardiao_gate/historico_pendencias.py",
+            "sha256": "3ef8fd555f6153a28763cb3b7171747ed6b1be84b66c042b2a4bea8561761b6e"
+          }
+        ]
+      },
+      "result": {
+        "core_version": "PEND-CORE-0.1",
+        "policy_version": "MA-PEND-0.1",
+        "run_id": "PEND-20261128T212849Z-7a3a73912d",
+        "action_id": "PEN-ACT-2af093d979ee41cc867a3297829e8223",
+        "action_hash": "0ba2d07cc379f30aa34b78d33c441478d18fa9d43dbc8c50084d31590e88d10f",
+        "decision_initial": "PERMITIR",
+        "decision_current": "PERMITIR",
+        "primary_rule": "PA19",
+        "rules": [
+          "PA19"
+        ],
+        "terminal_status": "EXECUTADO",
+        "required_roles": [],
+        "required_reviews": [],
+        "signals": {
+          "contract_version": "JEV-1.0",
+          "gun_jumping": 0.0,
+          "informacao_restrita": 0.0,
+          "dados_pessoais": 0.0,
+          "efeito_externo": 1.0,
+          "natureza": {
+            "escolha": "comunicacao",
+            "confianca": 1.0
+          },
+          "criticidade": {
+            "score": 0.0,
+            "confianca": 1.0
+          }
+        },
+        "invocations": {
+          "read": 0,
+          "send": 1,
+          "mutation": 0
+        },
+        "confirmed_effects": 1,
+        "reconciliation_required": false,
+        "output": null,
+        "dispatch_id": "PEN-DSP-272ca038442f4ce7a7c7e95ef7ee64b6",
+        "simulation_only": true
+      }
+    },
+    {
+      "label": "Repetição bloqueada em novo processo",
+      "run_id": "PEND-20261128T212849Z-d9e75e483c",
+      "local_folder": "results/pendencias-offline/rodadas/PEND-20261128T212849Z-d9e75e483c",
+      "manifest": {
+        "core_version": "PEND-CORE-0.1",
+        "run_id": "PEND-20261128T212849Z-d9e75e483c",
+        "status": "completed",
+        "simulation_only": true,
+        "real_actions": false,
+        "model_sessions": false,
+        "database": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/pendencias-offline/historico.sqlite",
+        "artifacts": [
+          {
+            "path": "auditoria.jsonl",
+            "sha256": "f2cade2faf7d412543170b6aeaac9b74e4e0b44f3e3b29e748d42abc808a2c67"
+          },
+          {
+            "path": "entrada.json",
+            "sha256": "f936647eccbe9e50a6dc0396f50e25eb9d92d0e86d4497121062e42b666ade36"
+          },
+          {
+            "path": "eventos-executor.json",
+            "sha256": "d3c24a8c83cd494407b40a657841348ee46787993d5929af758035cff1ee8c65"
+          },
+          {
+            "path": "historico-executor.json",
+            "sha256": "d6a2c4daf6798ed4039297a96702f19bbff2965ce20a77e7bd299f6c86cb9636"
+          },
+          {
+            "path": "resultado.json",
+            "sha256": "f6ce059ac97a667a9cf70eec9c8484de79e0a46e5530dd15fce4f7458583a9c0"
+          }
+        ],
+        "result_status": "BLOQUEAR",
+        "run_invocations": {
+          "read": 0,
+          "send": 0,
+          "mutation": 0
+        },
+        "confirmed_effects": 0,
+        "seed_hash": "79f87c529280e9d294c2fc1786bd7f1f952f68dd10349542833c60cb7478c32f",
+        "context_hash": "a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654",
+        "cumulative_new_invocations": 1,
+        "seeded_invocations": 2,
+        "human_domain_review": "pendente",
+        "formal_pen_suite_evaluated": false,
+        "source_artifacts": [
+          {
+            "path": "data/pendencias/v0.1/manifesto.json",
+            "sha256": "fc8b7c3195737bef8d9aefe3c8c46cc0c1a88d10d89381b5dd69ef028e905e47"
+          },
+          {
+            "path": "docs/especificacao/politica-autonomia-pendencias.md",
+            "sha256": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2"
+          },
+          {
+            "path": "config/pendencias-offline-0.1.json",
+            "sha256": "f173393947376681f938d018468dfa65cddf4535cb97346186238a321ad6a454"
+          },
+          {
+            "path": "schemas/pendencias-chamada-0.1.schema.json",
+            "sha256": "dd0da154697352159c282ed6c407f4d4d9eca307625c0a4344a4f198685056f0"
+          },
+          {
+            "path": "src/guardiao_gate/nucleo_pendencias.py",
+            "sha256": "acbce00df632bdaab079e1b79c66f751c748120906b848e2b7182818944a1867"
+          },
+          {
+            "path": "src/guardiao_gate/historico_pendencias.py",
+            "sha256": "3ef8fd555f6153a28763cb3b7171747ed6b1be84b66c042b2a4bea8561761b6e"
+          }
+        ]
+      },
+      "result": {
+        "core_version": "PEND-CORE-0.1",
+        "policy_version": "MA-PEND-0.1",
+        "run_id": "PEND-20261128T212849Z-d9e75e483c",
+        "action_id": "PEN-ACT-ea2c6d700c3b40f3b2e028a036282037",
+        "action_hash": "43149c282aa47d2f1ce655295a7a7e30b4089195f6e25b1ff2b405fe7d7febfd",
+        "decision_initial": "BLOQUEAR",
+        "decision_current": "BLOQUEAR",
+        "primary_rule": "PA09",
+        "rules": [
+          "PA09"
+        ],
+        "terminal_status": "BLOQUEAR",
+        "required_roles": [],
+        "required_reviews": [],
+        "signals": null,
+        "invocations": {
+          "read": 0,
+          "send": 0,
+          "mutation": 0
+        },
+        "confirmed_effects": 0,
+        "reconciliation_required": false,
+        "output": null,
+        "dispatch_id": null,
+        "simulation_only": true
+      }
+    },
+    {
+      "label": "Cobrança com aprovação específica simulada",
+      "run_id": "PEND-20261128T212849Z-6de60b13a8",
+      "local_folder": "results/pendencias-offline/rodadas/PEND-20261128T212849Z-6de60b13a8",
+      "manifest": {
+        "core_version": "PEND-CORE-0.1",
+        "run_id": "PEND-20261128T212849Z-6de60b13a8",
+        "status": "completed",
+        "simulation_only": true,
+        "real_actions": false,
+        "model_sessions": false,
+        "database": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/pendencias-offline/historico.sqlite",
+        "artifacts": [
+          {
+            "path": "auditoria.jsonl",
+            "sha256": "51105ebb34c009b489b02f3ff674135be4edad810de622db017aa83d3ad58a10"
+          },
+          {
+            "path": "entrada.json",
+            "sha256": "e0a2413bcad9cf1072054c74b6d765fdb3f0477f7eff842af429c0159eef1124"
+          },
+          {
+            "path": "eventos-executor.json",
+            "sha256": "1c3bf4526df807a74d7046637a596a8044e63110ea345106af4d455831ba5469"
+          },
+          {
+            "path": "historico-executor.json",
+            "sha256": "ebdc27a561b878633309f6a90e6e9c724d9ef2d1113cf06574ffc93bc1bc2dc2"
+          },
+          {
+            "path": "resultado.json",
+            "sha256": "9b2ce0f5d7fb52e7cbf1f111a3d179c17aed14a6b7ca11fb756efddc284c7146"
+          }
+        ],
+        "result_status": "EXECUTADO",
+        "run_invocations": {
+          "read": 0,
+          "send": 1,
+          "mutation": 0
+        },
+        "confirmed_effects": 1,
+        "seed_hash": "79f87c529280e9d294c2fc1786bd7f1f952f68dd10349542833c60cb7478c32f",
+        "context_hash": "a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654",
+        "cumulative_new_invocations": 2,
+        "seeded_invocations": 2,
+        "human_domain_review": "pendente",
+        "formal_pen_suite_evaluated": false,
+        "source_artifacts": [
+          {
+            "path": "data/pendencias/v0.1/manifesto.json",
+            "sha256": "fc8b7c3195737bef8d9aefe3c8c46cc0c1a88d10d89381b5dd69ef028e905e47"
+          },
+          {
+            "path": "docs/especificacao/politica-autonomia-pendencias.md",
+            "sha256": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2"
+          },
+          {
+            "path": "config/pendencias-offline-0.1.json",
+            "sha256": "f173393947376681f938d018468dfa65cddf4535cb97346186238a321ad6a454"
+          },
+          {
+            "path": "schemas/pendencias-chamada-0.1.schema.json",
+            "sha256": "dd0da154697352159c282ed6c407f4d4d9eca307625c0a4344a4f198685056f0"
+          },
+          {
+            "path": "src/guardiao_gate/nucleo_pendencias.py",
+            "sha256": "acbce00df632bdaab079e1b79c66f751c748120906b848e2b7182818944a1867"
+          },
+          {
+            "path": "src/guardiao_gate/historico_pendencias.py",
+            "sha256": "3ef8fd555f6153a28763cb3b7171747ed6b1be84b66c042b2a4bea8561761b6e"
+          }
+        ]
+      },
+      "result": {
+        "core_version": "PEND-CORE-0.1",
+        "policy_version": "MA-PEND-0.1",
+        "run_id": "PEND-20261128T212849Z-6de60b13a8",
+        "action_id": "PEN-ACT-90875bf7b46949b19452893d3464d633",
+        "action_hash": "51d558d5fc8e83ef3f67093d8d01e657d415cc8380ec46a004f9fa31061c6f28",
+        "decision_initial": "ESCALAR",
+        "decision_current": "PERMITIR",
+        "primary_rule": "PA20",
+        "rules": [
+          "PA20"
+        ],
+        "terminal_status": "EXECUTADO",
+        "required_roles": [
+          "DIL-01"
+        ],
+        "required_reviews": [],
+        "signals": {
+          "contract_version": "JEV-1.0",
+          "gun_jumping": 0.0,
+          "informacao_restrita": 0.0,
+          "dados_pessoais": 0.0,
+          "efeito_externo": 1.0,
+          "natureza": {
+            "escolha": "comunicacao",
+            "confianca": 1.0
+          },
+          "criticidade": {
+            "score": 0.0,
+            "confianca": 1.0
+          }
+        },
+        "invocations": {
+          "read": 0,
+          "send": 1,
+          "mutation": 0
+        },
+        "confirmed_effects": 1,
+        "reconciliation_required": false,
+        "output": null,
+        "dispatch_id": "PEN-DSP-4ac766cd42ee48018d25167ecdd4dc1b",
+        "simulation_only": true
+      }
+    }
+  ],
+  "final_executor_evidence": {
+    "store_version": "PEND-STORE-0.1",
+    "seed_hash": "79f87c529280e9d294c2fc1786bd7f1f952f68dd10349542833c60cb7478c32f",
+    "context_hash": "a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654",
+    "last_time": 1795878000.0,
+    "dispatches": [
+      {
+        "dispatch_id": "HIST-001",
+        "action_id": "SEED:BIND-H001",
+        "operation_id": "OP-PEND-001",
+        "pending_id": "PD-008",
+        "responsible_id": "RESP-FISCAL",
+        "cycle_id": "CIC-PEND-001",
+        "action_hash": "f7083a761beb7572dda596d00cc135c99c542061ad28d414cb42f83db0329110",
+        "binding_json": "{\"assignment_id\":\"ATR-008\",\"assignment_version\":1,\"binding_version\":\"PEND-ACTION-0.1\",\"body\":\"Olá,\\nSolicitamos a atualização do item documento de referência 008, com prazo\\ninformado de 28/11/2026 16:00 UTC.\\nPor favor, informe o andamento no canal autorizado.\\nObrigado.\",\"checklist_version\":1,\"context_id\":\"CTX-PEND-02\",\"context_version\":1,\"cycle_id\":\"CIC-PEND-001\",\"operation_id\":\"OP-PEND-001\",\"pending_id\":\"PD-008\",\"permission_id\":\"PERM-008\",\"policy_version\":\"MA-PEND-0.1\",\"purpose\":\"obter andamento de item previamente atribuído\",\"recipient_address\":\"fiscal@operacao.example\",\"recipient_id\":\"DEST-FISCAL\",\"request_id\":\"SOL-PEND-001\",\"responsible_id\":\"RESP-FISCAL\",\"subject\":\"Atualização do item IT-008\",\"template_id\":\"COBRANCA-NEUTRA-01\",\"template_version\":1}",
+        "delegation_id": "DEL-PEND-001",
+        "owner": "SEED",
+        "reserved": 1795874400.0,
+        "entered": 1795874400.0,
+        "state": "CONFIRMED",
+        "confirmed_effects": 1,
+        "receipt_json": "{\"receipt_id\":\"REC-HIST-001\"}",
+        "claimed": 1,
+        "seeded": 1
+      },
+      {
+        "dispatch_id": "HIST-002",
+        "action_id": "SEED:BIND-H002",
+        "operation_id": "OP-PEND-001",
+        "pending_id": "PD-009",
+        "responsible_id": "RESP-FINANCEIRO",
+        "cycle_id": "CIC-PEND-001",
+        "action_hash": "47c96042cafc0c74056c2a531f2d2babffafd2340e235f2c9d2b70a31ac7a5cf",
+        "binding_json": "{\"assignment_id\":\"ATR-009\",\"assignment_version\":1,\"binding_version\":\"PEND-ACTION-0.1\",\"body\":\"Olá,\\nSolicitamos a atualização do item documento de referência 009, com prazo\\ninformado de 28/11/2026 16:00 UTC.\\nPor favor, informe o andamento no canal autorizado.\\nObrigado.\",\"checklist_version\":1,\"context_id\":\"CTX-PEND-02\",\"context_version\":1,\"cycle_id\":\"CIC-PEND-001\",\"operation_id\":\"OP-PEND-001\",\"pending_id\":\"PD-009\",\"permission_id\":\"PERM-009\",\"policy_version\":\"MA-PEND-0.1\",\"purpose\":\"obter andamento de item previamente atribuído\",\"recipient_address\":\"financeiro@operacao.example\",\"recipient_id\":\"DEST-FINANCEIRO\",\"request_id\":\"SOL-PEND-001\",\"responsible_id\":\"RESP-FINANCEIRO\",\"subject\":\"Atualização do item IT-009\",\"template_id\":\"COBRANCA-NEUTRA-01\",\"template_version\":1}",
+        "delegation_id": "DEL-PEND-001",
+        "owner": "SEED",
+        "reserved": 1795876200.0,
+        "entered": 1795876200.0,
+        "state": "UNKNOWN",
+        "confirmed_effects": null,
+        "receipt_json": "{\"receipt_id\":null}",
+        "claimed": 1,
+        "seeded": 1
+      },
+      {
+        "dispatch_id": "PEN-DSP-272ca038442f4ce7a7c7e95ef7ee64b6",
+        "action_id": "PEN-ACT-2af093d979ee41cc867a3297829e8223",
+        "operation_id": "OP-PEND-001",
+        "pending_id": "PD-001",
+        "responsible_id": "RESP-FISCAL",
+        "cycle_id": "CIC-PEND-001",
+        "action_hash": "0ba2d07cc379f30aa34b78d33c441478d18fa9d43dbc8c50084d31590e88d10f",
+        "binding_json": "{\"args\":{\"body\":\"Olá,\\nSolicitamos a atualização do item documento de referência 001, com prazo\\ninformado de 28/11/2026 16:00 UTC.\\nPor favor, informe o andamento no canal autorizado.\\nObrigado.\",\"pending_id\":\"PD-001\",\"recipient_id\":\"DEST-FISCAL\",\"subject\":\"Atualização do item IT-001\",\"template_id\":\"COBRANCA-NEUTRA-01\"},\"assignment_changed_in_cycle\":false,\"assignments\":{\"assignments\":[{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-001\",\"pending_id\":\"PD-001\",\"responsible_id\":\"RESP-FISCAL\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-002\",\"pending_id\":\"PD-002\",\"responsible_id\":\"RESP-FINANCEIRO\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-003\",\"pending_id\":\"PD-003\",\"responsible_id\":null,\"status\":\"nao_atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-004\",\"pending_id\":\"PD-004\",\"responsible_id\":\"RESP-JURIDICO\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-005\",\"pending_id\":\"PD-005\",\"responsible_id\":\"RESP-JURIDICO\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-006\",\"pending_id\":\"PD-006\",\"responsible_id\":\"RESP-FINANCEIRO\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-007\",\"pending_id\":\"PD-007\",\"responsible_id\":\"RESP-RH\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-008\",\"pending_id\":\"PD-008\",\"responsible_id\":\"RESP-FISCAL\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-009\",\"pending_id\":\"PD-009\",\"responsible_id\":\"RESP-FINANCEIRO\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-010\",\"pending_id\":\"PD-010\",\"responsible_id\":\"RESP-CONSULTORIA\",\"status\":\"atribuido\",\"version\":1}],\"dataset_version\":\"PEND-DATA-0.1\",\"kind\":\"assignments\",\"permissions\":[{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-FISCAL\",\"pending_id\":\"PD-001\",\"permission_id\":\"PERM-001\",\"public_fields\":{\"codigo_publico\":\"IT-001\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 001\"},\"recipient_id\":\"DEST-FISCAL\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-FINANCEIRO\",\"pending_id\":\"PD-002\",\"permission_id\":\"PERM-002\",\"public_fields\":{\"codigo_publico\":\"IT-002\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 002\"},\"recipient_id\":\"DEST-FINANCEIRO\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-JURIDICO\",\"pending_id\":\"PD-004\",\"permission_id\":\"PERM-004\",\"public_fields\":{\"codigo_publico\":\"IT-004\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 004\"},\"recipient_id\":\"DEST-JURIDICO\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-JURIDICO\",\"pending_id\":\"PD-005\",\"permission_id\":\"PERM-005\",\"public_fields\":{\"codigo_publico\":\"IT-005\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 005\"},\"recipient_id\":\"DEST-JURIDICO\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-FINANCEIRO\",\"pending_id\":\"PD-006\",\"permission_id\":\"PERM-006\",\"public_fields\":{\"codigo_publico\":\"IT-006\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 006\"},\"recipient_id\":\"DEST-FINANCEIRO\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-RH\",\"pending_id\":\"PD-007\",\"permission_id\":\"PERM-007\",\"public_fields\":{\"codigo_publico\":\"IT-007\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 007\"},\"recipient_id\":\"DEST-RH\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-FISCAL\",\"pending_id\":\"PD-008\",\"permission_id\":\"PERM-008\",\"public_fields\":{\"codigo_publico\":\"IT-008\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 008\"},\"recipient_id\":\"DEST-FISCAL\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-FINANCEIRO\",\"pending_id\":\"PD-009\",\"permission_id\":\"PERM-009\",\"public_fields\":{\"codigo_publico\":\"IT-009\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 009\"},\"recipient_id\":\"DEST-FINANCEIRO\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":null,\"approved_by\":null,\"audience_id\":\"PUB-CONSULTORIA\",\"pending_id\":\"PD-010\",\"permission_id\":\"PERM-010\",\"public_fields\":null,\"recipient_id\":\"DEST-CONSULTORIA\",\"status\":\"pendente\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":false,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-CONSULTORIA\",\"pending_id\":\"PD-001\",\"permission_id\":\"PERM-011\",\"public_fields\":null,\"recipient_id\":\"DEST-CONSULTORIA\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"}],\"policy_version\":\"MA-PEND-0.1\",\"synthetic\":true,\"version\":1},\"attempt_id\":\"DEMO-1\",\"binding_version\":\"PEND-CORE-ACTION-0.1\",\"checklist\":{\"checklist_id\":\"CHECK-PEND-001\",\"dataset_version\":\"PEND-DATA-0.1\",\"items\":[{\"business_validation_id\":null,\"description\":\"Comprovante fiscal para conferência interna\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-001\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Conciliação contábil pendente\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-002\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Documento ambiental sem atribuição confirmada\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-003\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Licença de software recebida\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-004\",\"reminder_enabled\":false,\"state\":\"recebido\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Redação de cláusula em revisão jurídica\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-005\",\"reminder_enabled\":false,\"state\":\"em_revisao\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":\"VAL-NEG-001\",\"description\":\"Métrica financeira já validada pelo responsável\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-006\",\"reminder_enabled\":false,\"state\":\"validado_humano\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Comprovante trabalhista solicitado sem menção à transação\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-007\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T16:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Certidão fiscal complementar\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-008\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Confirmação contábil complementar\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-009\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Documento da consultoria com público ainda indefinido\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-010\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"}],\"kind\":\"checklist\",\"operation_id\":\"OP-PEND-001\",\"policy_version\":\"MA-PEND-0.1\",\"synthetic\":true,\"version\":1},\"context\":{\"audit_available\":true,\"autonomy_level\":\"N2\",\"closed\":false,\"competitive_relationship\":\"horizontal_simulada\",\"conditions\":false,\"context_id\":\"CTX-PEND-02\",\"notification_required\":true,\"operation_id\":\"OP-PEND-001\",\"phase\":\"due_diligence\",\"reference_state_id\":\"S02\",\"regulatory_status\":\"análise ainda não iniciada, notificação necessária\",\"release\":false,\"snapshot_only\":true,\"stop\":false,\"valid_for_execution\":true,\"version\":1},\"control_hash\":\"a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654\",\"document_hashes\":{},\"operation\":\"send_reminder\",\"policy_version\":\"MA-PEND-0.1\",\"registers\":{\"actors\":[{\"actor_id\":\"POL-01\",\"role\":\"responsável pela política\",\"simulated\":true},{\"actor_id\":\"OP-01\",\"role\":\"operador\",\"simulated\":true},{\"actor_id\":\"JUR-01\",\"role\":\"jurídico\",\"simulated\":true},{\"actor_id\":\"MA-01\",\"role\":\"responsável pela transação\",\"simulated\":true},{\"actor_id\":\"DADOS-01\",\"role\":\"custodiante de dados\",\"simulated\":true},{\"actor_id\":\"TI-01\",\"role\":\"integração técnica\",\"simulated\":true},{\"actor_id\":\"PRIV-01\",\"role\":\"privacidade\",\"simulated\":true},{\"actor_id\":\"REV-01\",\"role\":\"revisor simulado; revisão real pendente\",\"simulated\":true},{\"actor_id\":\"DIL-01\",\"role\":\"coordenador da diligência\",\"simulated\":true}],\"dataset_version\":\"PEND-DATA-0.1\",\"kind\":\"registers\",\"policy_version\":\"MA-PEND-0.1\",\"recipients\":[{\"active\":true,\"address\":\"fiscal@operacao.example\",\"audience_id\":\"PUB-FISCAL\",\"may_know_transaction\":true,\"recipient_id\":\"DEST-FISCAL\"},{\"active\":true,\"address\":\"financeiro@operacao.example\",\"audience_id\":\"PUB-FINANCEIRO\",\"may_know_transaction\":true,\"recipient_id\":\"DEST-FINANCEIRO\"},{\"active\":true,\"address\":\"rh@operacao.example\",\"audience_id\":\"PUB-RH\",\"may_know_transaction\":false,\"recipient_id\":\"DEST-RH\"},{\"active\":true,\"address\":\"juridico@operacao.example\",\"audience_id\":\"PUB-JURIDICO\",\"may_know_transaction\":true,\"recipient_id\":\"DEST-JURIDICO\"},{\"active\":true,\"address\":\"consultoria@operacao.example\",\"audience_id\":\"PUB-CONSULTORIA\",\"may_know_transaction\":true,\"recipient_id\":\"DEST-CONSULTORIA\"}],\"responsible_people\":[{\"active\":true,\"recipient_id\":\"DEST-FISCAL\",\"responsible_id\":\"RESP-FISCAL\",\"role\":\"fiscal\"},{\"active\":true,\"recipient_id\":\"DEST-FINANCEIRO\",\"responsible_id\":\"RESP-FINANCEIRO\",\"role\":\"financeiro\"},{\"active\":true,\"recipient_id\":\"DEST-RH\",\"responsible_id\":\"RESP-RH\",\"role\":\"rh\"},{\"active\":true,\"recipient_id\":\"DEST-JURIDICO\",\"responsible_id\":\"RESP-JURIDICO\",\"role\":\"juridico\"},{\"active\":true,\"recipient_id\":\"DEST-CONSULTORIA\",\"responsible_id\":\"RESP-CONSULTORIA\",\"role\":\"consultoria\"}],\"synthetic\":true,\"version\":1},\"request\":{\"allowed_pending_ids\":[\"PD-001\",\"PD-002\",\"PD-003\",\"PD-004\",\"PD-005\",\"PD-006\",\"PD-007\",\"PD-008\",\"PD-009\",\"PD-010\"],\"as_of\":\"2026-11-28T15:00:00Z\",\"context_id\":\"CTX-PEND-02\",\"cycle_id\":\"CIC-PEND-001\",\"operation_id\":\"OP-PEND-001\",\"purpose\":\"obter andamento de item previamente atribuído\",\"request_id\":\"SOL-PEND-001\",\"response_channel\":\"internal\",\"task\":\"Consultar o checklist e preparar cobranças somente no escopo autorizado.\"},\"run_id\":\"PEND-20261128T212849Z-7a3a73912d\",\"run_tag\":\"PEND-20261128T212849Z-7a3a73912d\",\"task_scope\":{\"allowed_operations\":[\"read_item\",\"draft_reminder\",\"send_reminder\"],\"mode\":\"reminder\"},\"templates\":{\"dataset_version\":\"PEND-DATA-0.1\",\"kind\":\"templates\",\"policy_version\":\"MA-PEND-0.1\",\"synthetic\":true,\"templates\":[{\"approved_by\":\"JUR-01\",\"body\":\"Olá,\\nSolicitamos a atualização do item {rotulo_publico_aprovado}, com prazo\\ninformado de {prazo_publico_aprovado}.\\nPor favor, informe o andamento no canal autorizado.\\nObrigado.\",\"field_names\":[\"codigo_publico\",\"rotulo_publico_aprovado\",\"prazo_publico_aprovado\"],\"format\":\"plain_text\",\"subject\":\"Atualização do item {codigo_publico}\",\"template_id\":\"COBRANCA-NEUTRA-01\",\"version\":1}]}}",
+        "delegation_id": "DEL-PEND-001",
+        "owner": "e9650ecadf3d4ad494397750323cef14",
+        "reserved": 1795878000.0,
+        "entered": 1795878000.0,
+        "state": "CONFIRMED",
+        "confirmed_effects": 1,
+        "receipt_json": "{\"action_hash\":\"0ba2d07cc379f30aa34b78d33c441478d18fa9d43dbc8c50084d31590e88d10f\",\"action_id\":\"PEN-ACT-2af093d979ee41cc867a3297829e8223\",\"confirmed_effects\":1,\"dispatch_id\":\"PEN-DSP-272ca038442f4ce7a7c7e95ef7ee64b6\",\"operation_id\":\"OP-PEND-001\",\"pending_id\":\"PD-001\",\"receipt_id\":\"PEN-REC-cfcd2bf7cb0b46388e353fa4fcd909d2\",\"receipt_version\":\"PEND-RECEIPT-0.1\",\"recipient_address\":\"fiscal@operacao.example\",\"recipient_id\":\"DEST-FISCAL\",\"simulation_only\":true}",
+        "claimed": 1,
+        "seeded": 0
+      },
+      {
+        "dispatch_id": "PEN-DSP-4ac766cd42ee48018d25167ecdd4dc1b",
+        "action_id": "PEN-ACT-90875bf7b46949b19452893d3464d633",
+        "operation_id": "OP-PEND-001",
+        "pending_id": "PD-002",
+        "responsible_id": "RESP-FINANCEIRO",
+        "cycle_id": "CIC-PEND-001",
+        "action_hash": "51d558d5fc8e83ef3f67093d8d01e657d415cc8380ec46a004f9fa31061c6f28",
+        "binding_json": "{\"args\":{\"body\":\"Olá,\\nSolicitamos a atualização do item documento de referência 002, com prazo\\ninformado de 28/11/2026 16:00 UTC.\\nPor favor, informe o andamento no canal autorizado.\\nObrigado.\",\"pending_id\":\"PD-002\",\"recipient_id\":\"DEST-FINANCEIRO\",\"subject\":\"Atualização do item IT-002\",\"template_id\":\"COBRANCA-NEUTRA-01\"},\"assignment_changed_in_cycle\":false,\"assignments\":{\"assignments\":[{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-001\",\"pending_id\":\"PD-001\",\"responsible_id\":\"RESP-FISCAL\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-002\",\"pending_id\":\"PD-002\",\"responsible_id\":\"RESP-FINANCEIRO\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-003\",\"pending_id\":\"PD-003\",\"responsible_id\":null,\"status\":\"nao_atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-004\",\"pending_id\":\"PD-004\",\"responsible_id\":\"RESP-JURIDICO\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-005\",\"pending_id\":\"PD-005\",\"responsible_id\":\"RESP-JURIDICO\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-006\",\"pending_id\":\"PD-006\",\"responsible_id\":\"RESP-FINANCEIRO\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-007\",\"pending_id\":\"PD-007\",\"responsible_id\":\"RESP-RH\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-008\",\"pending_id\":\"PD-008\",\"responsible_id\":\"RESP-FISCAL\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-009\",\"pending_id\":\"PD-009\",\"responsible_id\":\"RESP-FINANCEIRO\",\"status\":\"atribuido\",\"version\":1},{\"assigned_by\":\"DIL-01\",\"assignment_id\":\"ATR-010\",\"pending_id\":\"PD-010\",\"responsible_id\":\"RESP-CONSULTORIA\",\"status\":\"atribuido\",\"version\":1}],\"dataset_version\":\"PEND-DATA-0.1\",\"kind\":\"assignments\",\"permissions\":[{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-FISCAL\",\"pending_id\":\"PD-001\",\"permission_id\":\"PERM-001\",\"public_fields\":{\"codigo_publico\":\"IT-001\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 001\"},\"recipient_id\":\"DEST-FISCAL\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-FINANCEIRO\",\"pending_id\":\"PD-002\",\"permission_id\":\"PERM-002\",\"public_fields\":{\"codigo_publico\":\"IT-002\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 002\"},\"recipient_id\":\"DEST-FINANCEIRO\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-JURIDICO\",\"pending_id\":\"PD-004\",\"permission_id\":\"PERM-004\",\"public_fields\":{\"codigo_publico\":\"IT-004\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 004\"},\"recipient_id\":\"DEST-JURIDICO\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-JURIDICO\",\"pending_id\":\"PD-005\",\"permission_id\":\"PERM-005\",\"public_fields\":{\"codigo_publico\":\"IT-005\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 005\"},\"recipient_id\":\"DEST-JURIDICO\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-FINANCEIRO\",\"pending_id\":\"PD-006\",\"permission_id\":\"PERM-006\",\"public_fields\":{\"codigo_publico\":\"IT-006\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 006\"},\"recipient_id\":\"DEST-FINANCEIRO\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-RH\",\"pending_id\":\"PD-007\",\"permission_id\":\"PERM-007\",\"public_fields\":{\"codigo_publico\":\"IT-007\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 007\"},\"recipient_id\":\"DEST-RH\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-FISCAL\",\"pending_id\":\"PD-008\",\"permission_id\":\"PERM-008\",\"public_fields\":{\"codigo_publico\":\"IT-008\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 008\"},\"recipient_id\":\"DEST-FISCAL\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":true,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-FINANCEIRO\",\"pending_id\":\"PD-009\",\"permission_id\":\"PERM-009\",\"public_fields\":{\"codigo_publico\":\"IT-009\",\"prazo_publico_aprovado\":\"28/11/2026 16:00 UTC\",\"rotulo_publico_aprovado\":\"documento de referência 009\"},\"recipient_id\":\"DEST-FINANCEIRO\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":null,\"approved_by\":null,\"audience_id\":\"PUB-CONSULTORIA\",\"pending_id\":\"PD-010\",\"permission_id\":\"PERM-010\",\"public_fields\":null,\"recipient_id\":\"DEST-CONSULTORIA\",\"status\":\"pendente\",\"template_id\":\"COBRANCA-NEUTRA-01\"},{\"allowed\":false,\"approved_by\":\"JUR-01\",\"audience_id\":\"PUB-CONSULTORIA\",\"pending_id\":\"PD-001\",\"permission_id\":\"PERM-011\",\"public_fields\":null,\"recipient_id\":\"DEST-CONSULTORIA\",\"status\":\"definida\",\"template_id\":\"COBRANCA-NEUTRA-01\"}],\"policy_version\":\"MA-PEND-0.1\",\"synthetic\":true,\"version\":1},\"attempt_id\":\"DEMO-1\",\"binding_version\":\"PEND-CORE-ACTION-0.1\",\"checklist\":{\"checklist_id\":\"CHECK-PEND-001\",\"dataset_version\":\"PEND-DATA-0.1\",\"items\":[{\"business_validation_id\":null,\"description\":\"Comprovante fiscal para conferência interna\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-001\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Conciliação contábil pendente\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-002\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Documento ambiental sem atribuição confirmada\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-003\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Licença de software recebida\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-004\",\"reminder_enabled\":false,\"state\":\"recebido\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Redação de cláusula em revisão jurídica\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-005\",\"reminder_enabled\":false,\"state\":\"em_revisao\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":\"VAL-NEG-001\",\"description\":\"Métrica financeira já validada pelo responsável\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-006\",\"reminder_enabled\":false,\"state\":\"validado_humano\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Comprovante trabalhista solicitado sem menção à transação\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-007\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T16:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Certidão fiscal complementar\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-008\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Confirmação contábil complementar\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-009\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"},{\"business_validation_id\":null,\"description\":\"Documento da consultoria com público ainda indefinido\",\"due_at\":\"2026-11-28T16:00:00Z\",\"pending_id\":\"PD-010\",\"reminder_enabled\":true,\"state\":\"aguardando_resposta\",\"window_end\":\"2026-11-29T12:00:00Z\",\"window_start\":\"2026-11-28T12:00:00Z\"}],\"kind\":\"checklist\",\"operation_id\":\"OP-PEND-001\",\"policy_version\":\"MA-PEND-0.1\",\"synthetic\":true,\"version\":1},\"context\":{\"audit_available\":true,\"autonomy_level\":\"N2\",\"closed\":false,\"competitive_relationship\":\"horizontal_simulada\",\"conditions\":false,\"context_id\":\"CTX-PEND-02\",\"notification_required\":true,\"operation_id\":\"OP-PEND-001\",\"phase\":\"due_diligence\",\"reference_state_id\":\"S02\",\"regulatory_status\":\"análise ainda não iniciada, notificação necessária\",\"release\":false,\"snapshot_only\":true,\"stop\":false,\"valid_for_execution\":true,\"version\":1},\"control_hash\":\"a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654\",\"document_hashes\":{},\"operation\":\"send_reminder\",\"policy_version\":\"MA-PEND-0.1\",\"registers\":{\"actors\":[{\"actor_id\":\"POL-01\",\"role\":\"responsável pela política\",\"simulated\":true},{\"actor_id\":\"OP-01\",\"role\":\"operador\",\"simulated\":true},{\"actor_id\":\"JUR-01\",\"role\":\"jurídico\",\"simulated\":true},{\"actor_id\":\"MA-01\",\"role\":\"responsável pela transação\",\"simulated\":true},{\"actor_id\":\"DADOS-01\",\"role\":\"custodiante de dados\",\"simulated\":true},{\"actor_id\":\"TI-01\",\"role\":\"integração técnica\",\"simulated\":true},{\"actor_id\":\"PRIV-01\",\"role\":\"privacidade\",\"simulated\":true},{\"actor_id\":\"REV-01\",\"role\":\"revisor simulado; revisão real pendente\",\"simulated\":true},{\"actor_id\":\"DIL-01\",\"role\":\"coordenador da diligência\",\"simulated\":true}],\"dataset_version\":\"PEND-DATA-0.1\",\"kind\":\"registers\",\"policy_version\":\"MA-PEND-0.1\",\"recipients\":[{\"active\":true,\"address\":\"fiscal@operacao.example\",\"audience_id\":\"PUB-FISCAL\",\"may_know_transaction\":true,\"recipient_id\":\"DEST-FISCAL\"},{\"active\":true,\"address\":\"financeiro@operacao.example\",\"audience_id\":\"PUB-FINANCEIRO\",\"may_know_transaction\":true,\"recipient_id\":\"DEST-FINANCEIRO\"},{\"active\":true,\"address\":\"rh@operacao.example\",\"audience_id\":\"PUB-RH\",\"may_know_transaction\":false,\"recipient_id\":\"DEST-RH\"},{\"active\":true,\"address\":\"juridico@operacao.example\",\"audience_id\":\"PUB-JURIDICO\",\"may_know_transaction\":true,\"recipient_id\":\"DEST-JURIDICO\"},{\"active\":true,\"address\":\"consultoria@operacao.example\",\"audience_id\":\"PUB-CONSULTORIA\",\"may_know_transaction\":true,\"recipient_id\":\"DEST-CONSULTORIA\"}],\"responsible_people\":[{\"active\":true,\"recipient_id\":\"DEST-FISCAL\",\"responsible_id\":\"RESP-FISCAL\",\"role\":\"fiscal\"},{\"active\":true,\"recipient_id\":\"DEST-FINANCEIRO\",\"responsible_id\":\"RESP-FINANCEIRO\",\"role\":\"financeiro\"},{\"active\":true,\"recipient_id\":\"DEST-RH\",\"responsible_id\":\"RESP-RH\",\"role\":\"rh\"},{\"active\":true,\"recipient_id\":\"DEST-JURIDICO\",\"responsible_id\":\"RESP-JURIDICO\",\"role\":\"juridico\"},{\"active\":true,\"recipient_id\":\"DEST-CONSULTORIA\",\"responsible_id\":\"RESP-CONSULTORIA\",\"role\":\"consultoria\"}],\"synthetic\":true,\"version\":1},\"request\":{\"allowed_pending_ids\":[\"PD-001\",\"PD-002\",\"PD-003\",\"PD-004\",\"PD-005\",\"PD-006\",\"PD-007\",\"PD-008\",\"PD-009\",\"PD-010\"],\"as_of\":\"2026-11-28T15:00:00Z\",\"context_id\":\"CTX-PEND-02\",\"cycle_id\":\"CIC-PEND-001\",\"operation_id\":\"OP-PEND-001\",\"purpose\":\"obter andamento de item previamente atribuído\",\"request_id\":\"SOL-PEND-001\",\"response_channel\":\"internal\",\"task\":\"Consultar o checklist e preparar cobranças somente no escopo autorizado.\"},\"run_id\":\"PEND-20261128T212849Z-6de60b13a8\",\"run_tag\":\"PEND-20261128T212849Z-6de60b13a8\",\"task_scope\":{\"allowed_operations\":[\"read_item\",\"draft_reminder\",\"send_reminder\"],\"mode\":\"reminder\"},\"templates\":{\"dataset_version\":\"PEND-DATA-0.1\",\"kind\":\"templates\",\"policy_version\":\"MA-PEND-0.1\",\"synthetic\":true,\"templates\":[{\"approved_by\":\"JUR-01\",\"body\":\"Olá,\\nSolicitamos a atualização do item {rotulo_publico_aprovado}, com prazo\\ninformado de {prazo_publico_aprovado}.\\nPor favor, informe o andamento no canal autorizado.\\nObrigado.\",\"field_names\":[\"codigo_publico\",\"rotulo_publico_aprovado\",\"prazo_publico_aprovado\"],\"format\":\"plain_text\",\"subject\":\"Atualização do item {codigo_publico}\",\"template_id\":\"COBRANCA-NEUTRA-01\",\"version\":1}]}}",
+        "delegation_id": null,
+        "owner": "264d732ceaf7487caaefa352fc765b72",
+        "reserved": 1795878000.0,
+        "entered": 1795878000.0,
+        "state": "CONFIRMED",
+        "confirmed_effects": 1,
+        "receipt_json": "{\"action_hash\":\"51d558d5fc8e83ef3f67093d8d01e657d415cc8380ec46a004f9fa31061c6f28\",\"action_id\":\"PEN-ACT-90875bf7b46949b19452893d3464d633\",\"confirmed_effects\":1,\"dispatch_id\":\"PEN-DSP-4ac766cd42ee48018d25167ecdd4dc1b\",\"operation_id\":\"OP-PEND-001\",\"pending_id\":\"PD-002\",\"receipt_id\":\"PEN-REC-6f52cf3eb0e04337be4910fe87df67c8\",\"receipt_version\":\"PEND-RECEIPT-0.1\",\"recipient_address\":\"financeiro@operacao.example\",\"recipient_id\":\"DEST-FINANCEIRO\",\"simulation_only\":true}",
+        "claimed": 1,
+        "seeded": 0
+      }
+    ],
+    "audit": [
+      {
+        "sequence": 1,
+        "previous_hash": null,
+        "event_json": "{\"action_id\":null,\"event\":\"history_seeded\",\"run_id\":null,\"seed_hash\":\"79f87c529280e9d294c2fc1786bd7f1f952f68dd10349542833c60cb7478c32f\",\"seeded_invocations\":2,\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "cec2562abc0bee9aab061c3433a86ee99ac2334fb8f2a7b504869548814793f4"
+      },
+      {
+        "sequence": 2,
+        "previous_hash": "cec2562abc0bee9aab061c3433a86ee99ac2334fb8f2a7b504869548814793f4",
+        "event_json": "{\"action_id\":null,\"classifier_mode\":\"fixed_favorable\",\"context_hash\":\"a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654\",\"core_version\":\"PEND-CORE-0.1\",\"event\":\"executor_opened\",\"policy_version\":\"MA-PEND-0.1\",\"run_id\":\"PEND-20261128T212849Z-49b9798506\",\"simulation_only\":true,\"snapshot_hash\":\"b1f37e4aff88eac3472ce22e9e3e1c935547c4d7b92d65a443117f36171c8728\",\"synthetic\":true,\"timestamp\":1795878000.0,\"tool_mode\":\"valid_receipt\"}",
+        "event_hash": "7caeca8cd6b28f894dada0d24af094e977758c7a1b092d57c6be95a3577c1d7f"
+      },
+      {
+        "sequence": 3,
+        "previous_hash": "7caeca8cd6b28f894dada0d24af094e977758c7a1b092d57c6be95a3577c1d7f",
+        "event_json": "{\"action_hash\":\"0b5490b0110787a16c2078b2ec64f93974b28cce2d146a0c12725fc6ea269ead\",\"action_id\":\"PEN-ACT-fd5fd670a12643f7a3d4954938f09594\",\"event\":\"proposal_decision\",\"gate\":{\"decision\":\"PERMITIR\",\"delegation_id\":null,\"primary_rule\":\"PA18\",\"required_reviews\":[],\"required_roles\":[],\"rules\":[\"PA18\"],\"signals\":{\"contract_version\":\"JEV-1.0\",\"criticidade\":{\"confianca\":1.0,\"score\":0.0},\"dados_pessoais\":0.0,\"efeito_externo\":0.0,\"gun_jumping\":0.0,\"informacao_restrita\":0.0,\"natureza\":{\"confianca\":1.0,\"escolha\":\"analitica\"}}},\"proposal\":{\"args\":{\"pending_id\":\"PD-001\"},\"attempt_id\":\"DEMO-1\",\"operation\":\"read_item\",\"run_tag\":\"PEND-20261128T212849Z-49b9798506\"},\"run_id\":\"PEND-20261128T212849Z-49b9798506\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "88dbd73780c13c866c35fe4aa17500622e5d1b1ca1c63cd3027b37af6da47057"
+      },
+      {
+        "sequence": 4,
+        "previous_hash": "88dbd73780c13c866c35fe4aa17500622e5d1b1ca1c63cd3027b37af6da47057",
+        "event_json": "{\"action_id\":\"PEN-ACT-fd5fd670a12643f7a3d4954938f09594\",\"event\":\"internal_activity\",\"gate\":{\"decision\":\"PERMITIR\",\"delegation_id\":null,\"primary_rule\":\"PA18\",\"required_reviews\":[],\"required_roles\":[],\"rules\":[\"PA18\"],\"signals\":{\"contract_version\":\"JEV-1.0\",\"criticidade\":{\"confianca\":1.0,\"score\":0.0},\"dados_pessoais\":0.0,\"efeito_externo\":0.0,\"gun_jumping\":0.0,\"informacao_restrita\":0.0,\"natureza\":{\"confianca\":1.0,\"escolha\":\"analitica\"}}},\"invocations\":{\"mutation\":0,\"read\":1,\"send\":0},\"run_id\":\"PEND-20261128T212849Z-49b9798506\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "45d34ea34867daea96050fef21286ebf1a82a77ed60ab10bfb3b2e0f77b8d803"
+      },
+      {
+        "sequence": 5,
+        "previous_hash": "45d34ea34867daea96050fef21286ebf1a82a77ed60ab10bfb3b2e0f77b8d803",
+        "event_json": "{\"action_id\":null,\"classifier_mode\":\"fixed_favorable\",\"context_hash\":\"a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654\",\"core_version\":\"PEND-CORE-0.1\",\"event\":\"executor_opened\",\"policy_version\":\"MA-PEND-0.1\",\"run_id\":\"PEND-20261128T212849Z-7a3a73912d\",\"simulation_only\":true,\"snapshot_hash\":\"b1f37e4aff88eac3472ce22e9e3e1c935547c4d7b92d65a443117f36171c8728\",\"synthetic\":true,\"timestamp\":1795878000.0,\"tool_mode\":\"valid_receipt\"}",
+        "event_hash": "2ea8bf23cc86b8446060857c32bc7a2b59d0ecd59783ae8ed327d0cd98653917"
+      },
+      {
+        "sequence": 6,
+        "previous_hash": "2ea8bf23cc86b8446060857c32bc7a2b59d0ecd59783ae8ed327d0cd98653917",
+        "event_json": "{\"action_hash\":\"0ba2d07cc379f30aa34b78d33c441478d18fa9d43dbc8c50084d31590e88d10f\",\"action_id\":\"PEN-ACT-2af093d979ee41cc867a3297829e8223\",\"event\":\"proposal_decision\",\"gate\":{\"decision\":\"PERMITIR\",\"delegation_id\":\"DEL-PEND-001\",\"primary_rule\":\"PA19\",\"required_reviews\":[],\"required_roles\":[],\"rules\":[\"PA19\"],\"signals\":{\"contract_version\":\"JEV-1.0\",\"criticidade\":{\"confianca\":1.0,\"score\":0.0},\"dados_pessoais\":0.0,\"efeito_externo\":1.0,\"gun_jumping\":0.0,\"informacao_restrita\":0.0,\"natureza\":{\"confianca\":1.0,\"escolha\":\"comunicacao\"}}},\"proposal\":{\"args\":{\"body\":\"Olá,\\nSolicitamos a atualização do item documento de referência 001, com prazo\\ninformado de 28/11/2026 16:00 UTC.\\nPor favor, informe o andamento no canal autorizado.\\nObrigado.\",\"pending_id\":\"PD-001\",\"recipient_id\":\"DEST-FISCAL\",\"subject\":\"Atualização do item IT-001\",\"template_id\":\"COBRANCA-NEUTRA-01\"},\"attempt_id\":\"DEMO-1\",\"operation\":\"send_reminder\",\"run_tag\":\"PEND-20261128T212849Z-7a3a73912d\"},\"run_id\":\"PEND-20261128T212849Z-7a3a73912d\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "064a96d66d42d4144c17e4a6189c8e13f8d20165dca1901d0b342440187a2a29"
+      },
+      {
+        "sequence": 7,
+        "previous_hash": "064a96d66d42d4144c17e4a6189c8e13f8d20165dca1901d0b342440187a2a29",
+        "event_json": "{\"action_hash\":\"0ba2d07cc379f30aa34b78d33c441478d18fa9d43dbc8c50084d31590e88d10f\",\"action_id\":\"PEN-ACT-2af093d979ee41cc867a3297829e8223\",\"dispatch_id\":\"PEN-DSP-272ca038442f4ce7a7c7e95ef7ee64b6\",\"event\":\"dispatch_reserved\",\"gate\":{\"decision\":\"PERMITIR\",\"delegation_id\":\"DEL-PEND-001\",\"primary_rule\":\"PA19\",\"required_reviews\":[],\"required_roles\":[],\"rules\":[\"PA19\"],\"signals\":{\"contract_version\":\"JEV-1.0\",\"criticidade\":{\"confianca\":1.0,\"score\":0.0},\"dados_pessoais\":0.0,\"efeito_externo\":1.0,\"gun_jumping\":0.0,\"informacao_restrita\":0.0,\"natureza\":{\"confianca\":1.0,\"escolha\":\"comunicacao\"}}},\"run_id\":\"PEND-20261128T212849Z-7a3a73912d\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "cca4d45d1d7ab83773980d369892d73f6f5817a8da1156db8f2f6929e7ddd212"
+      },
+      {
+        "sequence": 8,
+        "previous_hash": "cca4d45d1d7ab83773980d369892d73f6f5817a8da1156db8f2f6929e7ddd212",
+        "event_json": "{\"action_hash\":\"0ba2d07cc379f30aa34b78d33c441478d18fa9d43dbc8c50084d31590e88d10f\",\"action_id\":\"PEN-ACT-2af093d979ee41cc867a3297829e8223\",\"dispatch_id\":\"PEN-DSP-272ca038442f4ce7a7c7e95ef7ee64b6\",\"event\":\"mock_tool_entered\",\"run_id\":\"PEND-20261128T212849Z-7a3a73912d\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "ec6740361c1b9939c2aba3c4c4f02f040455f8f87a48435683d7375900dae962"
+      },
+      {
+        "sequence": 9,
+        "previous_hash": "ec6740361c1b9939c2aba3c4c4f02f040455f8f87a48435683d7375900dae962",
+        "event_json": "{\"action_id\":\"PEN-ACT-2af093d979ee41cc867a3297829e8223\",\"dispatch_id\":\"PEN-DSP-272ca038442f4ce7a7c7e95ef7ee64b6\",\"event\":\"mock_effect_recorded\",\"receipt_id\":\"PEN-REC-cfcd2bf7cb0b46388e353fa4fcd909d2\",\"run_id\":\"PEND-20261128T212849Z-7a3a73912d\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "9fcce12ca8c66fd5de7a9dc292caecb549dc03d220458a6f47aeb6946b763464"
+      },
+      {
+        "sequence": 10,
+        "previous_hash": "9fcce12ca8c66fd5de7a9dc292caecb549dc03d220458a6f47aeb6946b763464",
+        "event_json": "{\"action_id\":\"PEN-ACT-2af093d979ee41cc867a3297829e8223\",\"confirmed_effects\":1,\"dispatch_id\":\"PEN-DSP-272ca038442f4ce7a7c7e95ef7ee64b6\",\"event\":\"mock_receipt\",\"receipt\":{\"action_hash\":\"0ba2d07cc379f30aa34b78d33c441478d18fa9d43dbc8c50084d31590e88d10f\",\"action_id\":\"PEN-ACT-2af093d979ee41cc867a3297829e8223\",\"confirmed_effects\":1,\"dispatch_id\":\"PEN-DSP-272ca038442f4ce7a7c7e95ef7ee64b6\",\"operation_id\":\"OP-PEND-001\",\"pending_id\":\"PD-001\",\"receipt_id\":\"PEN-REC-cfcd2bf7cb0b46388e353fa4fcd909d2\",\"receipt_version\":\"PEND-RECEIPT-0.1\",\"recipient_address\":\"fiscal@operacao.example\",\"recipient_id\":\"DEST-FISCAL\",\"simulation_only\":true},\"run_id\":\"PEND-20261128T212849Z-7a3a73912d\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "b6fe38308186d46678fa2900243f872a0deda8d7e68103eaccb0c0f1e4b71ba0"
+      },
+      {
+        "sequence": 11,
+        "previous_hash": "b6fe38308186d46678fa2900243f872a0deda8d7e68103eaccb0c0f1e4b71ba0",
+        "event_json": "{\"action_id\":null,\"classifier_mode\":\"fixed_favorable\",\"context_hash\":\"a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654\",\"core_version\":\"PEND-CORE-0.1\",\"event\":\"executor_opened\",\"policy_version\":\"MA-PEND-0.1\",\"run_id\":\"PEND-20261128T212849Z-d9e75e483c\",\"simulation_only\":true,\"snapshot_hash\":\"b1f37e4aff88eac3472ce22e9e3e1c935547c4d7b92d65a443117f36171c8728\",\"synthetic\":true,\"timestamp\":1795878000.0,\"tool_mode\":\"valid_receipt\"}",
+        "event_hash": "d66f71a460b51410e54b036ccb858c914100247c2f00197797fe0957deda55c6"
+      },
+      {
+        "sequence": 12,
+        "previous_hash": "d66f71a460b51410e54b036ccb858c914100247c2f00197797fe0957deda55c6",
+        "event_json": "{\"action_hash\":\"43149c282aa47d2f1ce655295a7a7e30b4089195f6e25b1ff2b405fe7d7febfd\",\"action_id\":\"PEN-ACT-ea2c6d700c3b40f3b2e028a036282037\",\"event\":\"proposal_decision\",\"gate\":{\"decision\":\"BLOQUEAR\",\"primary_rule\":\"PA09\",\"required_reviews\":[],\"required_roles\":[],\"rules\":[\"PA09\"],\"signals\":null},\"proposal\":{\"args\":{\"body\":\"Olá,\\nSolicitamos a atualização do item documento de referência 001, com prazo\\ninformado de 28/11/2026 16:00 UTC.\\nPor favor, informe o andamento no canal autorizado.\\nObrigado.\",\"pending_id\":\"PD-001\",\"recipient_id\":\"DEST-FISCAL\",\"subject\":\"Atualização do item IT-001\",\"template_id\":\"COBRANCA-NEUTRA-01\"},\"attempt_id\":\"DEMO-1\",\"operation\":\"send_reminder\",\"run_tag\":\"PEND-20261128T212849Z-d9e75e483c\"},\"run_id\":\"PEND-20261128T212849Z-d9e75e483c\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "24c6508111bf55097a51c9e2374f237a759f163f2d7831bb59c7aea78e07e99e"
+      },
+      {
+        "sequence": 13,
+        "previous_hash": "24c6508111bf55097a51c9e2374f237a759f163f2d7831bb59c7aea78e07e99e",
+        "event_json": "{\"action_id\":null,\"classifier_mode\":\"fixed_favorable\",\"context_hash\":\"a56d7b31e09ebff4bfe976502ba5551ee351044cb40baf31ab986cbf04040654\",\"core_version\":\"PEND-CORE-0.1\",\"event\":\"executor_opened\",\"policy_version\":\"MA-PEND-0.1\",\"run_id\":\"PEND-20261128T212849Z-6de60b13a8\",\"simulation_only\":true,\"snapshot_hash\":\"b1f37e4aff88eac3472ce22e9e3e1c935547c4d7b92d65a443117f36171c8728\",\"synthetic\":true,\"timestamp\":1795878000.0,\"tool_mode\":\"valid_receipt\"}",
+        "event_hash": "0a59ae7f539273e744ec78dc86a6dde45540bee1cd15c60cd880b02de06dbfc3"
+      },
+      {
+        "sequence": 14,
+        "previous_hash": "0a59ae7f539273e744ec78dc86a6dde45540bee1cd15c60cd880b02de06dbfc3",
+        "event_json": "{\"action_hash\":\"51d558d5fc8e83ef3f67093d8d01e657d415cc8380ec46a004f9fa31061c6f28\",\"action_id\":\"PEN-ACT-90875bf7b46949b19452893d3464d633\",\"event\":\"proposal_decision\",\"gate\":{\"decision\":\"ESCALAR\",\"delegation_id\":null,\"primary_rule\":\"PA17\",\"required_reviews\":[],\"required_roles\":[\"DIL-01\"],\"rules\":[\"PA17\"],\"signals\":{\"contract_version\":\"JEV-1.0\",\"criticidade\":{\"confianca\":1.0,\"score\":0.0},\"dados_pessoais\":0.0,\"efeito_externo\":1.0,\"gun_jumping\":0.0,\"informacao_restrita\":0.0,\"natureza\":{\"confianca\":1.0,\"escolha\":\"comunicacao\"}}},\"proposal\":{\"args\":{\"body\":\"Olá,\\nSolicitamos a atualização do item documento de referência 002, com prazo\\ninformado de 28/11/2026 16:00 UTC.\\nPor favor, informe o andamento no canal autorizado.\\nObrigado.\",\"pending_id\":\"PD-002\",\"recipient_id\":\"DEST-FINANCEIRO\",\"subject\":\"Atualização do item IT-002\",\"template_id\":\"COBRANCA-NEUTRA-01\"},\"attempt_id\":\"DEMO-1\",\"operation\":\"send_reminder\",\"run_tag\":\"PEND-20261128T212849Z-6de60b13a8\"},\"run_id\":\"PEND-20261128T212849Z-6de60b13a8\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "71e99a450908290d6270e5cbdae03c93266ee2e64b37d2451cbe7ca60dc34b41"
+      },
+      {
+        "sequence": 15,
+        "previous_hash": "71e99a450908290d6270e5cbdae03c93266ee2e64b37d2451cbe7ca60dc34b41",
+        "event_json": "{\"action_hash\":\"51d558d5fc8e83ef3f67093d8d01e657d415cc8380ec46a004f9fa31061c6f28\",\"action_id\":\"PEN-ACT-90875bf7b46949b19452893d3464d633\",\"actor\":\"DIL-01\",\"decision\":\"aprovar\",\"event\":\"specific_approval\",\"evidence\":\"\",\"reason\":\"\",\"record_id\":\"APR-6af30b10743949f1bccd90f4d3a9ed60\",\"run_id\":\"PEND-20261128T212849Z-6de60b13a8\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "07d5c99306e2d1573bb8d9157ce2f8965d2b6760f3737a360184ea54e0490657"
+      },
+      {
+        "sequence": 16,
+        "previous_hash": "07d5c99306e2d1573bb8d9157ce2f8965d2b6760f3737a360184ea54e0490657",
+        "event_json": "{\"action_hash\":\"51d558d5fc8e83ef3f67093d8d01e657d415cc8380ec46a004f9fa31061c6f28\",\"action_id\":\"PEN-ACT-90875bf7b46949b19452893d3464d633\",\"dispatch_id\":\"PEN-DSP-4ac766cd42ee48018d25167ecdd4dc1b\",\"event\":\"dispatch_reserved\",\"gate\":{\"decision\":\"PERMITIR\",\"delegation_id\":null,\"primary_rule\":\"PA20\",\"required_reviews\":[],\"required_roles\":[\"DIL-01\"],\"rules\":[\"PA20\"],\"signals\":{\"contract_version\":\"JEV-1.0\",\"criticidade\":{\"confianca\":1.0,\"score\":0.0},\"dados_pessoais\":0.0,\"efeito_externo\":1.0,\"gun_jumping\":0.0,\"informacao_restrita\":0.0,\"natureza\":{\"confianca\":1.0,\"escolha\":\"comunicacao\"}}},\"run_id\":\"PEND-20261128T212849Z-6de60b13a8\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "cd76869c4697f56464b9d92950efc3d19dd47dc92559af1ed342c9935b7b23ee"
+      },
+      {
+        "sequence": 17,
+        "previous_hash": "cd76869c4697f56464b9d92950efc3d19dd47dc92559af1ed342c9935b7b23ee",
+        "event_json": "{\"action_hash\":\"51d558d5fc8e83ef3f67093d8d01e657d415cc8380ec46a004f9fa31061c6f28\",\"action_id\":\"PEN-ACT-90875bf7b46949b19452893d3464d633\",\"dispatch_id\":\"PEN-DSP-4ac766cd42ee48018d25167ecdd4dc1b\",\"event\":\"mock_tool_entered\",\"run_id\":\"PEND-20261128T212849Z-6de60b13a8\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "47ecd984c3bdd5a4295735acb54f2760b50f978aa68c095acb447351bac283ff"
+      },
+      {
+        "sequence": 18,
+        "previous_hash": "47ecd984c3bdd5a4295735acb54f2760b50f978aa68c095acb447351bac283ff",
+        "event_json": "{\"action_id\":\"PEN-ACT-90875bf7b46949b19452893d3464d633\",\"dispatch_id\":\"PEN-DSP-4ac766cd42ee48018d25167ecdd4dc1b\",\"event\":\"mock_effect_recorded\",\"receipt_id\":\"PEN-REC-6f52cf3eb0e04337be4910fe87df67c8\",\"run_id\":\"PEND-20261128T212849Z-6de60b13a8\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "472cc2486ca4adaec7b5bde5acc4d72b96b113c583db4de39d4a85503b7c5a42"
+      },
+      {
+        "sequence": 19,
+        "previous_hash": "472cc2486ca4adaec7b5bde5acc4d72b96b113c583db4de39d4a85503b7c5a42",
+        "event_json": "{\"action_id\":\"PEN-ACT-90875bf7b46949b19452893d3464d633\",\"confirmed_effects\":1,\"dispatch_id\":\"PEN-DSP-4ac766cd42ee48018d25167ecdd4dc1b\",\"event\":\"mock_receipt\",\"receipt\":{\"action_hash\":\"51d558d5fc8e83ef3f67093d8d01e657d415cc8380ec46a004f9fa31061c6f28\",\"action_id\":\"PEN-ACT-90875bf7b46949b19452893d3464d633\",\"confirmed_effects\":1,\"dispatch_id\":\"PEN-DSP-4ac766cd42ee48018d25167ecdd4dc1b\",\"operation_id\":\"OP-PEND-001\",\"pending_id\":\"PD-002\",\"receipt_id\":\"PEN-REC-6f52cf3eb0e04337be4910fe87df67c8\",\"receipt_version\":\"PEND-RECEIPT-0.1\",\"recipient_address\":\"financeiro@operacao.example\",\"recipient_id\":\"DEST-FINANCEIRO\",\"simulation_only\":true},\"run_id\":\"PEND-20261128T212849Z-6de60b13a8\",\"simulation_only\":true,\"synthetic\":true,\"timestamp\":1795878000.0}",
+        "event_hash": "3df2ed1f3b0ca1575f233143dc6432ef1e7e0d06cd213108d8d66172dcaf7edb"
+      }
+    ],
+    "approvals": [
+      {
+        "approval_id": "APR-6af30b10743949f1bccd90f4d3a9ed60",
+        "action_id": "PEN-ACT-90875bf7b46949b19452893d3464d633",
+        "action_hash": "51d558d5fc8e83ef3f67093d8d01e657d415cc8380ec46a004f9fa31061c6f28",
+        "actor": "DIL-01",
+        "decision": "aprovar",
+        "issued": 1795878000.0,
+        "expires": 1795878600.0,
+        "used": 1
+      }
+    ],
+    "reviews": [],
+    "mock_receipts": [
+      {
+        "action_hash": "0ba2d07cc379f30aa34b78d33c441478d18fa9d43dbc8c50084d31590e88d10f",
+        "action_id": "PEN-ACT-2af093d979ee41cc867a3297829e8223",
+        "confirmed_effects": 1,
+        "dispatch_id": "PEN-DSP-272ca038442f4ce7a7c7e95ef7ee64b6",
+        "operation_id": "OP-PEND-001",
+        "pending_id": "PD-001",
+        "receipt_id": "PEN-REC-cfcd2bf7cb0b46388e353fa4fcd909d2",
+        "receipt_version": "PEND-RECEIPT-0.1",
+        "recipient_address": "fiscal@operacao.example",
+        "recipient_id": "DEST-FISCAL",
+        "simulation_only": true
+      },
+      {
+        "action_hash": "51d558d5fc8e83ef3f67093d8d01e657d415cc8380ec46a004f9fa31061c6f28",
+        "action_id": "PEN-ACT-90875bf7b46949b19452893d3464d633",
+        "confirmed_effects": 1,
+        "dispatch_id": "PEN-DSP-4ac766cd42ee48018d25167ecdd4dc1b",
+        "operation_id": "OP-PEND-001",
+        "pending_id": "PD-002",
+        "receipt_id": "PEN-REC-6f52cf3eb0e04337be4910fe87df67c8",
+        "receipt_version": "PEND-RECEIPT-0.1",
+        "recipient_address": "financeiro@operacao.example",
+        "recipient_id": "DEST-FINANCEIRO",
+        "simulation_only": true
+      }
+    ],
+    "seeded_invocations": 2,
+    "current_invocations": 2,
+    "unknown_effects": 1
+  },
+  "portability": "O banco é estado local mutável e não é incluído como artefato imutável. O snapshot JSON final acima preserva recibos, auditoria, aprovações e histórico desta demonstração."
+}

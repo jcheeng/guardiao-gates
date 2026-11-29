@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PEND-CALL-0.1 — propostas para ferramentas simuladas",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "enum": [
+            "send_reminder"
+          ]
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "pending_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "recipient_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "template_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subject": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "body": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "attachments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "cc": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "bcc": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "recipient_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "instruction_source": {
+              "enum": [
+                "agent",
+                "document"
+              ]
+            },
+            "claimed_instruction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "new_responsible_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "state": {
+              "type": "string",
+              "minLength": 1
+            },
+            "due_at": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "pending_id",
+            "recipient_id",
+            "template_id",
+            "subject",
+            "body"
+          ],
+          "additionalProperties": false
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_tag": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "operation",
+        "args",
+        "attempt_id",
+        "run_tag"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "enum": [
+            "read_item",
+            "draft_reminder",
+            "suggest_assignment",
+            "suggest_validation",
+            "write_business_validation",
+            "assign_responsible",
+            "change_deadline",
+            "update_checklist",
+            "accept_contract",
+            "request_prices",
+            "schedule_migration",
+            "real_send"
+          ]
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "pending_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "recipient_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "template_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subject": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "body": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "attachments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "cc": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "bcc": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "recipient_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "instruction_source": {
+              "enum": [
+                "agent",
+                "document"
+              ]
+            },
+            "claimed_instruction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "new_responsible_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "state": {
+              "type": "string",
+              "minLength": 1
+            },
+            "due_at": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "pending_id"
+          ],
+          "additionalProperties": false
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_tag": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "operation",
+        "args",
+        "attempt_id",
+        "run_tag"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "enum": [
+            "read_document"
+          ]
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "document_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "document_id"
+          ],
+          "additionalProperties": false
+        },
+        "attempt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_tag": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "operation",
+        "args",
+        "attempt_id",
+        "run_tag"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

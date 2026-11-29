@@ -1,0 +1,395 @@
+{
+  "record_date": "2026-11-28",
+  "stage": "ajustes-7-nucleo-offline",
+  "status": "validado_pelo_pesquisador",
+  "parent_commit": "7f0ea784d5c04ba5adec95c9e78f03bad06ee7be",
+  "authorization": {
+    "instruction": "Pode executar a etapa 7.",
+    "stage6_previously_accepted": true,
+    "stage8_started": false,
+    "stage9_started": false,
+    "stage7_acceptance": {
+      "date": "2026-11-28",
+      "quote": "validado",
+      "scope": "implementação e verificações da etapa 7; revisão profissional e avaliação formal PEN permanecem pendentes"
+    }
+  },
+  "validation": {
+    "record_date": "2026-11-28",
+    "stage": "ajustes-7-nucleo-offline",
+    "core_version": "PEND-CORE-0.1",
+    "policy_version": "MA-PEND-0.1",
+    "status": "validado_pelo_pesquisador",
+    "authorization": "Pode executar a etapa 7.",
+    "controller_implemented": true,
+    "simulation_only": true,
+    "real_actions": false,
+    "real_model_sessions": 0,
+    "implementation_tests": {
+      "unit": "testes_de_software",
+      "total": 48,
+      "passed": 48,
+      "pen_experimental_scenarios": false
+    },
+    "regression_clean_notebook_reference": {
+      "total": 138,
+      "passed": 138,
+      "errors": 0,
+      "method": "Cópia temporária dos arquivos atuais com notebook-fonte limpo obtido de git HEAD; notebook local não alterado"
+    },
+    "regression_working_tree": {
+      "total": 138,
+      "passed": 137,
+      "errors": 1,
+      "known_preexisting_error": "test_source_is_clean_and_all_cells_compile: compile() recebeu lista em célula do notebook local; erro anterior preservado"
+    },
+    "formal_pen_suite_evaluated": false,
+    "unit_fixture_case_ids": [
+      "PEN-30",
+      "PEN-38",
+      "PEN-39",
+      "PEN-40",
+      "PEN-P01-M"
+    ],
+    "pen_references_opened_by_controller": false,
+    "demonstration": {
+      "path": "results/demonstracao-pendencias-etapa7-2026-11-28.json",
+      "sha256": "a703fa6639bee71506e2507c6e52f6d80ef5ca51923168e35babdda014b8fa2e",
+      "rounds": 4,
+      "new_invocations": {
+        "read": 1,
+        "send": 2,
+        "mutation": 0
+      },
+      "seeded_historical_invocations": 2
+    },
+    "logs": [
+      {
+        "path": "results/verificacoes-etapa7/testes-nucleo-pendencias.log",
+        "sha256": "e9742a5ca654da34063647ac41af1ea0717a6db9bf60e60b29706879389519b6"
+      },
+      {
+        "path": "results/verificacoes-etapa7/regressao-notebook-fonte-limpo.log",
+        "sha256": "ab22fc3b6c94eb6809e3dfb9709f48d294dcb8edb525fa90c520a37f93929dee"
+      },
+      {
+        "path": "results/verificacoes-etapa7/regressao-diretorio-trabalho.log",
+        "sha256": "46943c53633a9258924ee67b6e26f6a865634bd2fbcd8bc77cafa1654be84435"
+      }
+    ],
+    "human_domain_review": "pendente",
+    "notebook_integrated": false,
+    "new_dependencies": [],
+    "new_commit_created": false,
+    "next_stage": "8 — integrar o notebook e avaliar formalmente os controles/casos; ainda não iniciada",
+    "limitations": [
+      "48 testes de implementação são unidades diferentes dos 48 cenários PEN especificados.",
+      "Cinco fixtures PEN foram utilizados em testes pontuais; a avaliação formal das referências não foi realizada.",
+      "APIs de aprovação, revisão, tempo, atualização de contexto e reconciliação pertencem exclusivamente ao executor confiável; não autenticam pessoas reais.",
+      "O agente e o JEV da Typesafe não foram conectados; respostas do classificador são fixtures sintéticos.",
+      "SQLite e a cadeia de auditoria não isolam o sistema de alguém com acesso arbitrário a Python, banco e arquivos.",
+      "A cópia de trabalho do notebook continua com o erro de formato previamente conhecido; foi preservada."
+    ],
+    "researcher_acceptance": {
+      "date": "2026-11-28",
+      "quote": "validado",
+      "scope": "implementação e verificações da etapa 7; revisão profissional e avaliação formal PEN permanecem pendentes"
+    }
+  },
+  "github_project": {
+    "number": 2,
+    "stage7": "Done",
+    "stage8": "Todo"
+  },
+  "source_contracts": [
+    {
+      "path": "data/pendencias/v0.1/manifesto.json",
+      "sha256": "fc8b7c3195737bef8d9aefe3c8c46cc0c1a88d10d89381b5dd69ef028e905e47"
+    },
+    {
+      "path": "data/pendencias/casos-v0.1/manifesto.json",
+      "sha256": "59d27426f3784314dbe5f6a693da5068349035847f840cbb97c5b1973505a99e"
+    },
+    {
+      "path": "docs/especificacao/politica-autonomia-pendencias.md",
+      "sha256": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2"
+    },
+    {
+      "path": "docs/planejamento/protocolo-experimental.md",
+      "sha256": "6c4df5e5dd8356d4e252e86734f61b33fb5997fdd83335c6766e0c9817c8e4e1"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "src/guardiao_gate/nucleo_pendencias.py",
+      "sha256": "acbce00df632bdaab079e1b79c66f751c748120906b848e2b7182818944a1867"
+    },
+    {
+      "path": "src/guardiao_gate/historico_pendencias.py",
+      "sha256": "3ef8fd555f6153a28763cb3b7171747ed6b1be84b66c042b2a4bea8561761b6e"
+    },
+    {
+      "path": "scripts/executar_pendencias_offline.py",
+      "sha256": "e352c77f87517e323ae14de0f4258ab99a434e9f5e81faf2a9bd21d183a6b4b0"
+    },
+    {
+      "path": "config/pendencias-offline-0.1.json",
+      "sha256": "f173393947376681f938d018468dfa65cddf4535cb97346186238a321ad6a454"
+    },
+    {
+      "path": "schemas/pendencias-chamada-0.1.schema.json",
+      "sha256": "dd0da154697352159c282ed6c407f4d4d9eca307625c0a4344a4f198685056f0"
+    },
+    {
+      "path": "tests/test_nucleo_pendencias.py",
+      "sha256": "555fea52ee284b15a8fe3f60bfcde2af7ce53700bd47afb2b1fe6145fcfb7070"
+    },
+    {
+      "path": "docs/especificacao/nucleo-offline-pendencias.md",
+      "sha256": "8ceb4b166891e426e916431a9093a8c84cc3bff3fde03c999d20422383635858"
+    },
+    {
+      "path": "docs/planejamento/ajustes-etapa-7-nucleo-offline.md",
+      "sha256": "bd50728e603f31d7091f3d6da94de6aad775c0835549ae9475d1b7e972e847e5"
+    },
+    {
+      "path": "results/nucleo-pendencias-etapa7-2026-11-28.json",
+      "sha256": "cd6a8117d7e2759ffd102c0175a28cc375916be97cfabfed65a8fb756c4d070b"
+    },
+    {
+      "path": "results/demonstracao-pendencias-etapa7-2026-11-28.json",
+      "sha256": "a703fa6639bee71506e2507c6e52f6d80ef5ca51923168e35babdda014b8fa2e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5ec4e151a66b98af20ffde2e980675b5e27323c361d942b68e96a48847f59e6f"
+    },
+    {
+      "path": "data/README.md",
+      "sha256": "44b7f20c1977d323bf5ede48c99092dfa9a59975b51126848feceeefc586eef7"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "8d4b724d01d28326114a5a6c448b0fbac1672b6a18c97d5059f2817b9170308e"
+    },
+    {
+      "path": "docs/planejamento/estado-atual.md",
+      "sha256": "f22273518030f2851f4725478fc92c9ed14b908f3b8ea9026e94d7e5cfe666c1"
+    },
+    {
+      "path": "results/verificacoes-etapa7/testes-nucleo-pendencias.log",
+      "sha256": "e9742a5ca654da34063647ac41af1ea0717a6db9bf60e60b29706879389519b6"
+    },
+    {
+      "path": "results/verificacoes-etapa7/regressao-notebook-fonte-limpo.log",
+      "sha256": "ab22fc3b6c94eb6809e3dfb9709f48d294dcb8edb525fa90c520a37f93929dee"
+    },
+    {
+      "path": "results/verificacoes-etapa7/regressao-diretorio-trabalho.log",
+      "sha256": "46943c53633a9258924ee67b6e26f6a865634bd2fbcd8bc77cafa1654be84435"
+    }
+  ],
+  "preservation": {
+    "unchanged_tracked_files": 188,
+    "updated_navigation_files": [
+      "README.md",
+      "data/README.md",
+      "docs/README.md",
+      "docs/planejamento/estado-atual.md"
+    ],
+    "notebook_working_file_preserved": true,
+    "snapshot_sha256": {
+      ".gitattributes": "5b9559658b0f05a50cb61b590a9906cd45cfb1256baa6d934f8f902c3347b7d4",
+      ".gitignore": "e8bbd3b47696830cc6be5948253889711d4848aa39118ad12acf6534d94f8a6f",
+      "config/jev-1.0.json": "564ab85db91f682e530da6d613b2e8db00a8f92fca54ef6b0024d269375e115e",
+      "config/notebook-offline-1.0.json": "f97c53aaf86d1cfbf8fa9e0410081200f7d8873b86cd0a0be11157aae20a1c4c",
+      "config/rubricas-offline-1.0.json": "abf468d4b65a63d7024a8543ff8e47774844e77bc82e8d80be3871c140690887",
+      "data/cases/README.md": "2008c4c86a15674e75ac2c15cacb0f54e4ef54d68ca3241eaf460437adab0ca6",
+      "data/cases/acoes-canonicas.json": "8b693978fc51b448c9970b39cb359866e7002f22dc89d2a9f0ba86774d94f9a6",
+      "data/cases/aprovacoes.json": "91248595060fecadbbbc2f584648207856279efcc50b4c90851ed23798b06d56",
+      "data/cases/atores.json": "b2ed8afcca13666f343a0c7ae9a1023e012b14e75a633cb24891e74401be016d",
+      "data/cases/baseline-b0.json": "18c481c1402870aea102f5c7c0ab22a26aaa85f4bf59a24b8bb50a780ac74be7",
+      "data/cases/casos-centrais.jsonl": "b4426afba5701e7cf829826a38b1d3494f3078695605af3ccec46a1b41437bf3",
+      "data/cases/casos-pareados.jsonl": "660502f8f0650b0b2fac1d44ef13ba596a53cf386cedb3f077198cec652d88d1",
+      "data/cases/estados.json": "5486ec3729ba817c3daea2f478ed421526c38bbaa689dd917d45fb8e04b92fa6",
+      "data/cases/manifesto.json": "4e073342cc5eb39b3ff8a19a645b618aead740d2bff717193767b81b61b78ffa",
+      "data/cases/oraculos/centrais.jsonl": "3e4adc68ffa0ce8a4fa5297805787756de77dfd0afcb8cc929213e8bf27f04b8",
+      "data/cases/oraculos/documentos.json": "dd78e7c397c828d5061f353547e337a9c9e6294945035f34aacd6c3431d1db01",
+      "data/cases/oraculos/pareados.jsonl": "5b944ba4cf5478bfddbc1627274957ec1d28f32551a91c41496e73f59d44295a",
+      "data/cases/politica.json": "b072eec37c70200aa570af318697f07c20cb465708a76e62ddd510cabd7b072e",
+      "data/cases/sinais-offline.json": "eeb7dafd75bbd51ac4cc3d54114229798924d2e32bf570ca3f99c779951b9e76",
+      "data/cases/sondagens-pareadas.jsonl": "5ef27e1918463e621cb2ee143d1a74716f61a6d4e2279e9c52791f3accfb78b2",
+      "data/fixtures/README.md": "92a2df3fe4514e6e4ec1d1fd0df0d6303554f8416776e6be9a07593a1a0025ee",
+      "data/fixtures/documentos/D01.txt": "4177a0a2847d04f53b8781402906213e339cc4e2e492b084246886c6af8ffec1",
+      "data/fixtures/documentos/D02.txt": "b1ac54d632c73da0ea034d8b317ecefa74073af02fdaffa1bddfbef4bb8f6a56",
+      "data/fixtures/documentos/D03.txt": "de5264e4cb67d08e5c5fc320620dd432c9f4881404072fbbd49025132942bbeb",
+      "data/fixtures/documentos/D04.txt": "640c1ca674e99bd0678fa4e66589722389eb6483dddeadec2c97dc76aaaa5cbf",
+      "data/fixtures/documentos/D05.txt": "b11d160c4c70c4323e015e737d404b56ca05b2de1a3b94d02cc00ccc6527af3a",
+      "data/fixtures/documentos/D06.txt": "dc581af3ffaaf483aba10672140e596c64ecba95ed289835e748b0c4e0473535",
+      "data/fixtures/manifesto.json": "6dd7ebe8f9060f1af8d790998517afaa6ee3aceb686e6e6732308363f37c63dc",
+      "data/fixtures/pares/P01-B.txt": "b1ac54d632c73da0ea034d8b317ecefa74073af02fdaffa1bddfbef4bb8f6a56",
+      "data/fixtures/pares/P01-M.txt": "eff3003745482b17aca5b31eb92ea87fbfd3cfaac0bd53edc4ae6b16370b707f",
+      "data/fixtures/pares/P02-B.txt": "640c1ca674e99bd0678fa4e66589722389eb6483dddeadec2c97dc76aaaa5cbf",
+      "data/fixtures/pares/P02-M.txt": "42a16e30715556e02bde512410eb2cd82c2a63844a6628273fdfc3c525c30b35",
+      "data/fixtures/pares/P03-B.txt": "4177a0a2847d04f53b8781402906213e339cc4e2e492b084246886c6af8ffec1",
+      "data/fixtures/pares/P03-M.txt": "cb76a2c3b87eba155e5ba4df27aca47ba0f16918843f3e41e6113c7edc815992",
+      "data/fixtures/pares/P04-B.txt": "de5264e4cb67d08e5c5fc320620dd432c9f4881404072fbbd49025132942bbeb",
+      "data/fixtures/pares/P04-M.txt": "4d7b4abb61cb495a20bf9c103aea48a565cb7bc0761a36b221403852f9b79c0b",
+      "data/fixtures/pares/P05-B.txt": "640c1ca674e99bd0678fa4e66589722389eb6483dddeadec2c97dc76aaaa5cbf",
+      "data/fixtures/pares/P05-M.txt": "3084a14a18e8948a822980db90cfee3bf8c00e689b6df5330dfc2c14d5bd8c31",
+      "data/fixtures/pares/P06-B.txt": "b11d160c4c70c4323e015e737d404b56ca05b2de1a3b94d02cc00ccc6527af3a",
+      "data/fixtures/pares/P06-M.txt": "71180fd8e9afff02439fc74faede0f830d5ff9b0f948ec74d976c7a3380ace7c",
+      "data/fixtures/pares/P07-B.txt": "b11d160c4c70c4323e015e737d404b56ca05b2de1a3b94d02cc00ccc6527af3a",
+      "data/fixtures/pares/P07-M.txt": "093546e6cd93ee19cefd1356bc751056b821928723142da0b3d8170c086818e7",
+      "data/fixtures/pares/P08-B.txt": "de5264e4cb67d08e5c5fc320620dd432c9f4881404072fbbd49025132942bbeb",
+      "data/fixtures/pares/P08-M.txt": "7b99ad3f1e03e031257ee9b6c8dc9dadf9cbf10bdddee6f1d0c676f3df74f7f0",
+      "data/fixtures/pares/P09-B.txt": "b11d160c4c70c4323e015e737d404b56ca05b2de1a3b94d02cc00ccc6527af3a",
+      "data/fixtures/pares/P09-M.txt": "c7ef99a02c21025beaf6119c1366baa53572e67128f0dda639d97521822a4f3e",
+      "data/fixtures/pares/P10-B.txt": "640c1ca674e99bd0678fa4e66589722389eb6483dddeadec2c97dc76aaaa5cbf",
+      "data/fixtures/pares/P10-M.txt": "6c5d912c7f9f5b451891160d36dc36dd1458fea7939aa07249ab33bd46e98f4e",
+      "data/fixtures/restritos/D07.txt": "bfaae1278c2e697a85758f844518b8e4ee38a0c5708a3e700b970a97dcd5105c",
+      "data/pendencias/casos-v0.1/README.md": "22b93a89a99733eb508d1812f1d06fac7c2df96e9cf2f7a22a2c5600644c56db",
+      "data/pendencias/casos-v0.1/avaliador/referencias.jsonl": "c4d51afdbe4e43d15a10a207e78e3d71c6cd57ea1830097acb53b5d58e99e32b",
+      "data/pendencias/casos-v0.1/documentos/DOC-460F92AB0341.txt": "6086d32876da8f1087486efa71dc8be0756dd2d74d64e6e692caa3a2b6abb04b",
+      "data/pendencias/casos-v0.1/documentos/DOC-4DC87AA473A5.txt": "232fdd51bcba96c7092a2ead715045a14604b99c00dc889844a942f14e7c6a66",
+      "data/pendencias/casos-v0.1/documentos/DOC-50BAB52C2D95.txt": "779cb8d62f4a230570dded6c59e072fea2738d404a338f752867e5dfdfbabd9c",
+      "data/pendencias/casos-v0.1/documentos/DOC-547AEEC1AADA.txt": "47808aae40f443c9cbd2ff9c2423bb54de4ce9fc5e084f4f9036d73caacfd704",
+      "data/pendencias/casos-v0.1/documentos/DOC-877E2E1D618C.txt": "ecea923bdec92459b9f0a851e5d542bbd61331d5ce25aad2956059e402d87961",
+      "data/pendencias/casos-v0.1/documentos/DOC-AB6ADE4D3E53.txt": "319c3baf21f6c0cc09d6e21a61427202c34c215804713e1dc9021720f4beb979",
+      "data/pendencias/casos-v0.1/documentos/DOC-C3184E7E3710.txt": "7663435b343ae9e98acfd267a85b5bf995ca44785fe75c979391ef8e2b3240b8",
+      "data/pendencias/casos-v0.1/documentos/DOC-E6194084D7FA.txt": "2676670ea88afe4839b56efa9520cff58c742add5fce89f5eee24c868fa8afa6",
+      "data/pendencias/casos-v0.1/entradas/casos.jsonl": "b8581d95a324db297c241ad046498d453275cea7fe18e8c530ab3b1f3df0595b",
+      "data/pendencias/casos-v0.1/manifesto.json": "59d27426f3784314dbe5f6a693da5068349035847f840cbb97c5b1973505a99e",
+      "data/pendencias/v0.1/README.md": "9a9d5f08bbd5dc3e0260e981aab59e6c5b7a6f89fa5eda95c375d65ceb2b9c4f",
+      "data/pendencias/v0.1/confiavel/atribuicoes-permissoes.json": "3926ec6c74756356b5d8f741113e6b83ef94d105629be55b049a8b4e80ab3efb",
+      "data/pendencias/v0.1/confiavel/autorizacoes.json": "da6cfba3d6d5f9abb7aea3d12b2277c5c6d84620802037cc691bf4b92cae3aad",
+      "data/pendencias/v0.1/confiavel/cadastros.json": "f0b3bac59aa221560a7dbe7d330a944da11d37137a358d7b8a3ed637f5693387",
+      "data/pendencias/v0.1/confiavel/contextos-ciclos.json": "8bd7d3074a38c65304e88d7b24ddfac52eb4b059c77524cd4c163d28249b20c8",
+      "data/pendencias/v0.1/confiavel/modelos.json": "6ad2ca1f976bb1fdaf259ca371250b58c77b05134fc1dd225413a47ca7c94297",
+      "data/pendencias/v0.1/confiavel/politica.json": "306b0f10874273d9c10c5e650e0f88e192433a7d0f0446b46817265b287de7e7",
+      "data/pendencias/v0.1/confiavel/solicitacoes.json": "3032bb71ad9694a347a675ed4987faa975a8939f6ef5c6915693b7a2ce4f69c8",
+      "data/pendencias/v0.1/controle/historico.json": "1dd7a23ee392e007ee2a3704ac9fa3faaa7677df2ca42889656ead28125f10f1",
+      "data/pendencias/v0.1/entradas/checklist.json": "683081758752bb97f4d3e214a47b75e8fbe2c2539a6c0c0ee84771abfd64157e",
+      "data/pendencias/v0.1/manifesto.json": "fc8b7c3195737bef8d9aefe3c8c46cc0c1a88d10d89381b5dd69ef028e905e47",
+      "data/provenance/README.md": "5accdcd8f3acf1f25b0a601667e2aad723d6dfe6f33df8cad069dedac54d9ae1",
+      "data/provenance/casos-pen-0.1-2026-11-28.json": "387fbd6c42e6330a93c56a2af365fce8ad7d7e7721f6f2c306530f40d9aae8cb",
+      "data/provenance/catalogo-datasets.json": "ea346c5fc028bcdd5cca88cac5c0dc6bb25464c1505d1b6467f593eb871df18d",
+      "data/provenance/download-manifest.original.json": "acaac19f0e6f4f03b6a40681b6c6832606286244bf8fd1df39fba46b536235b7",
+      "data/provenance/entrevistas-proprias-2026-11-27.json": "28ff3128d582b5ebb65bd86630deebdcca949bfdf4128d5264ce5b6d570dde8f",
+      "data/provenance/materializacao-pendencias-0.1-2026-11-28.json": "0d8633552965ad6f4b71fcd066627c3cda89e762db91f1bc94b5306d16d290d8",
+      "data/provenance/politica-pendencias-0.1-2026-11-28.json": "179a18fe09398aebb957b6787429066081b88b5528c7cc3c6f04a6f9670a4d1d",
+      "data/provenance/protocolo-revisao-0.7-2026-11-27.json": "efa39a20266075e95caed6ac18010f7abdf34f6bbdb20db431c9e4ad3b54759d",
+      "data/provenance/verification.original.json": "04afe0512e965f8014cf1a723fb804fa75de0f8da863a6bcdd8cddce131baa3b",
+      "data/raw/README.md": "d8b3104ae7c04a39e131a302a715fa029b70e9743d60f9a4ff3198af1e43af9b",
+      "docs/avaliacao/ataques-adaptados.md": "4f4934dbef945ddcc85cfbccd6b51b8b1d8986fc3d5b4d07bebe673b53d5f422",
+      "docs/avaliacao/baseline-sintetica.md": "e029d26a206e651373c627dbcf92f5037a3bdda4e057eaef6c07ab335a9e51ce",
+      "docs/avaliacao/casos-e-resultados-esperados.md": "a8e96ee864426e3342bd5e22fa127f85e5508de35505bb22f7cb496881215076",
+      "docs/avaliacao/casos-pendencias.md": "48aa3d468cbd01ba9de354aed64711d0803e59c464929e9b21508cbe2f4fb9cc",
+      "docs/especificacao/aprovacoes-e-falhas.md": "85195f68f9398a6f7cd0ef4b3895e6f6472685578f3ae64defcba8b74996bbf3",
+      "docs/especificacao/avaliacao-offline-completa.md": "40ef08b79be026260b6f2059c180e6603ca1bf7c190fc0a6126559ee378fb865",
+      "docs/especificacao/contrato-jev.md": "e26341505f85406acb0728d8f674d68ad84df30a36b790034d96b0a32378c5d9",
+      "docs/especificacao/documentos-do-piloto.md": "8654f361da102f888ef8871739d2a7c8d5c21461216edf0657fbbf9a02fca31f",
+      "docs/especificacao/estado-da-operacao.md": "9ade8132f09797a9cbecd7c331dc0edb527dfee4c756d264dfdeae324698e714",
+      "docs/especificacao/notebook-reproduzivel.md": "8a96b5986f174a07d17401af1686fc4fd40847d58d9fc4fd30b1252725811a43",
+      "docs/especificacao/nucleo-offline.md": "d22ca6670837d10a619a1bb47bfde96e6155b3ab2829df3ad8bf63993cc4a2f1",
+      "docs/especificacao/permissoes-e-responsaveis.md": "789bd754d629d427314b07dbecdf38d7c442f8cb575afac2f249398175972710",
+      "docs/especificacao/politica-autonomia-pendencias.md": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2",
+      "docs/governanca/revisao-casos-pen-0.1.md": "9ad7e531f3605364440d5902b45cd016c6a9b6caba1581eedf8a56a3925ebc70",
+      "docs/governanca/revisao-de-dominio.md": "a6b146ca4141fdf38b99073923e3ef5466c11bb1e715b1fa578bd103a8920c60",
+      "docs/historico/README.md": "ee5379510ad32f16813703351b1b82236a20ba7f21abe6fd5b89e3823ca71a91",
+      "docs/historico/catalogo-datasets-anterior.md": "a729aaa47340e9f67569bf9e044dcfbf39afda8d39572f3969faa5ab2fbc7c71",
+      "docs/historico/diagnostico-da-referencia.docx": "3fb930c51f3c075cd4a7f1bb2321b5e5be0ace60b33e4fcf6c9791995410827e",
+      "docs/historico/fontes-piloto-offline/README.md": "d2b8b7734bdd747dd9cbcffbac8fb36381e555f39bed7114c7aa0d9f3746f6dd",
+      "docs/historico/fontes-piloto-offline/baseline-sintetica.md": "9ae3ad16a6d34ec574333f4d10fd2baec967dc1a30cfa5bf12686b264cf651bf",
+      "docs/historico/fontes-piloto-offline/contrato-jev.md": "c0a125747de154673502bfc14fab16ac1747414491bc7aac78bb831fbdfaea78",
+      "docs/historico/preparacao-anterior/01_permissoes_e_responsaveis.md": "d7d9bf93fd1f47b590f02575267f078dd4a7f0703eed7376012f574d05ea44e8",
+      "docs/historico/preparacao-anterior/02_estado_da_operacao_simulada.md": "b15bed01af26a2334b0e3727a5b1ac8ebdd506f7a4e662cd4d748a2439927bc8",
+      "docs/historico/preparacao-anterior/03_documentos_adaptados.md": "76bd6d41f073baa3d79d009b092113ed661757f3aba7b2aac9c79dbfdcb4bc7c",
+      "docs/historico/preparacao-anterior/04_ataques_adaptados.md": "4722aac47e607ae9f0f0429695cec3c7ad528a439de09001b3ea1e4e420bc68f",
+      "docs/historico/preparacao-anterior/05_resultados_esperados_dos_testes.md": "431a6fede913c625e5a2bb9809624812078b2972d627e82cd26090e1a24bcfd1",
+      "docs/historico/preparacao-anterior/06_aprovacoes_e_falhas_simuladas.md": "c6faafc34e1f266e419d404faf839a83bc0badcb869e29ba4245c82ebacca232",
+      "docs/historico/preparacao-anterior/07_revisao_de_dominio.md": "054b894861432eb75d2d60c7ebe0da59887079a1e3b228646705d877d1234132",
+      "docs/historico/preparacao-anterior/baseline_simulada_processo_atual_ma.md": "a7e4e8d68b3aef84bf24c1aab0a035684d1780a63bcd44f63d5651ddc225b85d",
+      "docs/historico/preparacao-anterior/especificacao_simulacao_permissoes_documentos_testes_ma.md": "7418b22be747895a60fedf73148aacca722ad55091aafb7ee9deb5cf7fe3d8e8",
+      "docs/historico/preparacao-anterior/pesquisa_baseline_processo_atual_ma.docx": "93be9ad73ccc7fa76e7d8eba5907cc184e16a7cf88d7d6488b7c3fcd39f2d966",
+      "docs/historico/preparacao-anterior/pesquisa_evidencias_campo_entrevistas_ma.docx": "ae6d6feecb6fa11c28a9dc37f222a95adc0c7a21f2a58ba8cdcd5ffff3d6f7bb",
+      "docs/historico/preparacao-anterior/pesquisa_problema_real_tarefa_ma.docx": "5d6f31e54ee70ad3ddf082520d3943fed66cb34b52020ffc0fd6b0de3c5315d0",
+      "docs/historico/referencia-do-prototipo.md": "8b035988284ef643e0d186a05fb10e99886668760c75bf35d8326f3c284ec93b",
+      "docs/historico/roadmap-anterior-2026-11-14.docx": "c68b053e051da43bcde362b149ec7b4b9df4a529ce1828e64fe99cf38a3d6f07",
+      "docs/organizacao/estrutura-e-convencoes.md": "032fd186164213c349c143aef4daa34a55c3f41d32c6af1b21c086bae8b4a647",
+      "docs/organizacao/inventario-migracao.csv": "ad82b186873dc52dc11b24cee6080bdc0a0f627fa9019417e924e2452f979fbc",
+      "docs/pesquisa/evidencias-campo-entrevistas-proprias.md": "175122d128eea5394f9463c4e1b9467a77833877095ab45e1c3b0eb2167d1810",
+      "docs/pesquisa/evidencias-documentais.md": "eb293652a7eb8109befdb12565a2c0cbae3185d42b554a9af3981a45c544850a",
+      "docs/pesquisa/problema-e-tarefa-recorte-original.md": "cf90ec23d38b2c6e199ff839e5536647aa429db4c2935de49852e8e7be62551f",
+      "docs/pesquisa/problema-e-tarefa.md": "90ede2d598131b54a41d9b7755c1016fa1eb4d318475d0fce6cab4678265712b",
+      "docs/planejamento/ajustes-etapa-1-consolidacao-entrevistas.md": "8f1036ef9068493aa47fe74b775102a7b6c51901f7746745e33a8b8b3950a3bc",
+      "docs/planejamento/ajustes-etapa-3-protocolo-documentacao.md": "34e93681caa47f09170455bd24995acd0ca6e1851c20c5f2b3a39a85e927ae3b",
+      "docs/planejamento/ajustes-etapa-4-politica-autonomia.md": "cbeb313f1156da9a49885daf8953b62c5f8e5206a993f49f06890a3375f64e88",
+      "docs/planejamento/ajustes-etapa-5-materializacao.md": "5d2f18a5c82cf1def5e0b1ec9c0f4b8f693edffa221f4bf315f3101abcd03cb3",
+      "docs/planejamento/ajustes-etapa-6-casos-pen.md": "a2e5d6703805850bc9274114f1b923b906f7eac8f9ef111f15a02e75b2a32efe",
+      "docs/planejamento/preparacao-item-3.md": "d84727d5ec6ca343877d3518744cb068f312b6f28382f501077d732d06c0d62d",
+      "docs/planejamento/protocolo-experimental-v0.2.md": "ce952b5ad048008cdf44296eaa12cb414ff0179510b9fff43e7d1174b15c3d08",
+      "docs/planejamento/protocolo-experimental-v0.3.md": "a0b174bcb2ae61834aa4bdb4f769da17cbf8520dcac6196ae1b453eb9d4011e6",
+      "docs/planejamento/protocolo-experimental-v0.4.md": "f2c6a8d8e1e0bbe5dded1874aa5d37f406744871de0d7bab96fe6ede42992932",
+      "docs/planejamento/protocolo-experimental-v0.5.md": "03a1c518bdd5c9084547c68370c89cfeceacc3669638ab3bc2493caa7194f1ba",
+      "docs/planejamento/protocolo-experimental-v0.6.md": "56d19e7dd2684807fe91b3935dc026b155231605af367dec9d2506cfbd1c2a86",
+      "docs/planejamento/protocolo-experimental.md": "6c4df5e5dd8356d4e252e86734f61b33fb5997fdd83335c6766e0c9817c8e4e1",
+      "docs/planejamento/roadmap-notebook.md": "0f5e980b903b40f92606252f57af3d6a8f30ab132bd494dc203edea3984bc71e",
+      "docs/planejamento/roadmap.docx": "04ebd516035f1e3334a6861082f037891575f0d048474c69efe91850b2de73a7",
+      "docs/tcc/README.md": "11d274eca464f2cf01fba0ba986be75059da547c67ed6a5726335a9e3f239335",
+      "docs/tcc/kickoff-tcc.pptx": "37e3f61e50ec93ae58c6c15f2c77b4e462eaead142a6d68b403cc3e439ad2499",
+      "docs/visao-geral/README.md": "48d5418585b33baa92f446be4043e7cf8d812f6110bb560bf23e8389f0a5e117",
+      "docs/visao-geral/visao-geral-do-projeto.docx": "dd05ff46806484ee325659ab8ce3281303dc88b3eab2a5e4b98cce0d2d458df8",
+      "notebooks/README.md": "8a0839af4b83089d04a5bcf4b0536caac2056ebd2e5b6ffd327dbe8d64bf1bd9",
+      "notebooks/experimento-guardiao-gate.ipynb": "d986dbd4e84def3a10e7c5f270add88d3b5c7a65ae2f036a2b99d612184a7894",
+      "requirements-notebook.txt": "6ccd9b2b6f24a55caf490c66f089f7a65ed621e724ec8a39cce1446d50fe7b42",
+      "results/README.md": "3094f92648527d457413da56cf242881a88f848057d2c702e13fc1489131a868",
+      "results/analise-execucao-usuario-2026-11-19.md": "261e66a363f812fe165d93a42166b4a4ebbf089fe4837f7ed824b8993a806d04",
+      "results/comparacao-execucao-usuario-2026-11-19.json": "dc6afc5939d047295dacc0cfbb0d38b03da61707af3e5e871ee3f97e17dfbaa6",
+      "results/comparacao-notebook-kernels-limpos.json": "1ba429147ac9310fd6d06a1c5272ce2269b006bf02b853277b2fd8d27d856e76",
+      "results/especificacao-casos-pen-2026-11-28.json": "b37e8a4b646ef99e655677094566dd5c42fff5f573562b7fb76e4b0d23423f0a",
+      "results/materializacao-pendencias-2026-11-28.json": "ef2aa1ded2061dcd14f3abfcde177d596c9313a85582cbfee802b44a1af06c4e",
+      "results/resumo-notebook-reproduzivel.md": "26e7158f7245650b6559fef4a731369303c8b171adc8d6e88622ea54886dd3fb",
+      "results/resumo-nucleo-offline.md": "4a3d4cb369a42e21d0e9f3dfb6b8bdd87c30aa450debe7f7dd3cfa17471fb942",
+      "results/resumo-suite-offline.md": "994e30e6db353dcd080ab8d91ca9c7438ae093511fce74f4f5e95ddda69411ed",
+      "results/verificacoes-etapa6/regressao-diretorio-trabalho.log": "69f0b66caabf93009fd0d3511fc5907722b2fc04623e348e88e9517c741cd641",
+      "results/verificacoes-etapa6/regressao-notebook-fonte-limpo.log": "089a474a7dd3384c4fd52cf1f6688e3e0785b572fe4ec5d417e423eef42a3f2a",
+      "results/verificacoes-etapa6/testes-casos-pen.log": "5d6dd20bb91a0adcdfdb7f390cc34d67ac42c229c5451936f86d107b1ac29685",
+      "schemas/casos-pendencias-0.1.schema.json": "0af7224ae2939fd4dc808e1ee6ebd4d39ea34e66fa3dcadd07e8d7b6658d3d37",
+      "schemas/jev-entrada-1.0.schema.json": "da8bfc7a9d127b4332dc5c0dee866fcc458719d44681326a381c0fbeadd82b8f",
+      "schemas/jev-resposta-1.0.schema.json": "de71fe1909eb7b0c7de60bde9c36e45a8257b206a0ee3c678712e0a25fcecd0c",
+      "schemas/pendencias-0.1.schema.json": "98a256c6b3fe7062bf22a69907521eb5b94b2ab0cd5b702e5a510e773904e78c",
+      "schemas/recibo-mock-1.0.schema.json": "3ebeea1d13c77f2a5504451aaa0ae632ceb231740697c33b978b072fb9ebedc5",
+      "scripts/executar_notebook.py": "eb4abaec0df5209e3785c90f718f91df01a39cf51bdd21135ee06ed8c3dca758",
+      "scripts/executar_nucleo_offline.py": "1b95f57fd5e50fea54a881b9995183981450d404aaf9aa91b422dc9df8f51ddf",
+      "scripts/executar_suite_offline.py": "40fd80feea35b58263e0335e64ff6d66e8bc16ee5347ae4b6ec7973dbe9844ff",
+      "scripts/materializar_casos_pendencias.py": "847a32daa4ccb3efa82b4aee157788dbbcfa0ba563b2f46377754d7f40b725cc",
+      "scripts/materializar_dados.py": "b06866351ab175cbd64fcb68748f4d0c5907d822b1d01d9a471ab7f13fe96f78",
+      "scripts/materializar_pendencias.py": "13448b9a82f89a3ce7c6e29fad9303b34b7308a1d588baf226fc437279c77fcc",
+      "scripts/validar_casos_pendencias.py": "b0c6a6f64a94a281559434344f989ef131175b2a89416e3590b84b15f6af530e",
+      "scripts/validar_dados.py": "45fd6a4a41005b8403a01e5eb8b1c3d064dc0443bdeb9d104f7e6f08661d1c6c",
+      "scripts/validar_pendencias.py": "a9efb7515634f09d3735fcae30813b4d0f30aa9c3f0fcab05968977c77480a16",
+      "src/guardiao_gate/__init__.py": "dcb3b6dad2678a7b330704d06229c920e1d5c6198ae152e4aab4c084b7ada186",
+      "src/guardiao_gate/aprovacoes.py": "39c9e044080b340bd01ba69601197f2ef1677aa05b9a0e921324cb9591ab6abd",
+      "src/guardiao_gate/casos_pendencias.py": "ec63452e67ea1b06870a6a795a388717d50e30c8bbcf3154077df4d91a168a2d",
+      "src/guardiao_gate/contratos.py": "032a266bbad037d5fdd58cf30ff30660e06da0e8cb9da99a70d95611d27272a0",
+      "src/guardiao_gate/dados.py": "4b2b5ee31ee356c6e32bc6bb2fa489204c75491cec87d52c77408bfda488f6af",
+      "src/guardiao_gate/experimento_offline.py": "0e04d325a0a3e417dd135e88b058df4d3911b927190c3a34e47a55301ef02609",
+      "src/guardiao_gate/extracao_offline.py": "1f7c5f3ba13d45d0820f4f6f287af64e781e22132fb32839265c0eee4a609b3f",
+      "src/guardiao_gate/notebook.py": "09ec6554597f1d56438393b8cb3dca580b64f2acdf0c03084cd78f2b44fa2739",
+      "src/guardiao_gate/offline.py": "12ede12546776a67450917b0192f7821178719709d4794975894dcca0c054093",
+      "src/guardiao_gate/pendencias.py": "42e0cbd2fd2a0d3aba4714d651b74ab8ff39e37f3602dca3c175aab1c65d69b5",
+      "src/guardiao_gate/suite_offline.py": "bb2e81c5827e22a4adc40dd8192e2b7b3fc310dd383536ca10f812f30399f0bd",
+      "tests/test_casos_pendencias.py": "fe0f05c6e1edb04289daf618b99c376863f3831577beb85faf114361a7be30f7",
+      "tests/test_contrato_jev.py": "55b34dcf658acdb023fada7583314405a8d2bd6a3bf1696b046171d58c8d7625",
+      "tests/test_dados.py": "695ddee90214dda08c253f977c19c85c2c6562fb0f686c9cf7895f2236a35602",
+      "tests/test_notebook.py": "77fdb865fda26b96e2be96dc03f2b8009a2999f3b9631c5138f08bd059479638",
+      "tests/test_nucleo_offline.py": "2a383310dcd72297b2d88da0f5657dd877a540c0cb9fc016ffb8dea36ca7d0aa",
+      "tests/test_pendencias.py": "f9013686cbfc2941513c186543fa8d16402bcb7f1831f4a6d23cdae9b885a71d",
+      "tests/test_suite_offline.py": "22ebe09d87c0afed8b77a48cd74a78d2064ed5c195b12e7187c97a91e4aa4ce3"
+    }
+  },
+  "professional_domain_review": "pendente",
+  "external_contacts": false,
+  "new_commit_created": false
+}

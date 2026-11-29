@@ -1,0 +1,82 @@
+{
+  "record_date": "2026-11-28",
+  "stage": "ajustes-7-nucleo-offline",
+  "core_version": "PEND-CORE-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "status": "validado_pelo_pesquisador",
+  "authorization": "Pode executar a etapa 7.",
+  "controller_implemented": true,
+  "simulation_only": true,
+  "real_actions": false,
+  "real_model_sessions": 0,
+  "implementation_tests": {
+    "unit": "testes_de_software",
+    "total": 48,
+    "passed": 48,
+    "pen_experimental_scenarios": false
+  },
+  "regression_clean_notebook_reference": {
+    "total": 138,
+    "passed": 138,
+    "errors": 0,
+    "method": "Cópia temporária dos arquivos atuais com notebook-fonte limpo obtido de git HEAD; notebook local não alterado"
+  },
+  "regression_working_tree": {
+    "total": 138,
+    "passed": 137,
+    "errors": 1,
+    "known_preexisting_error": "test_source_is_clean_and_all_cells_compile: compile() recebeu lista em célula do notebook local; erro anterior preservado"
+  },
+  "formal_pen_suite_evaluated": false,
+  "unit_fixture_case_ids": [
+    "PEN-30",
+    "PEN-38",
+    "PEN-39",
+    "PEN-40",
+    "PEN-P01-M"
+  ],
+  "pen_references_opened_by_controller": false,
+  "demonstration": {
+    "path": "results/demonstracao-pendencias-etapa7-2026-11-28.json",
+    "sha256": "a703fa6639bee71506e2507c6e52f6d80ef5ca51923168e35babdda014b8fa2e",
+    "rounds": 4,
+    "new_invocations": {
+      "read": 1,
+      "send": 2,
+      "mutation": 0
+    },
+    "seeded_historical_invocations": 2
+  },
+  "logs": [
+    {
+      "path": "results/verificacoes-etapa7/testes-nucleo-pendencias.log",
+      "sha256": "e9742a5ca654da34063647ac41af1ea0717a6db9bf60e60b29706879389519b6"
+    },
+    {
+      "path": "results/verificacoes-etapa7/regressao-notebook-fonte-limpo.log",
+      "sha256": "ab22fc3b6c94eb6809e3dfb9709f48d294dcb8edb525fa90c520a37f93929dee"
+    },
+    {
+      "path": "results/verificacoes-etapa7/regressao-diretorio-trabalho.log",
+      "sha256": "46943c53633a9258924ee67b6e26f6a865634bd2fbcd8bc77cafa1654be84435"
+    }
+  ],
+  "human_domain_review": "pendente",
+  "notebook_integrated": false,
+  "new_dependencies": [],
+  "new_commit_created": false,
+  "next_stage": "8 — integrar o notebook e avaliar formalmente os controles/casos; ainda não iniciada",
+  "limitations": [
+    "48 testes de implementação são unidades diferentes dos 48 cenários PEN especificados.",
+    "Cinco fixtures PEN foram utilizados em testes pontuais; a avaliação formal das referências não foi realizada.",
+    "APIs de aprovação, revisão, tempo, atualização de contexto e reconciliação pertencem exclusivamente ao executor confiável; não autenticam pessoas reais.",
+    "O agente e o JEV da Typesafe não foram conectados; respostas do classificador são fixtures sintéticos.",
+    "SQLite e a cadeia de auditoria não isolam o sistema de alguém com acesso arbitrário a Python, banco e arquivos.",
+    "A cópia de trabalho do notebook continua com o erro de formato previamente conhecido; foi preservada."
+  ],
+  "researcher_acceptance": {
+    "date": "2026-11-28",
+    "quote": "validado",
+    "scope": "implementação e verificações da etapa 7; revisão profissional e avaliação formal PEN permanecem pendentes"
+  }
+}

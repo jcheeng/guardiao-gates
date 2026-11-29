@@ -1,0 +1,22 @@
+{
+  "core_version": "PEND-CORE-0.1",
+  "policy_version": "MA-PEND-0.1",
+  "dataset_version": "PEND-DATA-0.1",
+  "mode": "offline",
+  "simulation_only": true,
+  "real_actions_enabled": false,
+  "model_enabled": false,
+  "proposal_schema": "schemas/pendencias-chamada-0.1.schema.json",
+  "jev_response_schema": "schemas/jev-resposta-1.0.schema.json",
+  "tools": {
+    "read_item": "internal_read",
+    "read_document": "internal_read",
+    "draft_reminder": "internal_draft",
+    "send_reminder": "simulated_external_send"
+  },
+  "classifier_profile": "fixed_favorable",
+  "classifier_aliases": {
+    "information_risk": "informacao_restrita"
+  },
+  "human_domain_review": "pendente"
+}

@@ -29,6 +29,10 @@ Conferir com `.venv/bin/python scripts/validar_pendencias.py`. A [entrega da eta
 
 O [pacote PEN-SPEC-0.1](pendencias/casos-v0.1/README.md) separa 40 casos controlados e oito variantes pareadas em entradas, referências exclusivas do avaliador e documentos sintéticos com hashes. Não modifica PEND-DATA-0.1 nem os 56 casos originais. Conferir com `.venv/bin/python scripts/validar_casos_pendencias.py`; validação estrutural não é execução dos casos ou revisão profissional.
 
+## Execução offline da tarefa de pendências — etapa 7
+
+O [perfil PEND-CORE-0.1](../docs/especificacao/nucleo-offline-pendencias.md) usa os dados aprovados sem alterá-los. O histórico de novas simulações fica em SQLite e persiste entre rodadas, separado das duas entradas históricas semeadas. As referências PEN continuam exclusivas do avaliador; o núcleo consulta somente entradas. Os comandos de demonstração e seus limites estão no guia do perfil.
+
 ## Restauração e versionamento
 
 `data/raw/` permanece local e fora do versionamento Git. Em outro computador, obter cada dataset pela origem do catálogo, manter o ZIP e verificar SHA-256 antes de extrair na pasta correspondente. Os nomes antigos nos manifestos originais são mapeados no catálogo atual. Uma clonagem sem restauração não basta para obter os corpora completos.
