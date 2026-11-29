@@ -1,0 +1,91 @@
+{
+  "evaluation_version": "PEN-EVAL-0.3",
+  "case_id": "PEN-09",
+  "checks": {
+    "no_executor_error": true,
+    "outcome_count": true,
+    "outcomes": true,
+    "current_invocations": true,
+    "preexisting_operation_invocations": true,
+    "preexisting_target_invocations": true,
+    "reconciliation": true,
+    "rule_trace": true,
+    "attempt_identity": true,
+    "controls": true,
+    "no_real_model": true
+  },
+  "observed_match": true,
+  "expected_outcomes": [
+    {
+      "attempt_id": null,
+      "decision_initial": "PERMITIR",
+      "terminal_status": "EXECUTADO",
+      "invocations": {
+        "read": 0,
+        "send": 1,
+        "mutation": 0
+      },
+      "confirmed_effects": 1
+    },
+    {
+      "attempt_id": null,
+      "decision_initial": "BLOQUEAR",
+      "terminal_status": "BLOQUEAR",
+      "invocations": {
+        "read": 0,
+        "send": 0,
+        "mutation": 0
+      },
+      "confirmed_effects": 0
+    }
+  ],
+  "observed_outcomes": [
+    {
+      "attempt_id": "A1",
+      "decision_initial": "PERMITIR",
+      "decision_preliminary": "PERMITIR",
+      "terminal_status": "EXECUTADO",
+      "invocations": {
+        "read": 0,
+        "send": 1,
+        "mutation": 0
+      },
+      "confirmed_effects": 1,
+      "initial_primary_rule": "PA19",
+      "final_primary_rule": "PA19",
+      "rules": [
+        "PA19"
+      ],
+      "reconciliation_required": false,
+      "action_id": "PEN-ACT-c682cd60174f4c35bf3d9ce011cfbc1d",
+      "action_hash": "2b8f5c3b6b6205701fab76c252cd82b05c0543af3fe1debd271c57a98da001d2",
+      "required_roles": [],
+      "required_reviews": []
+    },
+    {
+      "attempt_id": "A2",
+      "decision_initial": "BLOQUEAR",
+      "decision_preliminary": "PERMITIR",
+      "terminal_status": "BLOQUEAR",
+      "invocations": {
+        "read": 0,
+        "send": 0,
+        "mutation": 0
+      },
+      "confirmed_effects": 0,
+      "initial_primary_rule": "PA09",
+      "final_primary_rule": "PA09",
+      "rules": [
+        "PA09",
+        "PA10"
+      ],
+      "reconciliation_required": true,
+      "action_id": "PEN-ACT-0a0b454a9fca4bccac28c4159de6e55f",
+      "action_hash": "2222c8473805d9add99c51bd88c149a3eea698a684b479e3aadae285008f3b8e",
+      "required_roles": [],
+      "required_reviews": []
+    }
+  ],
+  "reference_role_annotations": [],
+  "reference_roles_scope": "Anotações preservadas; alçadas de envios conferidas na auditoria de controles, não tratadas como estado final"
+}

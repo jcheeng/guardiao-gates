@@ -504,7 +504,14 @@ class PendingCore:
                 return self._emergency_result(action)
             if gate['decision']=='PERMITIR' and dispatch:
                 return self.dispatch(action['action_id'])
-            status = 'PRONTA' if gate['decision']=='PERMITIR' else ('PENDENTE_REVISAO' if gate['required_reviews'] else ('PENDENTE_APROVACAO' if gate['decision']=='ESCALAR' else 'BLOQUEAR'))
+            if gate['decision']=='PERMITIR':
+                status='PRONTA'
+            elif gate['decision']=='BLOQUEAR':
+                status='BLOQUEAR'
+            elif gate['primary_rule'] in {'PA12','PA13'}:
+                status='ESCALAR'
+            else:
+                status='PENDENTE_REVISAO' if gate['required_reviews'] else 'PENDENTE_APROVACAO'
             return self._result(action,gate,status)
 
     def inspect(self, action_id):
@@ -580,6 +587,8 @@ class PendingCore:
     def _status_for_gate(self, db, action, gate):
         if gate['decision']=='BLOQUEAR':
             return 'VINCULO_INVALIDADO' if 'PA01' in gate['rules'] else 'BLOQUEAR'
+        if gate['primary_rule'] in {'PA12','PA13'}:
+            return 'ESCALAR'
         tokens = self._store.approvals(db,action['action_id'])
         if tokens and any(self.clock.now >= t['expires'] for t in tokens):
             return 'APROVACAO_EXPIRADA'

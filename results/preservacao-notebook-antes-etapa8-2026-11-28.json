@@ -1,0 +1,9 @@
+{
+  "record_date": "2026-11-28",
+  "purpose": "Preservação exata do notebook local antes da normalização/integração da etapa 8",
+  "original_path": "notebooks/experimento-guardiao-gate.ipynb",
+  "backup_path": "results/historico-notebooks/antes-etapa8-d986dbd4e84def3a.ipynb",
+  "sha256": "d986dbd4e84def3a10e7c5f270add88d3b5c7a65ae2f036a2b99d612184a7894",
+  "bytes": 40982,
+  "source_commit": "4088f1910b6004c525b23bc07600ebe4f1d55762"
+}

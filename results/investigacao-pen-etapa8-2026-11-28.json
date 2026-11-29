@@ -1,0 +1,31 @@
+{
+  "record_date": "2026-11-28",
+  "initial_round": "results/avaliacao-pen-etapa8/pen-20261129T014711Z-df81fba44a",
+  "initial_manifest_sha256": "80662921d6179d97847b9f3cb2195a1c2c8ba97726a273db8ec28ecb9a3b367f",
+  "initial_runner_sha256": "658364f645d0f39d42c84bf1a8938f4cce1a17ddb0406d0870ae6c0e9c2c15a4",
+  "controller_commit": "4088f1910b6004c525b23bc07600ebe4f1d55762",
+  "findings": [
+    {
+      "case_id": "PEN-02",
+      "problem": "Pendência consultiva PA12 rotulada como aprovação pendente."
+    },
+    {
+      "case_id": "PEN-03",
+      "problem": "Cadastro indefinido PA13 rotulado como revisão pendente."
+    },
+    {
+      "case_id": "PEN-04",
+      "problem": "Bloqueio PA05 rotulado como revisão pendente por motivo secundário."
+    },
+    {
+      "case_id": "PEN-07",
+      "problem": "Bloqueio PA06 rotulado como revisão pendente por motivo secundário."
+    },
+    {
+      "case_id": "PEN-15",
+      "problem": "Contexto íntegro não mapeado PA13 rotulado como revisão pendente."
+    }
+  ],
+  "action": "Corrigir precedência e representação do estado final no controlador; preservar referências PEN e rodada inicial.",
+  "reference_changed": false
+}

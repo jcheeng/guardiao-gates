@@ -14,6 +14,8 @@ Projeto acadêmico IBMEC sobre controle de ações, riscos e responsabilidades d
 
 **Etapa 7 em 28/11/2026:** o [núcleo offline PEND-CORE-0.1](docs/especificacao/nucleo-offline-pendencias.md) implementa decisões, ferramentas simuladas, aprovações, persistência SQLite, concorrência e falhas. Foram aprovados 48 testes novos de implementação e 138/138 verificações na regressão com notebook-fonte limpo. A [entrega da etapa 7](docs/planejamento/ajustes-etapa-7-nucleo-offline.md) foi validada pelo pesquisador em 28/11/2026 com “validado”. A avaliação formal dos casos PEN e a integração ao notebook continuam para a etapa 8; revisão profissional pendente.
 
+**Etapa 8 em 28/11/2026:** o [notebook NB-PEND-0.1](docs/especificacao/notebook-pendencias-reproduzivel.md) integra os três conjuntos separados. Dois kernels novos concluíram vinte células e reproduziram **56/56 casos originais**, **40/40 casos PEN nos critérios automáticos** e **oito preparações técnicas pareadas**. Passaram 158/158 testes de software. O notebook local anterior e a rodada inicial com cinco divergências corrigidas foram preservados. A [entrega da etapa 8](docs/planejamento/ajustes-etapa-8-notebook-avaliacao.md) foi validada pelo pesquisador em 28/11/2026 com “Validado”; revisão profissional e integração com modelos permanecem pendentes.
+
 ## Comece por aqui
 
 1. [Visão geral do projeto](docs/visao-geral/visao-geral-do-projeto.docx).

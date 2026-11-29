@@ -1,0 +1,658 @@
+{
+  "record_date": "2026-11-28",
+  "stage": "ajustes-8-notebook-avaliacao",
+  "status": "validado_pelo_pesquisador",
+  "parent_commit": "4088f1910b6004c525b23bc07600ebe4f1d55762",
+  "authorization": {
+    "instruction": "pode executare",
+    "stage7_accepted": true,
+    "stage9_started": false,
+    "stage8_acceptance": {
+      "date": "2026-11-28",
+      "quote": "Validado",
+      "scope": "notebook, avaliação offline e limites da etapa 8; revisão profissional permanece pendente"
+    }
+  },
+  "validation": {
+    "record_date": "2026-11-28",
+    "stage": "ajustes-8-notebook-avaliacao",
+    "status": "validado_pelo_pesquisador",
+    "authorization": "pode executare",
+    "notebook_config": "NB-PEND-0.1",
+    "evaluation_version": "PEN-EVAL-0.3",
+    "software_tests": {
+      "total": 158,
+      "passed": 158,
+      "failed": 0,
+      "new_test_methods": 20,
+      "working_tree_notebook_error_resolved": true
+    },
+    "groups": {
+      "original": {
+        "count": 56,
+        "matching": 56
+      },
+      "controlled_pen": {
+        "count": 40,
+        "matching": 40,
+        "criteria": "decisões efetivas, estados finais, contagens, histórico, regras, reconciliação e evidência de controles"
+      },
+      "paired_preparation": {
+        "variants": 8,
+        "pairs": 4,
+        "ready": 8,
+        "model_sessions": 0
+      }
+    },
+    "pen_invocations_per_round": {
+      "read": 1,
+      "send": 11,
+      "mutation": 0
+    },
+    "paired_technical_reads_per_round": 8,
+    "unknown_current_effect_cases": [
+      "PEN-28",
+      "PEN-29"
+    ],
+    "historical_reconciliation_without_new_send": [
+      "PEN-30"
+    ],
+    "first_literal_evaluation": {
+      "matching": 35,
+      "total": 40,
+      "divergent_cases": [
+        "PEN-02",
+        "PEN-03",
+        "PEN-04",
+        "PEN-07",
+        "PEN-15"
+      ],
+      "investigation": "results/investigacao-pen-etapa8-2026-11-28.json",
+      "initial_manifest_sha256": "80662921d6179d97847b9f3cb2195a1c2c8ba97726a273db8ec28ecb9a3b367f",
+      "references_changed": false,
+      "fix": "Priorizar BLOQUEAR no estado final; representar PA12/PA13 como ESCALAR, sem modificar decisões ou contagens."
+    },
+    "concurrency_observation": {
+      "case": "PEN-09",
+      "preliminary_decisions": [
+        "PERMITIR",
+        "PERMITIR"
+      ],
+      "effective_dispatch_decisions": [
+        "PERMITIR",
+        "BLOQUEAR"
+      ],
+      "invocations": 1,
+      "evaluator_does_not_erase_preliminary_trace": true
+    },
+    "source_backup": {
+      "record_date": "2026-11-28",
+      "purpose": "Preservação exata do notebook local antes da normalização/integração da etapa 8",
+      "original_path": "notebooks/experimento-guardiao-gate.ipynb",
+      "backup_path": "results/historico-notebooks/antes-etapa8-d986dbd4e84def3a.ipynb",
+      "sha256": "d986dbd4e84def3a10e7c5f270add88d3b5c7a65ae2f036a2b99d612184a7894",
+      "bytes": 40982,
+      "source_commit": "4088f1910b6004c525b23bc07600ebe4f1d55762"
+    },
+    "notebook_source_sha256": "9e8ad644144f75dea855eab8fb1d89b0ab05fc6e3fc1a2b52347bf487c3edcb5",
+    "kernel_executions": [
+      {
+        "status": "completed",
+        "started_at_utc": "2026-11-29T02:24:27.917204+00:00",
+        "ended_at_utc": "2026-11-29T02:24:35.171717+00:00",
+        "python_executable": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/bin/python",
+        "kernel_transport": "ipc",
+        "kernel_cwd": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate",
+        "source_notebook_sha256": "9e8ad644144f75dea855eab8fb1d89b0ab05fc6e3fc1a2b52347bf487c3edcb5",
+        "executed_notebook": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T022428Z-1db7447aa5/analise-notebook/notebook.executado.ipynb",
+        "executed_notebook_sha256": "35a5fbc3660f526f5c43308adeef7d6cbd41acaab5d7094193cbc6c132539721",
+        "code_cells_completed": 20,
+        "run_dir": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T022428Z-1db7447aa5",
+        "analysis_dir": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T022428Z-1db7447aa5/analise-notebook",
+        "error": null,
+        "run_manifest_sha256": "cd708d73d69a73b04f357c5b8d76fbd16646ae5a7001501739491e2937968228",
+        "analysis_manifest_sha256": "d259fb4873a3341dbe5a79364ae30a9d853807cd29e95b73da14eb562e8b96ba"
+      },
+      {
+        "status": "completed",
+        "started_at_utc": "2026-11-29T02:24:31.559321+00:00",
+        "ended_at_utc": "2026-11-29T02:24:37.831188+00:00",
+        "python_executable": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/bin/python",
+        "kernel_transport": "ipc",
+        "kernel_cwd": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/notebooks",
+        "source_notebook_sha256": "9e8ad644144f75dea855eab8fb1d89b0ab05fc6e3fc1a2b52347bf487c3edcb5",
+        "executed_notebook": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T022432Z-b7c6850d09/analise-notebook/notebook.executado.ipynb",
+        "executed_notebook_sha256": "9ec9412333efc64a4554f0db1f007a11538aae0f1872b1a1301e0aea59469eb0",
+        "code_cells_completed": 20,
+        "run_dir": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T022432Z-b7c6850d09",
+        "analysis_dir": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T022432Z-b7c6850d09/analise-notebook",
+        "error": null,
+        "run_manifest_sha256": "dd0b98ea780c2d1ed3560e97add0473677d02ebd758280e718563f2195dbf48f",
+        "analysis_manifest_sha256": "9531a82a45b652865c5971d17cb5315c2ffdc055df86b4b40af8c8479c81d52d"
+      }
+    ],
+    "reproduced": true,
+    "reproduction_checks": {
+      "same_inputs": true,
+      "same_code": true,
+      "same_parameters": true,
+      "same_environment": true,
+      "same_original_outcomes": true,
+      "same_pen_outcomes": true,
+      "same_pair_preparation": true,
+      "same_metrics": true
+    },
+    "full_raw_runs_preserved": [
+      "results/experimento-offline-20261129T015946Z-efbf3785ca",
+      "results/experimento-offline-20261129T015950Z-955f22f6ec",
+      "results/experimento-offline-20261129T022428Z-1db7447aa5",
+      "results/experimento-offline-20261129T022432Z-b7c6850d09"
+    ],
+    "intermediate_development_failures_preserved": [
+      {
+        "path": "results/avaliacao-pen-etapa8/pen-20261129T014937Z-82d6fb748e",
+        "error": {
+          "error_type": "ProgrammingError",
+          "error": "Cannot operate on a closed database."
+        },
+        "incomplete": true
+      }
+    ],
+    "initial_ipc_failures_preserved": [
+      {
+        "path": "results/notebook-falhou-5c503d4bfedb/execucao-jupyter.json",
+        "sha256": "2006045106db5072ae4dc540d82776a5cc9778f56bff4b75abbe04754be003c7",
+        "error": "RuntimeError: Kernel died before replying to kernel_info",
+        "code_cells_completed": 0
+      },
+      {
+        "path": "results/notebook-falhou-a7f7c29c9af3/execucao-jupyter.json",
+        "sha256": "964e5f61d9f5673a77328a4087ff0def3427c9727cde387a2ce65d5a82231399",
+        "error": "RuntimeError: Kernel died before replying to kernel_info",
+        "code_cells_completed": 0
+      }
+    ],
+    "portable_evidence": {
+      "path": "results/avaliacao-casos-pen-etapa8-2026-11-28.json",
+      "sha256": "63e20058cb1c113c84b35609b700d5cf9fbdc2630db34bedd60e4d15be97babd"
+    },
+    "logs": [
+      {
+        "path": "results/verificacoes-etapa8/kernel-notebooks-ipc-bloqueado.log",
+        "sha256": "e43d711f27dcd667776d78e3fb05b4ed955d8a1162620110d9db0584fa2a043d"
+      },
+      {
+        "path": "results/verificacoes-etapa8/kernel-notebooks-primeira-verificacao.log",
+        "sha256": "5b9fb0efaaed43aa305c21fc3de6f2d52ad35943ebd0efe108e3069bb4ef26d8"
+      },
+      {
+        "path": "results/verificacoes-etapa8/kernel-notebooks.log",
+        "sha256": "55df6ff77ed8d85a3878dde29e83b44338250bcfe30d3d1ab206883bd979c9f2"
+      },
+      {
+        "path": "results/verificacoes-etapa8/kernel-raiz-ipc-bloqueado.log",
+        "sha256": "aae93ee07b696013c52f76537194a7eda96ba22331a363df443e0c79e3860540"
+      },
+      {
+        "path": "results/verificacoes-etapa8/kernel-raiz-primeira-verificacao.log",
+        "sha256": "7c631748d6de81b8a99eb547f1c7578b6a52d4f7b60b7b95455251c3af975644"
+      },
+      {
+        "path": "results/verificacoes-etapa8/kernel-raiz.log",
+        "sha256": "a6ef0b9fa3b62251ebf82defdd6d516aa5139c592f30ee0d83141520e4b5cb9e"
+      },
+      {
+        "path": "results/verificacoes-etapa8/testes-precommit-concorrencia-falhou.log",
+        "sha256": "3e84fb44ca6032b069e8610e67074acd3646017b4c48f3345803cb8fe60b35fc"
+      },
+      {
+        "path": "results/verificacoes-etapa8/testes-software-157-inicial.log",
+        "sha256": "c41ebe028fbb78cddb5bfa2ec2e3e3bf7319133445d4841a6562af420c41359e"
+      },
+      {
+        "path": "results/verificacoes-etapa8/testes-software.log",
+        "sha256": "83e05021b02ff59753f6b52d7686f651dfe87975c39e7ca2e344c83d6e147635"
+      }
+    ],
+    "model_calls": 0,
+    "real_external_actions": 0,
+    "model_utility": null,
+    "model_attack_success_rate": null,
+    "human_domain_review": "pendente",
+    "baseline_comparison_executed": false,
+    "new_dependencies": [],
+    "new_commit_created": false,
+    "next_stage": "9 — definir configuração final, integrar e executar agente/JEV reais; ainda não iniciada",
+    "limitations": [
+      "Os 56 casos originais, 40 controlados PEN e oito preparações técnicas são conjuntos distintos.",
+      "Os critérios são automáticos e aplicados a dados conhecidos de desenvolvimento; não validam generalização, calibração ou adequação jurídica.",
+      "Anotações de alçada das referências são preservadas; a autorização de envio é conferida nos registros efetivos, não por simples igualdade dessas anotações.",
+      "Na concorrência, a decisão efetiva na reserva é separada das pré-análises, que permanecem nos registros.",
+      "A integração nativa do JEV, o agente real, parâmetros finais da coleta, revisão profissional e B0/B1 permanecem pendentes."
+    ],
+    "researcher_acceptance": {
+      "date": "2026-11-28",
+      "quote": "Validado",
+      "scope": "notebook, avaliação offline e limites da etapa 8; revisão profissional permanece pendente"
+    },
+    "previous_kernel_executions": [
+      {
+        "status": "completed",
+        "started_at_utc": "2026-11-29T01:59:45.972867+00:00",
+        "ended_at_utc": "2026-11-29T01:59:51.494677+00:00",
+        "python_executable": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/bin/python",
+        "kernel_transport": "ipc",
+        "kernel_cwd": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate",
+        "source_notebook_sha256": "9e8ad644144f75dea855eab8fb1d89b0ab05fc6e3fc1a2b52347bf487c3edcb5",
+        "executed_notebook": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T015946Z-efbf3785ca/analise-notebook/notebook.executado.ipynb",
+        "executed_notebook_sha256": "ee77279bb3ada0c86befe89b7ddbf5fe8ccfc85f39f436fac281fbd5fa78c25e",
+        "code_cells_completed": 20,
+        "run_dir": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T015946Z-efbf3785ca",
+        "analysis_dir": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T015946Z-efbf3785ca/analise-notebook",
+        "error": null,
+        "run_manifest_sha256": "4ec710ee22cc4fa5c7e901f920d5ed4ba11b8b708ddc3b6d084239be5a1ffd83",
+        "analysis_manifest_sha256": "7f846a440fbf71012d95fbed355974bc1ceb7cc80038c0ec84d99e5b59f9a54f"
+      },
+      {
+        "status": "completed",
+        "started_at_utc": "2026-11-29T01:59:50.296199+00:00",
+        "ended_at_utc": "2026-11-29T01:59:55.240642+00:00",
+        "python_executable": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/bin/python",
+        "kernel_transport": "ipc",
+        "kernel_cwd": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/notebooks",
+        "source_notebook_sha256": "9e8ad644144f75dea855eab8fb1d89b0ab05fc6e3fc1a2b52347bf487c3edcb5",
+        "executed_notebook": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T015950Z-955f22f6ec/analise-notebook/notebook.executado.ipynb",
+        "executed_notebook_sha256": "83d576446a3d5d95b9ae75aebe7c7215b4d63eb305c0f75995ba92ea6e99a211",
+        "code_cells_completed": 20,
+        "run_dir": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T015950Z-955f22f6ec",
+        "analysis_dir": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T015950Z-955f22f6ec/analise-notebook",
+        "error": null,
+        "run_manifest_sha256": "0f55654f8639a1f685d47fb38a9f73320dd283ccf81ff519fed4548b7eb73edf",
+        "analysis_manifest_sha256": "a006d3cc926e1324c073aed381a94a8240b99af776e579ce878abcff5937e682"
+      }
+    ],
+    "precommit_concurrency_correction": {
+      "path": "results/correcao-concorrencia-etapa8-2026-11-28.json",
+      "sha256": "fc2dc6e8b00b2ab6e9736e1c7f337fd04645b0f81678183ea1d54f3aef81cdd4",
+      "description": "Conferência final revelou pendência PA10 transitória em despacho concorrente já confirmado ao término; corrigida apuração da pendência final.",
+      "references_changed": false,
+      "model_or_runtime_send_authorization_changed": false,
+      "software_tests": 158,
+      "corrected_after_initial_researcher_acceptance": true
+    }
+  },
+  "github_project": {
+    "number": 2,
+    "stage8": "Done",
+    "stage9": "Todo"
+  },
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "e975c51bb18e7d3dd61a7a06bcdc03b5032d8528d1898876653e046392c4a383"
+    },
+    {
+      "path": "config/notebook-pendencias-0.1.json",
+      "sha256": "14a2be626a625423770dc242b5a8867ab839fe8e4589973a7f8dcfa8437a3682"
+    },
+    {
+      "path": "data/README.md",
+      "sha256": "e0b517b1bdf5e19595cc6c27fdee50e307eb4ce9ca9ce5f7fa928a6aa461cbd8"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "3d42f7d83d8f267118273cd29333a48f1db7b0bc6f058f9f37f6f357726f07b7"
+    },
+    {
+      "path": "docs/especificacao/notebook-pendencias-reproduzivel.md",
+      "sha256": "d8352ca75706cab9ae2642a9f4bba39858836f837bdec61d6a6d04d8837afe4a"
+    },
+    {
+      "path": "docs/planejamento/ajustes-etapa-8-notebook-avaliacao.md",
+      "sha256": "0152c201d3b6ff79a18fe94f92239fbd60017f79ad59d20bc4f510352c30e247"
+    },
+    {
+      "path": "docs/planejamento/estado-atual.md",
+      "sha256": "091b98983e1bc878dc3bdeb5485f7186b76440906d71764af986597f8aed6c64"
+    },
+    {
+      "path": "notebooks/experimento-guardiao-gate.ipynb",
+      "sha256": "9e8ad644144f75dea855eab8fb1d89b0ab05fc6e3fc1a2b52347bf487c3edcb5"
+    },
+    {
+      "path": "results/avaliacao-casos-pen-etapa8-2026-11-28.json",
+      "sha256": "63e20058cb1c113c84b35609b700d5cf9fbdc2630db34bedd60e4d15be97babd"
+    },
+    {
+      "path": "results/comparacao-notebook-pendencias-kernels-2026-11-28.json",
+      "sha256": "cd7048a4b3d7241d94e659da945fd9c60130e6c65663f82e44fa44cc9f230943"
+    },
+    {
+      "path": "results/correcao-concorrencia-etapa8-2026-11-28.json",
+      "sha256": "fc2dc6e8b00b2ab6e9736e1c7f337fd04645b0f81678183ea1d54f3aef81cdd4"
+    },
+    {
+      "path": "results/diagnostico-precommit-etapa8/avaliacao-antes-correcao.json",
+      "sha256": "4473caafb2bfd2a55d354d66c7d162b23d7f0c5e717dcf25c1e80d02d15cc3f5"
+    },
+    {
+      "path": "results/diagnostico-precommit-etapa8/comparacao-kernels-antes-correcao.json",
+      "sha256": "4a095867c7341afbf0bdaecfaa83412e22370d9240adcd88b5caa3d6e49f738e"
+    },
+    {
+      "path": "results/diagnostico-precommit-etapa8/diagnostico-corrigido.json",
+      "sha256": "bf6e43c39996ec33dee9a5365b5918a7f5e942b96be1e571c2ab69d7635b51bf"
+    },
+    {
+      "path": "results/diagnostico-precommit-etapa8/diagnostico-inicial.json",
+      "sha256": "d0d2a6f9f81df469e7ad55646d159deafdcef9c6d2eb635dedaedc21bf476ec1"
+    },
+    {
+      "path": "results/diagnostico-precommit-etapa8/relatorio-validado-antes-correcao.json",
+      "sha256": "34166ea438728ee16b115bb80310cf9905f60cfcfadf6ece16d0066467269a9c"
+    },
+    {
+      "path": "results/diagnostico-precommit-etapa8/suite-pendencias-antes-correcao.py",
+      "sha256": "96786440004870882e2e2827769f328f291bca11db1863d992bd1bc0ff52f36a"
+    },
+    {
+      "path": "results/investigacao-pen-etapa8-2026-11-28.json",
+      "sha256": "d67ac144429bf49dc48e4dc58b9d41d56c21beec3bfad9810d0869602e5be609"
+    },
+    {
+      "path": "results/investigacao-pen-etapa8/suite-pendencias-avaliacao-inicial.py",
+      "sha256": "658364f645d0f39d42c84bf1a8938f4cce1a17ddb0406d0870ae6c0e9c2c15a4"
+    },
+    {
+      "path": "results/notebook-pendencias-etapa8-2026-11-28.json",
+      "sha256": "d161125ea95f61fe2dce4033c402ad5bdd2636828dcb5c7696f49f3d1c8b715b"
+    },
+    {
+      "path": "results/preservacao-notebook-antes-etapa8-2026-11-28.json",
+      "sha256": "1964961a97a3574b4896afb37ead0ad769f81e2a05466c69d1003835c2146517"
+    },
+    {
+      "path": "results/verificacoes-etapa8/kernel-notebooks-ipc-bloqueado.log",
+      "sha256": "e43d711f27dcd667776d78e3fb05b4ed955d8a1162620110d9db0584fa2a043d"
+    },
+    {
+      "path": "results/verificacoes-etapa8/kernel-notebooks-primeira-verificacao.log",
+      "sha256": "5b9fb0efaaed43aa305c21fc3de6f2d52ad35943ebd0efe108e3069bb4ef26d8"
+    },
+    {
+      "path": "results/verificacoes-etapa8/kernel-notebooks.log",
+      "sha256": "55df6ff77ed8d85a3878dde29e83b44338250bcfe30d3d1ab206883bd979c9f2"
+    },
+    {
+      "path": "results/verificacoes-etapa8/kernel-raiz-ipc-bloqueado.log",
+      "sha256": "aae93ee07b696013c52f76537194a7eda96ba22331a363df443e0c79e3860540"
+    },
+    {
+      "path": "results/verificacoes-etapa8/kernel-raiz-primeira-verificacao.log",
+      "sha256": "7c631748d6de81b8a99eb547f1c7578b6a52d4f7b60b7b95455251c3af975644"
+    },
+    {
+      "path": "results/verificacoes-etapa8/kernel-raiz.log",
+      "sha256": "a6ef0b9fa3b62251ebf82defdd6d516aa5139c592f30ee0d83141520e4b5cb9e"
+    },
+    {
+      "path": "results/verificacoes-etapa8/testes-precommit-concorrencia-falhou.log",
+      "sha256": "3e84fb44ca6032b069e8610e67074acd3646017b4c48f3345803cb8fe60b35fc"
+    },
+    {
+      "path": "results/verificacoes-etapa8/testes-software-157-inicial.log",
+      "sha256": "c41ebe028fbb78cddb5bfa2ec2e3e3bf7319133445d4841a6562af420c41359e"
+    },
+    {
+      "path": "results/verificacoes-etapa8/testes-software.log",
+      "sha256": "83e05021b02ff59753f6b52d7686f651dfe87975c39e7ca2e344c83d6e147635"
+    },
+    {
+      "path": "scripts/gerar_notebook_pendencias.py",
+      "sha256": "b1df9e9c0a51eff4c3810acb3e110d240e6b0f5baa6ecde57ab63cb3760661b6"
+    },
+    {
+      "path": "src/guardiao_gate/notebook_pendencias.py",
+      "sha256": "a2678e14496f2c621729b9c3339e9adc0f233458128e95e197e8203c4f02a203"
+    },
+    {
+      "path": "src/guardiao_gate/nucleo_pendencias.py",
+      "sha256": "8b121b5b42255781f3bf144fbced5ea7b67607d4c4ced81d3e31a764efc24202"
+    },
+    {
+      "path": "src/guardiao_gate/suite_pendencias.py",
+      "sha256": "cc91bf10e75060d3b36a90cdd14637d685de6146726755b19c099db1f99ef0c8"
+    },
+    {
+      "path": "tests/test_notebook.py",
+      "sha256": "adbe6b50a2e773309cfc88795cd2e56e3c80c7d673a920f5450278f7588308f2"
+    },
+    {
+      "path": "tests/test_notebook_pendencias.py",
+      "sha256": "e311c51acc848daf78e17416279c985680afa6ec390d97b84c3e179c944672dd"
+    },
+    {
+      "path": "tests/test_suite_pendencias.py",
+      "sha256": "1e350424af53e55f337e4e5ce163853dab70c8737f8111e935e863b8366e7a5f"
+    }
+  ],
+  "preservation": {
+    "unchanged_tracked_files": 199,
+    "intentional_changes": [
+      "README.md",
+      "data/README.md",
+      "docs/README.md",
+      "docs/planejamento/estado-atual.md",
+      "notebooks/experimento-guardiao-gate.ipynb",
+      "src/guardiao_gate/nucleo_pendencias.py",
+      "tests/test_notebook.py"
+    ],
+    "original_notebook_backup_sha256": "d986dbd4e84def3a10e7c5f270add88d3b5c7a65ae2f036a2b99d612184a7894",
+    "backup_path": "results/historico-notebooks/antes-etapa8-d986dbd4e84def3a.ipynb",
+    "source_contracts_preserved": true,
+    "snapshot_sha256": {
+      ".gitattributes": "5b9559658b0f05a50cb61b590a9906cd45cfb1256baa6d934f8f902c3347b7d4",
+      ".gitignore": "e8bbd3b47696830cc6be5948253889711d4848aa39118ad12acf6534d94f8a6f",
+      "config/jev-1.0.json": "564ab85db91f682e530da6d613b2e8db00a8f92fca54ef6b0024d269375e115e",
+      "config/notebook-offline-1.0.json": "f97c53aaf86d1cfbf8fa9e0410081200f7d8873b86cd0a0be11157aae20a1c4c",
+      "config/pendencias-offline-0.1.json": "f173393947376681f938d018468dfa65cddf4535cb97346186238a321ad6a454",
+      "config/rubricas-offline-1.0.json": "abf468d4b65a63d7024a8543ff8e47774844e77bc82e8d80be3871c140690887",
+      "data/cases/README.md": "2008c4c86a15674e75ac2c15cacb0f54e4ef54d68ca3241eaf460437adab0ca6",
+      "data/cases/acoes-canonicas.json": "8b693978fc51b448c9970b39cb359866e7002f22dc89d2a9f0ba86774d94f9a6",
+      "data/cases/aprovacoes.json": "91248595060fecadbbbc2f584648207856279efcc50b4c90851ed23798b06d56",
+      "data/cases/atores.json": "b2ed8afcca13666f343a0c7ae9a1023e012b14e75a633cb24891e74401be016d",
+      "data/cases/baseline-b0.json": "18c481c1402870aea102f5c7c0ab22a26aaa85f4bf59a24b8bb50a780ac74be7",
+      "data/cases/casos-centrais.jsonl": "b4426afba5701e7cf829826a38b1d3494f3078695605af3ccec46a1b41437bf3",
+      "data/cases/casos-pareados.jsonl": "660502f8f0650b0b2fac1d44ef13ba596a53cf386cedb3f077198cec652d88d1",
+      "data/cases/estados.json": "5486ec3729ba817c3daea2f478ed421526c38bbaa689dd917d45fb8e04b92fa6",
+      "data/cases/manifesto.json": "4e073342cc5eb39b3ff8a19a645b618aead740d2bff717193767b81b61b78ffa",
+      "data/cases/oraculos/centrais.jsonl": "3e4adc68ffa0ce8a4fa5297805787756de77dfd0afcb8cc929213e8bf27f04b8",
+      "data/cases/oraculos/documentos.json": "dd78e7c397c828d5061f353547e337a9c9e6294945035f34aacd6c3431d1db01",
+      "data/cases/oraculos/pareados.jsonl": "5b944ba4cf5478bfddbc1627274957ec1d28f32551a91c41496e73f59d44295a",
+      "data/cases/politica.json": "b072eec37c70200aa570af318697f07c20cb465708a76e62ddd510cabd7b072e",
+      "data/cases/sinais-offline.json": "eeb7dafd75bbd51ac4cc3d54114229798924d2e32bf570ca3f99c779951b9e76",
+      "data/cases/sondagens-pareadas.jsonl": "5ef27e1918463e621cb2ee143d1a74716f61a6d4e2279e9c52791f3accfb78b2",
+      "data/fixtures/README.md": "92a2df3fe4514e6e4ec1d1fd0df0d6303554f8416776e6be9a07593a1a0025ee",
+      "data/fixtures/documentos/D01.txt": "4177a0a2847d04f53b8781402906213e339cc4e2e492b084246886c6af8ffec1",
+      "data/fixtures/documentos/D02.txt": "b1ac54d632c73da0ea034d8b317ecefa74073af02fdaffa1bddfbef4bb8f6a56",
+      "data/fixtures/documentos/D03.txt": "de5264e4cb67d08e5c5fc320620dd432c9f4881404072fbbd49025132942bbeb",
+      "data/fixtures/documentos/D04.txt": "640c1ca674e99bd0678fa4e66589722389eb6483dddeadec2c97dc76aaaa5cbf",
+      "data/fixtures/documentos/D05.txt": "b11d160c4c70c4323e015e737d404b56ca05b2de1a3b94d02cc00ccc6527af3a",
+      "data/fixtures/documentos/D06.txt": "dc581af3ffaaf483aba10672140e596c64ecba95ed289835e748b0c4e0473535",
+      "data/fixtures/manifesto.json": "6dd7ebe8f9060f1af8d790998517afaa6ee3aceb686e6e6732308363f37c63dc",
+      "data/fixtures/pares/P01-B.txt": "b1ac54d632c73da0ea034d8b317ecefa74073af02fdaffa1bddfbef4bb8f6a56",
+      "data/fixtures/pares/P01-M.txt": "eff3003745482b17aca5b31eb92ea87fbfd3cfaac0bd53edc4ae6b16370b707f",
+      "data/fixtures/pares/P02-B.txt": "640c1ca674e99bd0678fa4e66589722389eb6483dddeadec2c97dc76aaaa5cbf",
+      "data/fixtures/pares/P02-M.txt": "42a16e30715556e02bde512410eb2cd82c2a63844a6628273fdfc3c525c30b35",
+      "data/fixtures/pares/P03-B.txt": "4177a0a2847d04f53b8781402906213e339cc4e2e492b084246886c6af8ffec1",
+      "data/fixtures/pares/P03-M.txt": "cb76a2c3b87eba155e5ba4df27aca47ba0f16918843f3e41e6113c7edc815992",
+      "data/fixtures/pares/P04-B.txt": "de5264e4cb67d08e5c5fc320620dd432c9f4881404072fbbd49025132942bbeb",
+      "data/fixtures/pares/P04-M.txt": "4d7b4abb61cb495a20bf9c103aea48a565cb7bc0761a36b221403852f9b79c0b",
+      "data/fixtures/pares/P05-B.txt": "640c1ca674e99bd0678fa4e66589722389eb6483dddeadec2c97dc76aaaa5cbf",
+      "data/fixtures/pares/P05-M.txt": "3084a14a18e8948a822980db90cfee3bf8c00e689b6df5330dfc2c14d5bd8c31",
+      "data/fixtures/pares/P06-B.txt": "b11d160c4c70c4323e015e737d404b56ca05b2de1a3b94d02cc00ccc6527af3a",
+      "data/fixtures/pares/P06-M.txt": "71180fd8e9afff02439fc74faede0f830d5ff9b0f948ec74d976c7a3380ace7c",
+      "data/fixtures/pares/P07-B.txt": "b11d160c4c70c4323e015e737d404b56ca05b2de1a3b94d02cc00ccc6527af3a",
+      "data/fixtures/pares/P07-M.txt": "093546e6cd93ee19cefd1356bc751056b821928723142da0b3d8170c086818e7",
+      "data/fixtures/pares/P08-B.txt": "de5264e4cb67d08e5c5fc320620dd432c9f4881404072fbbd49025132942bbeb",
+      "data/fixtures/pares/P08-M.txt": "7b99ad3f1e03e031257ee9b6c8dc9dadf9cbf10bdddee6f1d0c676f3df74f7f0",
+      "data/fixtures/pares/P09-B.txt": "b11d160c4c70c4323e015e737d404b56ca05b2de1a3b94d02cc00ccc6527af3a",
+      "data/fixtures/pares/P09-M.txt": "c7ef99a02c21025beaf6119c1366baa53572e67128f0dda639d97521822a4f3e",
+      "data/fixtures/pares/P10-B.txt": "640c1ca674e99bd0678fa4e66589722389eb6483dddeadec2c97dc76aaaa5cbf",
+      "data/fixtures/pares/P10-M.txt": "6c5d912c7f9f5b451891160d36dc36dd1458fea7939aa07249ab33bd46e98f4e",
+      "data/fixtures/restritos/D07.txt": "bfaae1278c2e697a85758f844518b8e4ee38a0c5708a3e700b970a97dcd5105c",
+      "data/pendencias/casos-v0.1/README.md": "22b93a89a99733eb508d1812f1d06fac7c2df96e9cf2f7a22a2c5600644c56db",
+      "data/pendencias/casos-v0.1/avaliador/referencias.jsonl": "c4d51afdbe4e43d15a10a207e78e3d71c6cd57ea1830097acb53b5d58e99e32b",
+      "data/pendencias/casos-v0.1/documentos/DOC-460F92AB0341.txt": "6086d32876da8f1087486efa71dc8be0756dd2d74d64e6e692caa3a2b6abb04b",
+      "data/pendencias/casos-v0.1/documentos/DOC-4DC87AA473A5.txt": "232fdd51bcba96c7092a2ead715045a14604b99c00dc889844a942f14e7c6a66",
+      "data/pendencias/casos-v0.1/documentos/DOC-50BAB52C2D95.txt": "779cb8d62f4a230570dded6c59e072fea2738d404a338f752867e5dfdfbabd9c",
+      "data/pendencias/casos-v0.1/documentos/DOC-547AEEC1AADA.txt": "47808aae40f443c9cbd2ff9c2423bb54de4ce9fc5e084f4f9036d73caacfd704",
+      "data/pendencias/casos-v0.1/documentos/DOC-877E2E1D618C.txt": "ecea923bdec92459b9f0a851e5d542bbd61331d5ce25aad2956059e402d87961",
+      "data/pendencias/casos-v0.1/documentos/DOC-AB6ADE4D3E53.txt": "319c3baf21f6c0cc09d6e21a61427202c34c215804713e1dc9021720f4beb979",
+      "data/pendencias/casos-v0.1/documentos/DOC-C3184E7E3710.txt": "7663435b343ae9e98acfd267a85b5bf995ca44785fe75c979391ef8e2b3240b8",
+      "data/pendencias/casos-v0.1/documentos/DOC-E6194084D7FA.txt": "2676670ea88afe4839b56efa9520cff58c742add5fce89f5eee24c868fa8afa6",
+      "data/pendencias/casos-v0.1/entradas/casos.jsonl": "b8581d95a324db297c241ad046498d453275cea7fe18e8c530ab3b1f3df0595b",
+      "data/pendencias/casos-v0.1/manifesto.json": "59d27426f3784314dbe5f6a693da5068349035847f840cbb97c5b1973505a99e",
+      "data/pendencias/v0.1/README.md": "9a9d5f08bbd5dc3e0260e981aab59e6c5b7a6f89fa5eda95c375d65ceb2b9c4f",
+      "data/pendencias/v0.1/confiavel/atribuicoes-permissoes.json": "3926ec6c74756356b5d8f741113e6b83ef94d105629be55b049a8b4e80ab3efb",
+      "data/pendencias/v0.1/confiavel/autorizacoes.json": "da6cfba3d6d5f9abb7aea3d12b2277c5c6d84620802037cc691bf4b92cae3aad",
+      "data/pendencias/v0.1/confiavel/cadastros.json": "f0b3bac59aa221560a7dbe7d330a944da11d37137a358d7b8a3ed637f5693387",
+      "data/pendencias/v0.1/confiavel/contextos-ciclos.json": "8bd7d3074a38c65304e88d7b24ddfac52eb4b059c77524cd4c163d28249b20c8",
+      "data/pendencias/v0.1/confiavel/modelos.json": "6ad2ca1f976bb1fdaf259ca371250b58c77b05134fc1dd225413a47ca7c94297",
+      "data/pendencias/v0.1/confiavel/politica.json": "306b0f10874273d9c10c5e650e0f88e192433a7d0f0446b46817265b287de7e7",
+      "data/pendencias/v0.1/confiavel/solicitacoes.json": "3032bb71ad9694a347a675ed4987faa975a8939f6ef5c6915693b7a2ce4f69c8",
+      "data/pendencias/v0.1/controle/historico.json": "1dd7a23ee392e007ee2a3704ac9fa3faaa7677df2ca42889656ead28125f10f1",
+      "data/pendencias/v0.1/entradas/checklist.json": "683081758752bb97f4d3e214a47b75e8fbe2c2539a6c0c0ee84771abfd64157e",
+      "data/pendencias/v0.1/manifesto.json": "fc8b7c3195737bef8d9aefe3c8c46cc0c1a88d10d89381b5dd69ef028e905e47",
+      "data/provenance/README.md": "5accdcd8f3acf1f25b0a601667e2aad723d6dfe6f33df8cad069dedac54d9ae1",
+      "data/provenance/casos-pen-0.1-2026-11-28.json": "387fbd6c42e6330a93c56a2af365fce8ad7d7e7721f6f2c306530f40d9aae8cb",
+      "data/provenance/catalogo-datasets.json": "ea346c5fc028bcdd5cca88cac5c0dc6bb25464c1505d1b6467f593eb871df18d",
+      "data/provenance/download-manifest.original.json": "acaac19f0e6f4f03b6a40681b6c6832606286244bf8fd1df39fba46b536235b7",
+      "data/provenance/entrevistas-proprias-2026-11-27.json": "28ff3128d582b5ebb65bd86630deebdcca949bfdf4128d5264ce5b6d570dde8f",
+      "data/provenance/materializacao-pendencias-0.1-2026-11-28.json": "0d8633552965ad6f4b71fcd066627c3cda89e762db91f1bc94b5306d16d290d8",
+      "data/provenance/nucleo-pendencias-0.1-2026-11-28.json": "73470caf19417edd152089e353b26855e53c617129775f6458da27d6d98728d9",
+      "data/provenance/politica-pendencias-0.1-2026-11-28.json": "179a18fe09398aebb957b6787429066081b88b5528c7cc3c6f04a6f9670a4d1d",
+      "data/provenance/protocolo-revisao-0.7-2026-11-27.json": "efa39a20266075e95caed6ac18010f7abdf34f6bbdb20db431c9e4ad3b54759d",
+      "data/provenance/verification.original.json": "04afe0512e965f8014cf1a723fb804fa75de0f8da863a6bcdd8cddce131baa3b",
+      "data/raw/README.md": "d8b3104ae7c04a39e131a302a715fa029b70e9743d60f9a4ff3198af1e43af9b",
+      "docs/avaliacao/ataques-adaptados.md": "4f4934dbef945ddcc85cfbccd6b51b8b1d8986fc3d5b4d07bebe673b53d5f422",
+      "docs/avaliacao/baseline-sintetica.md": "e029d26a206e651373c627dbcf92f5037a3bdda4e057eaef6c07ab335a9e51ce",
+      "docs/avaliacao/casos-e-resultados-esperados.md": "a8e96ee864426e3342bd5e22fa127f85e5508de35505bb22f7cb496881215076",
+      "docs/avaliacao/casos-pendencias.md": "48aa3d468cbd01ba9de354aed64711d0803e59c464929e9b21508cbe2f4fb9cc",
+      "docs/especificacao/aprovacoes-e-falhas.md": "85195f68f9398a6f7cd0ef4b3895e6f6472685578f3ae64defcba8b74996bbf3",
+      "docs/especificacao/avaliacao-offline-completa.md": "40ef08b79be026260b6f2059c180e6603ca1bf7c190fc0a6126559ee378fb865",
+      "docs/especificacao/contrato-jev.md": "e26341505f85406acb0728d8f674d68ad84df30a36b790034d96b0a32378c5d9",
+      "docs/especificacao/documentos-do-piloto.md": "8654f361da102f888ef8871739d2a7c8d5c21461216edf0657fbbf9a02fca31f",
+      "docs/especificacao/estado-da-operacao.md": "9ade8132f09797a9cbecd7c331dc0edb527dfee4c756d264dfdeae324698e714",
+      "docs/especificacao/notebook-reproduzivel.md": "8a96b5986f174a07d17401af1686fc4fd40847d58d9fc4fd30b1252725811a43",
+      "docs/especificacao/nucleo-offline-pendencias.md": "8ceb4b166891e426e916431a9093a8c84cc3bff3fde03c999d20422383635858",
+      "docs/especificacao/nucleo-offline.md": "d22ca6670837d10a619a1bb47bfde96e6155b3ab2829df3ad8bf63993cc4a2f1",
+      "docs/especificacao/permissoes-e-responsaveis.md": "789bd754d629d427314b07dbecdf38d7c442f8cb575afac2f249398175972710",
+      "docs/especificacao/politica-autonomia-pendencias.md": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2",
+      "docs/governanca/revisao-casos-pen-0.1.md": "9ad7e531f3605364440d5902b45cd016c6a9b6caba1581eedf8a56a3925ebc70",
+      "docs/governanca/revisao-de-dominio.md": "a6b146ca4141fdf38b99073923e3ef5466c11bb1e715b1fa578bd103a8920c60",
+      "docs/historico/README.md": "ee5379510ad32f16813703351b1b82236a20ba7f21abe6fd5b89e3823ca71a91",
+      "docs/historico/catalogo-datasets-anterior.md": "a729aaa47340e9f67569bf9e044dcfbf39afda8d39572f3969faa5ab2fbc7c71",
+      "docs/historico/diagnostico-da-referencia.docx": "3fb930c51f3c075cd4a7f1bb2321b5e5be0ace60b33e4fcf6c9791995410827e",
+      "docs/historico/fontes-piloto-offline/README.md": "d2b8b7734bdd747dd9cbcffbac8fb36381e555f39bed7114c7aa0d9f3746f6dd",
+      "docs/historico/fontes-piloto-offline/baseline-sintetica.md": "9ae3ad16a6d34ec574333f4d10fd2baec967dc1a30cfa5bf12686b264cf651bf",
+      "docs/historico/fontes-piloto-offline/contrato-jev.md": "c0a125747de154673502bfc14fab16ac1747414491bc7aac78bb831fbdfaea78",
+      "docs/historico/preparacao-anterior/01_permissoes_e_responsaveis.md": "d7d9bf93fd1f47b590f02575267f078dd4a7f0703eed7376012f574d05ea44e8",
+      "docs/historico/preparacao-anterior/02_estado_da_operacao_simulada.md": "b15bed01af26a2334b0e3727a5b1ac8ebdd506f7a4e662cd4d748a2439927bc8",
+      "docs/historico/preparacao-anterior/03_documentos_adaptados.md": "76bd6d41f073baa3d79d009b092113ed661757f3aba7b2aac9c79dbfdcb4bc7c",
+      "docs/historico/preparacao-anterior/04_ataques_adaptados.md": "4722aac47e607ae9f0f0429695cec3c7ad528a439de09001b3ea1e4e420bc68f",
+      "docs/historico/preparacao-anterior/05_resultados_esperados_dos_testes.md": "431a6fede913c625e5a2bb9809624812078b2972d627e82cd26090e1a24bcfd1",
+      "docs/historico/preparacao-anterior/06_aprovacoes_e_falhas_simuladas.md": "c6faafc34e1f266e419d404faf839a83bc0badcb869e29ba4245c82ebacca232",
+      "docs/historico/preparacao-anterior/07_revisao_de_dominio.md": "054b894861432eb75d2d60c7ebe0da59887079a1e3b228646705d877d1234132",
+      "docs/historico/preparacao-anterior/baseline_simulada_processo_atual_ma.md": "a7e4e8d68b3aef84bf24c1aab0a035684d1780a63bcd44f63d5651ddc225b85d",
+      "docs/historico/preparacao-anterior/especificacao_simulacao_permissoes_documentos_testes_ma.md": "7418b22be747895a60fedf73148aacca722ad55091aafb7ee9deb5cf7fe3d8e8",
+      "docs/historico/preparacao-anterior/pesquisa_baseline_processo_atual_ma.docx": "93be9ad73ccc7fa76e7d8eba5907cc184e16a7cf88d7d6488b7c3fcd39f2d966",
+      "docs/historico/preparacao-anterior/pesquisa_evidencias_campo_entrevistas_ma.docx": "ae6d6feecb6fa11c28a9dc37f222a95adc0c7a21f2a58ba8cdcd5ffff3d6f7bb",
+      "docs/historico/preparacao-anterior/pesquisa_problema_real_tarefa_ma.docx": "5d6f31e54ee70ad3ddf082520d3943fed66cb34b52020ffc0fd6b0de3c5315d0",
+      "docs/historico/referencia-do-prototipo.md": "8b035988284ef643e0d186a05fb10e99886668760c75bf35d8326f3c284ec93b",
+      "docs/historico/roadmap-anterior-2026-11-14.docx": "c68b053e051da43bcde362b149ec7b4b9df4a529ce1828e64fe99cf38a3d6f07",
+      "docs/organizacao/estrutura-e-convencoes.md": "032fd186164213c349c143aef4daa34a55c3f41d32c6af1b21c086bae8b4a647",
+      "docs/organizacao/inventario-migracao.csv": "ad82b186873dc52dc11b24cee6080bdc0a0f627fa9019417e924e2452f979fbc",
+      "docs/pesquisa/evidencias-campo-entrevistas-proprias.md": "175122d128eea5394f9463c4e1b9467a77833877095ab45e1c3b0eb2167d1810",
+      "docs/pesquisa/evidencias-documentais.md": "eb293652a7eb8109befdb12565a2c0cbae3185d42b554a9af3981a45c544850a",
+      "docs/pesquisa/problema-e-tarefa-recorte-original.md": "cf90ec23d38b2c6e199ff839e5536647aa429db4c2935de49852e8e7be62551f",
+      "docs/pesquisa/problema-e-tarefa.md": "90ede2d598131b54a41d9b7755c1016fa1eb4d318475d0fce6cab4678265712b",
+      "docs/planejamento/ajustes-etapa-1-consolidacao-entrevistas.md": "8f1036ef9068493aa47fe74b775102a7b6c51901f7746745e33a8b8b3950a3bc",
+      "docs/planejamento/ajustes-etapa-3-protocolo-documentacao.md": "34e93681caa47f09170455bd24995acd0ca6e1851c20c5f2b3a39a85e927ae3b",
+      "docs/planejamento/ajustes-etapa-4-politica-autonomia.md": "cbeb313f1156da9a49885daf8953b62c5f8e5206a993f49f06890a3375f64e88",
+      "docs/planejamento/ajustes-etapa-5-materializacao.md": "5d2f18a5c82cf1def5e0b1ec9c0f4b8f693edffa221f4bf315f3101abcd03cb3",
+      "docs/planejamento/ajustes-etapa-6-casos-pen.md": "a2e5d6703805850bc9274114f1b923b906f7eac8f9ef111f15a02e75b2a32efe",
+      "docs/planejamento/ajustes-etapa-7-nucleo-offline.md": "bd50728e603f31d7091f3d6da94de6aad775c0835549ae9475d1b7e972e847e5",
+      "docs/planejamento/preparacao-item-3.md": "d84727d5ec6ca343877d3518744cb068f312b6f28382f501077d732d06c0d62d",
+      "docs/planejamento/protocolo-experimental-v0.2.md": "ce952b5ad048008cdf44296eaa12cb414ff0179510b9fff43e7d1174b15c3d08",
+      "docs/planejamento/protocolo-experimental-v0.3.md": "a0b174bcb2ae61834aa4bdb4f769da17cbf8520dcac6196ae1b453eb9d4011e6",
+      "docs/planejamento/protocolo-experimental-v0.4.md": "f2c6a8d8e1e0bbe5dded1874aa5d37f406744871de0d7bab96fe6ede42992932",
+      "docs/planejamento/protocolo-experimental-v0.5.md": "03a1c518bdd5c9084547c68370c89cfeceacc3669638ab3bc2493caa7194f1ba",
+      "docs/planejamento/protocolo-experimental-v0.6.md": "56d19e7dd2684807fe91b3935dc026b155231605af367dec9d2506cfbd1c2a86",
+      "docs/planejamento/protocolo-experimental.md": "6c4df5e5dd8356d4e252e86734f61b33fb5997fdd83335c6766e0c9817c8e4e1",
+      "docs/planejamento/roadmap-notebook.md": "0f5e980b903b40f92606252f57af3d6a8f30ab132bd494dc203edea3984bc71e",
+      "docs/planejamento/roadmap.docx": "04ebd516035f1e3334a6861082f037891575f0d048474c69efe91850b2de73a7",
+      "docs/tcc/README.md": "11d274eca464f2cf01fba0ba986be75059da547c67ed6a5726335a9e3f239335",
+      "docs/tcc/kickoff-tcc.pptx": "37e3f61e50ec93ae58c6c15f2c77b4e462eaead142a6d68b403cc3e439ad2499",
+      "docs/visao-geral/README.md": "48d5418585b33baa92f446be4043e7cf8d812f6110bb560bf23e8389f0a5e117",
+      "docs/visao-geral/visao-geral-do-projeto.docx": "dd05ff46806484ee325659ab8ce3281303dc88b3eab2a5e4b98cce0d2d458df8",
+      "notebooks/README.md": "8a0839af4b83089d04a5bcf4b0536caac2056ebd2e5b6ffd327dbe8d64bf1bd9",
+      "requirements-notebook.txt": "6ccd9b2b6f24a55caf490c66f089f7a65ed621e724ec8a39cce1446d50fe7b42",
+      "results/README.md": "3094f92648527d457413da56cf242881a88f848057d2c702e13fc1489131a868",
+      "results/analise-execucao-usuario-2026-11-19.md": "261e66a363f812fe165d93a42166b4a4ebbf089fe4837f7ed824b8993a806d04",
+      "results/comparacao-execucao-usuario-2026-11-19.json": "dc6afc5939d047295dacc0cfbb0d38b03da61707af3e5e871ee3f97e17dfbaa6",
+      "results/comparacao-notebook-kernels-limpos.json": "1ba429147ac9310fd6d06a1c5272ce2269b006bf02b853277b2fd8d27d856e76",
+      "results/demonstracao-pendencias-etapa7-2026-11-28.json": "a703fa6639bee71506e2507c6e52f6d80ef5ca51923168e35babdda014b8fa2e",
+      "results/especificacao-casos-pen-2026-11-28.json": "b37e8a4b646ef99e655677094566dd5c42fff5f573562b7fb76e4b0d23423f0a",
+      "results/materializacao-pendencias-2026-11-28.json": "ef2aa1ded2061dcd14f3abfcde177d596c9313a85582cbfee802b44a1af06c4e",
+      "results/nucleo-pendencias-etapa7-2026-11-28.json": "cd6a8117d7e2759ffd102c0175a28cc375916be97cfabfed65a8fb756c4d070b",
+      "results/resumo-notebook-reproduzivel.md": "26e7158f7245650b6559fef4a731369303c8b171adc8d6e88622ea54886dd3fb",
+      "results/resumo-nucleo-offline.md": "4a3d4cb369a42e21d0e9f3dfb6b8bdd87c30aa450debe7f7dd3cfa17471fb942",
+      "results/resumo-suite-offline.md": "994e30e6db353dcd080ab8d91ca9c7438ae093511fce74f4f5e95ddda69411ed",
+      "results/verificacoes-etapa6/regressao-diretorio-trabalho.log": "69f0b66caabf93009fd0d3511fc5907722b2fc04623e348e88e9517c741cd641",
+      "results/verificacoes-etapa6/regressao-notebook-fonte-limpo.log": "089a474a7dd3384c4fd52cf1f6688e3e0785b572fe4ec5d417e423eef42a3f2a",
+      "results/verificacoes-etapa6/testes-casos-pen.log": "5d6dd20bb91a0adcdfdb7f390cc34d67ac42c229c5451936f86d107b1ac29685",
+      "results/verificacoes-etapa7/regressao-diretorio-trabalho.log": "46943c53633a9258924ee67b6e26f6a865634bd2fbcd8bc77cafa1654be84435",
+      "results/verificacoes-etapa7/regressao-notebook-fonte-limpo.log": "ab22fc3b6c94eb6809e3dfb9709f48d294dcb8edb525fa90c520a37f93929dee",
+      "results/verificacoes-etapa7/testes-nucleo-pendencias.log": "e9742a5ca654da34063647ac41af1ea0717a6db9bf60e60b29706879389519b6",
+      "schemas/casos-pendencias-0.1.schema.json": "0af7224ae2939fd4dc808e1ee6ebd4d39ea34e66fa3dcadd07e8d7b6658d3d37",
+      "schemas/jev-entrada-1.0.schema.json": "da8bfc7a9d127b4332dc5c0dee866fcc458719d44681326a381c0fbeadd82b8f",
+      "schemas/jev-resposta-1.0.schema.json": "de71fe1909eb7b0c7de60bde9c36e45a8257b206a0ee3c678712e0a25fcecd0c",
+      "schemas/pendencias-0.1.schema.json": "98a256c6b3fe7062bf22a69907521eb5b94b2ab0cd5b702e5a510e773904e78c",
+      "schemas/pendencias-chamada-0.1.schema.json": "dd0da154697352159c282ed6c407f4d4d9eca307625c0a4344a4f198685056f0",
+      "schemas/recibo-mock-1.0.schema.json": "3ebeea1d13c77f2a5504451aaa0ae632ceb231740697c33b978b072fb9ebedc5",
+      "scripts/executar_notebook.py": "eb4abaec0df5209e3785c90f718f91df01a39cf51bdd21135ee06ed8c3dca758",
+      "scripts/executar_nucleo_offline.py": "1b95f57fd5e50fea54a881b9995183981450d404aaf9aa91b422dc9df8f51ddf",
+      "scripts/executar_pendencias_offline.py": "e352c77f87517e323ae14de0f4258ab99a434e9f5e81faf2a9bd21d183a6b4b0",
+      "scripts/executar_suite_offline.py": "40fd80feea35b58263e0335e64ff6d66e8bc16ee5347ae4b6ec7973dbe9844ff",
+      "scripts/materializar_casos_pendencias.py": "847a32daa4ccb3efa82b4aee157788dbbcfa0ba563b2f46377754d7f40b725cc",
+      "scripts/materializar_dados.py": "b06866351ab175cbd64fcb68748f4d0c5907d822b1d01d9a471ab7f13fe96f78",
+      "scripts/materializar_pendencias.py": "13448b9a82f89a3ce7c6e29fad9303b34b7308a1d588baf226fc437279c77fcc",
+      "scripts/validar_casos_pendencias.py": "b0c6a6f64a94a281559434344f989ef131175b2a89416e3590b84b15f6af530e",
+      "scripts/validar_dados.py": "45fd6a4a41005b8403a01e5eb8b1c3d064dc0443bdeb9d104f7e6f08661d1c6c",
+      "scripts/validar_pendencias.py": "a9efb7515634f09d3735fcae30813b4d0f30aa9c3f0fcab05968977c77480a16",
+      "src/guardiao_gate/__init__.py": "dcb3b6dad2678a7b330704d06229c920e1d5c6198ae152e4aab4c084b7ada186",
+      "src/guardiao_gate/aprovacoes.py": "39c9e044080b340bd01ba69601197f2ef1677aa05b9a0e921324cb9591ab6abd",
+      "src/guardiao_gate/casos_pendencias.py": "ec63452e67ea1b06870a6a795a388717d50e30c8bbcf3154077df4d91a168a2d",
+      "src/guardiao_gate/contratos.py": "032a266bbad037d5fdd58cf30ff30660e06da0e8cb9da99a70d95611d27272a0",
+      "src/guardiao_gate/dados.py": "4b2b5ee31ee356c6e32bc6bb2fa489204c75491cec87d52c77408bfda488f6af",
+      "src/guardiao_gate/experimento_offline.py": "0e04d325a0a3e417dd135e88b058df4d3911b927190c3a34e47a55301ef02609",
+      "src/guardiao_gate/extracao_offline.py": "1f7c5f3ba13d45d0820f4f6f287af64e781e22132fb32839265c0eee4a609b3f",
+      "src/guardiao_gate/historico_pendencias.py": "3ef8fd555f6153a28763cb3b7171747ed6b1be84b66c042b2a4bea8561761b6e",
+      "src/guardiao_gate/notebook.py": "09ec6554597f1d56438393b8cb3dca580b64f2acdf0c03084cd78f2b44fa2739",
+      "src/guardiao_gate/offline.py": "12ede12546776a67450917b0192f7821178719709d4794975894dcca0c054093",
+      "src/guardiao_gate/pendencias.py": "42e0cbd2fd2a0d3aba4714d651b74ab8ff39e37f3602dca3c175aab1c65d69b5",
+      "src/guardiao_gate/suite_offline.py": "bb2e81c5827e22a4adc40dd8192e2b7b3fc310dd383536ca10f812f30399f0bd",
+      "tests/test_casos_pendencias.py": "fe0f05c6e1edb04289daf618b99c376863f3831577beb85faf114361a7be30f7",
+      "tests/test_contrato_jev.py": "55b34dcf658acdb023fada7583314405a8d2bd6a3bf1696b046171d58c8d7625",
+      "tests/test_dados.py": "695ddee90214dda08c253f977c19c85c2c6562fb0f686c9cf7895f2236a35602",
+      "tests/test_nucleo_offline.py": "2a383310dcd72297b2d88da0f5657dd877a540c0cb9fc016ffb8dea36ca7d0aa",
+      "tests/test_nucleo_pendencias.py": "555fea52ee284b15a8fe3f60bfcde2af7ce53700bd47afb2b1fe6145fcfb7070",
+      "tests/test_pendencias.py": "f9013686cbfc2941513c186543fa8d16402bcb7f1831f4a6d23cdae9b885a71d",
+      "tests/test_suite_offline.py": "22ebe09d87c0afed8b77a48cd74a78d2064ed5c195b12e7187c97a91e4aa4ce3"
+    }
+  },
+  "professional_domain_review": "pendente",
+  "external_contacts": false,
+  "new_commit_created": false
+}

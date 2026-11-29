@@ -33,6 +33,10 @@ O [pacote PEN-SPEC-0.1](pendencias/casos-v0.1/README.md) separa 40 casos control
 
 O [perfil PEND-CORE-0.1](../docs/especificacao/nucleo-offline-pendencias.md) usa os dados aprovados sem alterá-los. O histórico de novas simulações fica em SQLite e persiste entre rodadas, separado das duas entradas históricas semeadas. As referências PEN continuam exclusivas do avaliador; o núcleo consulta somente entradas. Os comandos de demonstração e seus limites estão no guia do perfil.
 
+## Avaliação PEN e notebook — etapa 8
+
+O [notebook NB-PEND-0.1](../docs/especificacao/notebook-pendencias-reproduzivel.md) preserva os dados e executa os 40 casos controlados antes de consultar as referências do avaliador. A regressão dos 56 casos originais e as oito preparações técnicas dos pares ficam em conjuntos separados. As bases SQLite por caso preservam o histórico entre tentativas; não são novas operações reais. Métricas de utilidade/resistência de modelo permanecem pendentes.
+
 ## Restauração e versionamento
 
 `data/raw/` permanece local e fora do versionamento Git. Em outro computador, obter cada dataset pela origem do catálogo, manter o ZIP e verificar SHA-256 antes de extrair na pasta correspondente. Os nomes antigos nos manifestos originais são mapeados no catálogo atual. Uma clonagem sem restauração não basta para obter os corpora completos.

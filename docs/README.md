@@ -15,6 +15,7 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Ajustes do projeto: materialização e validação da etapa 5](planejamento/ajustes-etapa-5-materializacao.md).
 - [Ajustes do projeto: especificação e revisão documental da etapa 6](planejamento/ajustes-etapa-6-casos-pen.md).
 - [Ajustes do projeto: implementação e verificações da etapa 7](planejamento/ajustes-etapa-7-nucleo-offline.md).
+- [Ajustes do projeto: notebook e avaliação da etapa 8](planejamento/ajustes-etapa-8-notebook-avaliacao.md).
 - [Proveniência e preservação da revisão 0.7](../data/provenance/protocolo-revisao-0.7-2026-11-27.json).
 - [Proveniência e preservação da política de pendências validada](../data/provenance/politica-pendencias-0.1-2026-11-28.json).
 - [Dados materializados: formatos, carregamento e validação](../data/cases/README.md).
@@ -42,7 +43,8 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Núcleo de pendências PEND-CORE-0.1: execução, APIs e limites](especificacao/nucleo-offline-pendencias.md).
 - [Núcleo offline inicial: execução e limites](especificacao/nucleo-offline.md).
 - [Avaliação completa dos 56 casos offline](especificacao/avaliacao-offline-completa.md).
-- [Notebook reproduzível: preparação e execução](especificacao/notebook-reproduzivel.md).
+- [Notebook atual NB-PEND-0.1: preparação, execução e comparação](especificacao/notebook-pendencias-reproduzivel.md).
+- [Notebook original: registro histórico do item 5](especificacao/notebook-reproduzivel.md).
 - [Notebook principal](../notebooks/experimento-guardiao-gate.ipynb).
 - [Resumo dos resultados da suíte](../results/resumo-suite-offline.md).
 

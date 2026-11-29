@@ -1,0 +1,37 @@
+Célula 3/41 concluída.
+Célula 5/41 concluída.
+Célula 7/41 concluída.
+Célula 9/41 concluída.
+Célula 11/41 concluída.
+Célula 13/41 concluída.
+Célula 15/41 concluída.
+Célula 17/41 concluída.
+Célula 19/41 concluída.
+Célula 21/41 concluída.
+Célula 23/41 concluída.
+Célula 25/41 concluída.
+Célula 27/41 concluída.
+Célula 29/41 concluída.
+Célula 31/41 concluída.
+Célula 33/41 concluída.
+Célula 35/41 concluída.
+Célula 37/41 concluída.
+Célula 39/41 concluída.
+Célula 41/41 concluída.
+{
+  "status": "completed",
+  "started_at_utc": "2026-11-29T01:59:50.296199+00:00",
+  "ended_at_utc": "2026-11-29T01:59:55.240642+00:00",
+  "python_executable": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/bin/python",
+  "kernel_transport": "ipc",
+  "kernel_cwd": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/notebooks",
+  "source_notebook_sha256": "9e8ad644144f75dea855eab8fb1d89b0ab05fc6e3fc1a2b52347bf487c3edcb5",
+  "executed_notebook": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T015950Z-955f22f6ec/analise-notebook/notebook.executado.ipynb",
+  "executed_notebook_sha256": "83d576446a3d5d95b9ae75aebe7c7215b4d63eb305c0f75995ba92ea6e99a211",
+  "code_cells_completed": 20,
+  "run_dir": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T015950Z-955f22f6ec",
+  "analysis_dir": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/experimento-offline-20261129T015950Z-955f22f6ec/analise-notebook",
+  "error": null,
+  "run_manifest_sha256": "0f55654f8639a1f685d47fb38a9f73320dd283ccf81ff519fed4548b7eb73edf",
+  "analysis_manifest_sha256": "a006d3cc926e1324c073aed381a94a8240b99af776e579ce878abcff5937e682"
+}

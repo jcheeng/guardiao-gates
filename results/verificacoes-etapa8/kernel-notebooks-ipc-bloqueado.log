@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/lib/python3.12/site-packages/ipykernel_launcher.py", line 18, in <module>
+    app.launch_new_instance()
+  File "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/lib/python3.12/site-packages/traitlets/config/application.py", line 1079, in launch_instance
+    app.initialize(argv)
+  File "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/lib/python3.12/site-packages/traitlets/config/application.py", line 117, in inner
+    return method(app, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/lib/python3.12/site-packages/ipykernel/kernelapp.py", line 760, in initialize
+    self.init_sockets()
+  File "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/lib/python3.12/site-packages/ipykernel/kernelapp.py", line 373, in init_sockets
+    self.shell_port = self._bind_socket(self.shell_socket, self.shell_port)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/lib/python3.12/site-packages/ipykernel/kernelapp.py", line 280, in _bind_socket
+    return self._try_bind_socket(s, port)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/lib/python3.12/site-packages/ipykernel/kernelapp.py", line 266, in _try_bind_socket
+    s.bind("ipc://%s" % path)
+  File "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/lib/python3.12/site-packages/zmq/sugar/socket.py", line 322, in bind
+    super().bind(addr)
+  File "zmq/backend/cython/_zmq.py", line 1009, in zmq.backend.cython._zmq.Socket.bind
+    _check_rc(rc)
+    ^^^^^^^^^^^
+  File "zmq/backend/cython/_zmq.py", line 190, in zmq.backend.cython._zmq._check_rc
+    raise ZMQError(errno)
+    ^^^^^^^^^^^
+zmq.error.ZMQError: Operation not permitted (addr='ipc:///tmp/guardiao-nb-b3v10ips/socket-1')
+{
+  "status": "failed",
+  "started_at_utc": "2026-11-29T01:58:45.988000+00:00",
+  "ended_at_utc": "2026-11-29T01:58:57.138069+00:00",
+  "python_executable": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/.venv/bin/python",
+  "kernel_transport": "ipc",
+  "kernel_cwd": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/notebooks",
+  "source_notebook_sha256": "9e8ad644144f75dea855eab8fb1d89b0ab05fc6e3fc1a2b52347bf487c3edcb5",
+  "executed_notebook": "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/results/notebook-falhou-5c503d4bfedb/notebook-parcial.ipynb",
+  "executed_notebook_sha256": "f815cf9c175cf0335639647a815c66037ea8df6e1d38c5c7bf75cce95c1eba0c",
+  "code_cells_completed": 0,
+  "run_dir": null,
+  "analysis_dir": null,
+  "error": "RuntimeError: Kernel died before replying to kernel_info"
+}

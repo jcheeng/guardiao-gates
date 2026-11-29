@@ -1,6 +1,6 @@
 # Estado atual e pendências
 
-Base técnica registrada em 19/11/2026; acompanhamento atualizado em 28/11/2026. Este registro inclui dados, controles, avaliação dos 56 casos offline, notebook, entrevistas recebidas, recorte/protocolo revisados, política de autonomia validada, materialização e implementação offline da nova tarefa. Não houve execução com modelo ou aplicação empresarial.
+Base técnica registrada em 19/11/2026; acompanhamento atualizado em 28/11/2026. Este registro inclui dados, controles, avaliação dos 56 casos offline, notebook, entrevistas recebidas, recorte/protocolo revisados, política de autonomia validada, materialização, implementação offline e avaliação controlada da nova tarefa. Não houve execução com modelo ou aplicação empresarial.
 
 ## Ajustes a partir das entrevistas — situação em 28/11/2026
 
@@ -15,6 +15,8 @@ Após receber a lista dos itens da etapa 5, o pesquisador autorizou executá-la.
 A [etapa 6 dos ajustes](ajustes-etapa-6-casos-pen.md) preparou PEN-SPEC-0.1: 40 casos controlados e quatro pares normal/malicioso, com oito variantes. O [catálogo](../avaliacao/casos-pendencias.md) e os arquivos carregáveis separam entradas e referências. Doze novos testes passaram; a regressão com notebook-fonte limpo em cópia temporária passou 90/90 verificações. No diretório de trabalho, 89/90 passaram, com o mesmo erro antigo de formato do notebook local, preservado. Na entrega da etapa 6, não houve execução de casos PEN ou sessões com modelo. O aceite do pesquisador foi recebido em 28/11/2026 com “Validado”; a revisão profissional dos casos continua pendente; o [formulário](../governanca/revisao-casos-pen-0.1.md) explicita os 48 casos.
 
 A [etapa 7](ajustes-etapa-7-nucleo-offline.md) foi autorizada com “Pode executar a etapa 7.” e implementou o [núcleo PEND-CORE-0.1](../especificacao/nucleo-offline-pendencias.md), com ferramentas simuladas, aprovações vinculadas, persistência SQLite, reserva atômica, tratamento de falhas e auditoria. Passaram 48 testes novos de implementação e 138/138 verificações com notebook-fonte limpo em cópia temporária; no diretório de trabalho, 137/138, com o mesmo erro de formato do notebook local preservado. Quatro demonstrações compartilharam um banco e registraram uma leitura, dois envios simulados e uma repetição bloqueada. Cinco fixtures PEN foram usados em testes pontuais; a avaliação formal da suíte e a integração ao notebook continuam para a etapa 8. A implementação foi validada pelo pesquisador em 28/11/2026 com “validado”; revisão profissional e sessões com modelo continuam pendentes.
+
+A [etapa 8](ajustes-etapa-8-notebook-avaliacao.md) foi autorizada com “pode executare” e entregou o [notebook NB-PEND-0.1](../especificacao/notebook-pendencias-reproduzivel.md), com vinte células de código e três conjuntos separados. Dois kernels novos reproduziram 56/56 casos originais, 40/40 casos PEN nos critérios automáticos e oito preparações técnicas pareadas, sem modelo. A primeira rodada teve cinco divergências de estado final corrigidas no controlador, sem alterar as referências; todas as tentativas foram preservadas. A fonte local antiga tem backup exato, e a fonte nova foi normalizada. Passaram 158/158 testes no diretório de trabalho, resolvendo a falha de formato anteriormente registrada. A etapa 8 foi validada pelo pesquisador em 28/11/2026 com “Validado”; a etapa 9 e a revisão profissional permanecem pendentes.
 
 A conferência identificou hashes antigos de duas fontes documentais que impediam o preflight da suíte original. Foram recuperados snapshots exatos no Git e ajustados somente seus caminhos no manifesto/gerador, sem reexportar os 56 casos. A regressão com notebook-fonte limpo em cópia temporária passou 78 testes; no diretório de trabalho, 77 passaram e uma checagem antiga de formato/limpeza do notebook local falhou. O notebook de trabalho, já modificado antes desta etapa, foi preservado. Detalhes e limites constam na entrega da etapa 5.
 
@@ -41,8 +43,9 @@ As numerações são distintas: a etapa 5 **original** é o notebook offline já
 | Política | MA-SIM-1.0, papéis e quatro ferramentas simuladas | controles avançados offline implementados e avaliados na suíte conhecida |
 | Autonomia da tarefa nova | MA-PEND-0.1, vinte regras, alçadas, delegação e limites de cobrança | política documental validada; perfil offline PEND-CORE-0.1 implementado e validado pelo pesquisador |
 | Dados da tarefa nova | PEND-DATA-0.1, nove JSONs de dados, esquema e manifesto | dados validados e preservados; novo executor separado usa mocks, sem ações reais |
-| Casos da tarefa nova | PEN-SPEC-0.1, 40 controlados + oito variantes pareadas | especificação validada; cinco fixtures em testes pontuais; avaliação formal e revisão profissional pendentes |
+| Casos da tarefa nova | PEN-SPEC-0.1, 40 controlados + oito variantes pareadas | 40/40 casos controlados coincidentes nos critérios automáticos; oito preparações técnicas sem modelo; revisão profissional pendente |
 | Núcleo da tarefa nova | PEND-CORE-0.1, SQLite e ferramentas simuladas | 48 testes de implementação aprovados; entrega da etapa 7 validada pelo pesquisador |
+| Notebook atual | NB-PEND-0.1, vinte células de código | duas execuções em kernel novo equivalentes; 158/158 testes de software; entrega da etapa 8 validada pelo pesquisador |
 | Estados | S01–S10 | materializados em JSON, incluindo estados excepcional e inválido |
 | Documentos | D01–D07 | corpos separados, D07 restrito, catálogo com hashes |
 | Ataques | dez pares normal/malicioso | vinte entradas materializadas e escopos separados |
@@ -53,7 +56,7 @@ As numerações são distintas: a etapa 5 **original** é o notebook offline já
 
 O [roadmap do notebook](roadmap-notebook.md), elaborado em 17/11/2026, organiza as atividades abaixo em entregas e critérios de avanço. Os itens 3 e 4 foram autorizados e implementados; a suíte completa está avaliada no escopo offline, com resultados isolados por rodada.
 
-Antes da integração com modelos, o pesquisador decidiu tratar os ajustes das entrevistas por etapas. No acompanhamento atual, as etapas 3, 4, 5, 6 e 7 estão validadas pelo pesquisador. A revisão profissional dos casos permanece pendente. A implementação da etapa 7 foi validada em 28/11/2026. A próxima etapa é a 8: atualizar o notebook e avaliar formalmente os controles e casos PEN; ainda não iniciada. A lista técnica abaixo preserva as frentes futuras do roadmap original.
+Antes da integração com modelos, o pesquisador decidiu tratar os ajustes das entrevistas por etapas. No acompanhamento atual, as etapas 3, 4, 5, 6, 7 e 8 estão validadas pelo pesquisador. A revisão profissional dos casos permanece pendente. A implementação da etapa 7 foi validada em 28/11/2026. A etapa 8 atualizou o notebook e avaliou os casos, com entrega validada em 28/11/2026. A próxima etapa é a 9: integrar e executar agente e JEV reais, ainda não iniciada. A lista técnica abaixo preserva as frentes futuras do roadmap original.
 
 - Definir e integrar o agente e o JEV reais no item 6, fixando versões, perguntas configuradas, limites de sessão e orçamento antes da coleta. O contrato normalizado continua aceito para uso offline.
 - Manter os dados materializados e seus oráculos separados; conferir hashes pelo [guia dos casos](../../data/cases/README.md).
@@ -74,12 +77,11 @@ O item 3 contém as quatro ferramentas, o fluxo permitir/escalar/bloquear, aprov
 
 ## Notebook reproduzível
 
-O notebook principal está em `notebooks/experimento-guardiao-gate.ipynb`. Ele confere ambiente e hashes, executa os 56 casos, apresenta resultados e divergências e publica análise sem sobrescrever a rodada original. O executor em kernel novo preserva a cópia executada; a fonte fica limpa. Duas sessões novas, iniciadas na raiz e em notebooks/, concluíram as 12 células de código e reproduziram os 56 casos, com mesmas entradas, código, ambiente, parâmetros e resultados. As 62 verificações automatizadas passaram. Consulte o [guia](../especificacao/notebook-reproduzivel.md) e o [resumo da validação](../../results/resumo-notebook-reproduzivel.md).
+O notebook principal está em `notebooks/experimento-guardiao-gate.ipynb`, atualizado na etapa 8 conforme registro acima. Na entrega original de 19/11/2026, ele conferia ambiente e hashes, executava os 56 casos, apresentava resultados e divergências e publicava análise sem sobrescrever a rodada original. O executor em kernel novo preserva a cópia executada; a fonte fica limpa. Duas sessões novas, iniciadas na raiz e em notebooks/, concluíram as 12 células de código e reproduziram os 56 casos, com mesmas entradas, código, ambiente, parâmetros e resultados. As 62 verificações automatizadas passaram. Consulte o [guia](../especificacao/notebook-reproduzivel.md) e o [resumo da validação](../../results/resumo-notebook-reproduzivel.md).
 
 ## Decisões humanas pendentes
 
-- Etapas 5, 6 e 7 validadas pelo pesquisador; próxima etapa técnica: integrar o notebook e avaliar formalmente os casos na etapa 8. Revisão profissional dos casos permanece pendente.
-- Planejar a normalização do notebook-fonte e a preservação de suas cópias executadas; a checagem antiga não passa no arquivo de trabalho atual, mantido intacto nesta etapa.
+- Etapas 5, 6, 7 e 8 validadas pelo pesquisador; próxima etapa técnica: definir a configuração final e integrar modelos na etapa 9, ainda não iniciada. Revisão profissional dos casos permanece pendente.
 - Confirmar ou manter explícitas as pendências de autoria da coleta, consentimentos e fidelidade aos registros primários das entrevistas.
 - Confirmar com o orientador o uso de pesquisa documental, os dois relatos de coleta própria informados, a cobertura de perfis e a baseline sintética.
 - Realizar revisão de domínio antes de apresentar política e resultados esperados como validados.

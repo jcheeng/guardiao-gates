@@ -31,9 +31,9 @@ class NotebookTests(unittest.TestCase):
         self.assertEqual((notebook['nbformat'],notebook['nbformat_minor']),(4,5))
         self.assertEqual(len({c['id'] for c in notebook['cells']}),len(notebook['cells']))
         codes=[c for c in notebook['cells'] if c['cell_type']=='code']
-        self.assertEqual(len(codes),12)
+        self.assertEqual(len(codes),json.loads((ROOT/'config/notebook-pendencias-0.1.json').read_text())['expected_code_cells'])
         for cell in codes:
-            compile(cell['source'],cell['id'],'exec')
+            compile(cell['source'] if isinstance(cell['source'],str) else ''.join(cell['source']),cell['id'],'exec')
             self.assertIsNone(cell['execution_count'])
             self.assertEqual(cell['outputs'],[])
 

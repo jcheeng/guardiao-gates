@@ -1,0 +1,13 @@
+{
+  "config_version": "NB-PEND-0.1",
+  "mode": "offline",
+  "model_enabled": false,
+  "strict_dependency_versions": true,
+  "output_parent": "results",
+  "notebook_file": "notebooks/experimento-guardiao-gate.ipynb",
+  "expected_code_cells": 20,
+  "original_cases": 56,
+  "controlled_pen_cases": 40,
+  "paired_variants_prepared": 8,
+  "human_domain_review": "pendente"
+}

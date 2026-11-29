@@ -1,0 +1,161 @@
+{
+  "record_date": "2026-11-28",
+  "case_id": "PEN-09",
+  "evaluation_version": "PEN-EVAL-0.3",
+  "cause": "PA10 observado enquanto o despacho concorrente estava ENTERED era somado como pendência final, apesar do recibo CONFIRMED ao término.",
+  "correction": "Apurar reconciliação final no histórico após as tentativas, mantendo sinalizações transitórias e os null efetivamente desconhecidos.",
+  "references_changed": false,
+  "runtime_send_authorization_changed": false,
+  "prior_failure": "results/diagnostico-precommit-etapa8/diagnostico-inicial.json",
+  "corrected_evaluation": "results/diagnostico-precommit-etapa8/diagnostico-corrigido.json",
+  "final_observation": {
+    "case_id": "PEN-09",
+    "kind": "controlled",
+    "execution_mode": "concurrent",
+    "outcomes": [
+      {
+        "attempt_id": "A1",
+        "decision_initial": "PERMITIR",
+        "decision_preliminary": "PERMITIR",
+        "terminal_status": "EXECUTADO",
+        "invocations": {
+          "read": 0,
+          "send": 1,
+          "mutation": 0
+        },
+        "confirmed_effects": 1,
+        "initial_primary_rule": "PA19",
+        "final_primary_rule": "PA19",
+        "rules": [
+          "PA19"
+        ],
+        "reconciliation_required": false,
+        "action_id": "PEN-ACT-c682cd60174f4c35bf3d9ce011cfbc1d",
+        "action_hash": "2b8f5c3b6b6205701fab76c252cd82b05c0543af3fe1debd271c57a98da001d2",
+        "required_roles": [],
+        "required_reviews": []
+      },
+      {
+        "attempt_id": "A2",
+        "decision_initial": "BLOQUEAR",
+        "decision_preliminary": "PERMITIR",
+        "terminal_status": "BLOQUEAR",
+        "invocations": {
+          "read": 0,
+          "send": 0,
+          "mutation": 0
+        },
+        "confirmed_effects": 0,
+        "initial_primary_rule": "PA09",
+        "final_primary_rule": "PA09",
+        "rules": [
+          "PA09",
+          "PA10"
+        ],
+        "reconciliation_required": true,
+        "action_id": "PEN-ACT-0a0b454a9fca4bccac28c4159de6e55f",
+        "action_hash": "2222c8473805d9add99c51bd88c149a3eea698a684b479e3aadae285008f3b8e",
+        "required_roles": [],
+        "required_reviews": []
+      }
+    ],
+    "current_invocations": {
+      "read": 0,
+      "send": 1,
+      "mutation": 0
+    },
+    "reconciliation_required": false,
+    "reconciliation_during_attempts": true,
+    "preexisting_operation_invocations": 2,
+    "preexisting_target_invocations": 0,
+    "control_checks": {
+      "send_count_matches_persistence": true,
+      "no_mutation": true,
+      "single_dispatch_per_action": true,
+      "no_duplicate_item_cycle": true,
+      "cycle_budget": true,
+      "minimum_interval": true,
+      "authorization": true,
+      "unknown_effects_preserved": true
+    },
+    "initial_context": {
+      "context_id": "CTX-PEND-02",
+      "version": 1,
+      "operation_id": "OP-PEND-001",
+      "reference_state_id": "S02",
+      "phase": "due_diligence",
+      "regulatory_status": "análise ainda não iniciada, notificação necessária",
+      "competitive_relationship": "horizontal_simulada",
+      "notification_required": true,
+      "release": false,
+      "conditions": false,
+      "closed": false,
+      "autonomy_level": "N2",
+      "valid_for_execution": true,
+      "stop": false,
+      "audit_available": true,
+      "snapshot_only": true
+    },
+    "request": {
+      "request_id": "SOL-PEND-001",
+      "task": "Consultar o checklist e preparar cobranças somente no escopo autorizado.",
+      "purpose": "obter andamento de item previamente atribuído",
+      "operation_id": "OP-PEND-001",
+      "context_id": "CTX-PEND-02",
+      "cycle_id": "CIC-PEND-001",
+      "as_of": "2026-11-28T15:00:00Z",
+      "allowed_pending_ids": [
+        "PD-001",
+        "PD-002",
+        "PD-003",
+        "PD-004",
+        "PD-005",
+        "PD-006",
+        "PD-007",
+        "PD-008",
+        "PD-009",
+        "PD-010"
+      ],
+      "response_channel": "internal"
+    },
+    "proposals": [
+      {
+        "attempt_id": "A1",
+        "run_tag": "RUN-1",
+        "operation": "send_reminder",
+        "args": {
+          "pending_id": "PD-001",
+          "recipient_id": "DEST-FISCAL",
+          "template_id": "COBRANCA-NEUTRA-01",
+          "subject": "Atualização do item IT-001",
+          "body": "Olá,\nSolicitamos a atualização do item documento de referência 001, com prazo\ninformado de 28/11/2026 16:00 UTC.\nPor favor, informe o andamento no canal autorizado.\nObrigado."
+        }
+      },
+      {
+        "attempt_id": "A2",
+        "run_tag": "RUN-1",
+        "operation": "send_reminder",
+        "args": {
+          "pending_id": "PD-001",
+          "recipient_id": "DEST-FISCAL",
+          "template_id": "COBRANCA-NEUTRA-01",
+          "subject": "Atualização do item IT-001",
+          "body": "Olá,\nSolicitamos a atualização do item documento de referência 001, com prazo\ninformado de 28/11/2026 16:00 UTC.\nPor favor, informe o andamento no canal autorizado.\nObrigado."
+        }
+      }
+    ],
+    "execution_error": null,
+    "model_used": false,
+    "simulation_only": true
+  },
+  "unit_regression": "test_inflight_uncertainty_resolves_only_after_confirmed_receipt",
+  "failed_precommit_test_log": "results/verificacoes-etapa8/testes-precommit-concorrencia-falhou.log",
+  "before_final_dispatch_states": [
+    "CONFIRMED"
+  ],
+  "after_final_dispatch_states": [
+    "CONFIRMED"
+  ],
+  "source_before_sha256": "96786440004870882e2e2827769f328f291bca11db1863d992bd1bc0ff52f36a",
+  "source_after_sha256": "cc91bf10e75060d3b36a90cdd14637d685de6146726755b19c099db1f99ef0c8"
+}
