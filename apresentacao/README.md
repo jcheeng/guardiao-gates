@@ -5,6 +5,7 @@ Duas páginas HTML independentes, sem servidor e sem instalação.
 | Arquivo | Para quê |
 |---|---|
 | `guardiao-gate.html` | Explicação visual do projeto para a apresentação: tela clicável, como uma ação passa pelo Guardião, quem usa, autonomia por fase e caminho até produto |
+| `slides-guardiao-gate.html` | Slides da apresentação (16, cerca de 30 min). Setas do teclado ou clique para navegar; tecla N mostra as notas de fala de cada um |
 | `guardiao-painel.html` | Protótipo do painel do escritório de advocacia: visão geral do deal, pendências com criticidade, atraso, cobranças e impacto, caixa de decisões do advogado e trilha |
 
 **Como abrir:** baixe o arquivo (no GitHub, abra o arquivo e clique em "Download raw file") e dê dois cliques. Abre no navegador. As fontes vêm do Google Fonts; sem internet, a página usa a fonte do sistema.

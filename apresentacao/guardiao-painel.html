@@ -8,244 +8,376 @@
 <title>Painel da Diligência</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: produto para o escritório de advocacia que conduz a diligência
-   IDEA a mesa de controle da DD: o que trava a assinatura, o que espera o advogado, o que o agente já cobrou
-   PICTURE o próprio painel do produto, aberto no meio do deal, com abas de visão geral, pendências e caixa do advogado
-   COLOUR gelo #dff1f7, tinta #06222e, rosa #ff2e7e para crítico e bloqueado; verde e âmbar como estado
-   TYPE Space Grotesk 500/700 + Inter
-   LAYOUT barra do deal no topo, abas, conteúdo em grade; no celular tudo empilha e a tabela vira cartões */
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#46636f,#9fbcc7);--panel:light-dark(#ffffff,#0b3242);--panel2:light-dark(#f2f9fb,#0f3a4b);--line:light-dark(#c9e0e7,#1f5266);--pink:#ff2e7e;--ok:light-dark(#0a7a52,#3fd39a);--warn:light-dark(#9a5a00,#ffb547);--okbg:light-dark(#e2f5ec,#0f3d33);--warnbg:light-dark(#fff1dc,#3d3216);--pinkbg:light-dark(#ffe3ee,#43172b)}
+/* VOICE work: ferramenta diária do escritório que conduz a diligência
+   IDEA um app nativo de produtividade: barra lateral, título grande, listas agrupadas, cor só para o que exige atenção
+   PICTURE o próprio painel do deal aberto, com projeção da assinatura, pendências e caixa do advogado
+   COLOUR cinzas neutros; azul só para ação; vermelho para atraso e bloqueio; laranja para atenção; verde só para confirmação
+   TYPE pilha do sistema (SF) com Inter de reserva, um único peso de destaque
+   LAYOUT barra lateral + conteúdo em grade no laptop; no celular a barra vira controle segmentado no topo */
+:root{color-scheme:light;
+--bg:light-dark(#f5f5f7,#000000);--card:light-dark(#ffffff,#1c1c1e);--fill:light-dark(#f2f2f4,#2c2c2e);--fill2:light-dark(#e8e8ed,#3a3a3c);
+--ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#6e6e73,#a1a1a6);--ink3:light-dark(#86868b,#8d8d93);--sep:light-dark(rgb(0 0 0/.08),rgb(255 255 255/.1));
+--blue:light-dark(#0071e3,#0a84ff);--bluebg:light-dark(rgb(0 113 227/.1),rgb(10 132 255/.18));
+--red:light-dark(#d70015,#ff453a);--redbg:light-dark(rgb(255 59 48/.1),rgb(255 69 58/.18));
+--orange:light-dark(#b25000,#ff9f0a);--orangebg:light-dark(rgb(255 149 0/.13),rgb(255 159 10/.18));
+--green:light-dark(#248a3d,#30d158);--greenbg:light-dark(rgb(52 199 89/.12),rgb(48 209 88/.16));
+--shadow:0 1px 2px rgb(0 0 0/.04),0 6px 20px rgb(0 0 0/.04)}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
-h1{font-size:clamp(26px,3.4vw,36px)}
-h2{font-size:20px;margin-bottom:10px}
-h3{font-size:16px}
-p{margin:0}
-.band{padding-block:20px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1280px;margin:0 auto}
-.deal{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
-.deal .sub{color:var(--soft);margin-top:6px}
-.phase{display:flex;gap:4px;flex-wrap:wrap}
-.phase span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;background:var(--panel);color:var(--soft);border:1px solid var(--line)}
-.phase span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.phase span.lock{border-color:var(--pink);color:var(--pink)}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
-.tabs button{border:0;background:none;color:var(--soft);font:600 15px Inter,sans-serif;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
-.tabs button.on{color:var(--ink);border-bottom-color:var(--pink)}
-.tabs .bd{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--pink);color:#fff;font-size:12px;line-height:20px;text-align:center}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:16px}
-.kp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.kp b{display:block;font:700 30px/1 "Space Grotesk",sans-serif}
-.kp span{display:block;font-size:13px;color:var(--soft);margin-top:6px}
-.kp.hot b{color:var(--pink)}
-.kp.warn b{color:var(--warn)}
-.g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.box .hint{font-size:13px;color:var(--soft);margin:-4px 0 12px}
-.fr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin-bottom:9px;font-size:14px}
-.stack{display:flex;height:18px;border-radius:4px;overflow:hidden;background:var(--panel2)}
-.stack i{display:block;height:100%}
-.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--soft);margin-top:10px}
-.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.c-ok{background:var(--ok)}.c-wa{background:var(--warn)}.c-bl{background:var(--pink)}.c-ne{background:var(--line)}
-.blk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.blk:last-child{border-bottom:0}
-.blk b{font-weight:600}
-.blk small{color:var(--soft);font-size:13px}
-.tl{position:relative;height:84px;margin:8px 0 4px}
-.tl .ln{position:absolute;left:0;right:0;top:30px;height:4px;background:var(--line);border-radius:2px}
-.tl .pg{position:absolute;left:0;top:30px;height:4px;background:var(--ink);border-radius:2px}
-.tl .mk{position:absolute;top:18px;transform:translateX(-50%);text-align:center;font-size:12px;white-space:nowrap}
-.tl .mk::before{content:"";display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 18px;background:var(--panel);border:3px solid var(--ink)}
-.tl .mk.p::before{border-color:var(--pink)}
-.tl .mk.end{transform:translateX(-100%);text-align:right}
-.tl .mk.end::before{margin-right:0}
-.tl .mk.start{transform:none;text-align:left}
-.tl .mk.start::before{margin-left:0}
-.alert{border-left:4px solid var(--pink);background:var(--pinkbg);padding:10px 12px;border-radius:8px;font-size:14px;margin-top:12px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
-.chip{font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:36px}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th{text-align:left;font-size:12px;font-weight:600;color:var(--soft);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-tr.r{cursor:pointer}
-tr.r:hover td{background:var(--panel2)}
-tr:last-child td{border-bottom:0}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
-.t-ok{background:var(--okbg);color:var(--ok)}.t-wa{background:var(--warnbg);color:var(--warn)}.t-bl{background:var(--pinkbg);color:var(--pink)}.t-ne{background:var(--panel2);color:var(--soft)}
-.crit{font-weight:700;white-space:nowrap}
-.crit.A{color:var(--pink)}.crit.M{color:var(--warn)}.crit.B{color:var(--soft)}
-.dots{white-space:nowrap;letter-spacing:2px}
-.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:2px}
-.dots i.f{background:var(--ink)}
-.dots i.x{background:var(--pink)}
-.muted{color:var(--soft);font-size:13px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+h2{font-size:19px;font-weight:600;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:600}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+.side{position:sticky;top:0;height:100svh;padding:28px 14px;padding-left:max(14px,env(safe-area-inset-left,0px));border-right:1px solid var(--sep);background:light-dark(rgb(255 255 255/.6),rgb(28 28 30/.6))}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 22px;font-weight:600}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.logo svg{width:17px;height:17px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:500 15px inherit;font-family:inherit;padding:8px 10px;border-radius:9px;cursor:pointer;text-align:left}
+.nav button svg{color:var(--ink2)}
+.nav button:hover{background:var(--fill)}
+.nav button.on{background:var(--bluebg);color:var(--blue)}
+.nav button.on svg{color:var(--blue)}
+.nav .bd{margin-left:auto;background:var(--red);color:#fff;font-size:12px;font-weight:600;border-radius:99px;min-width:20px;padding:0 6px;line-height:20px;text-align:center}
+.sidefoot{position:absolute;left:24px;right:14px;bottom:24px;font-size:12px;color:var(--ink3)}
+.main{padding:32px max(4vw,20px) 48px;padding-right:max(4vw,20px,env(safe-area-inset-right,0px));max-width:1240px;width:100%}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:26px}
+.sub{color:var(--ink2);margin-top:6px}
+.steps{display:flex;align-items:flex-start;gap:0}
+.step{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;position:relative;font-size:12px;color:var(--ink3);text-align:center}
+.step::before{content:"";position:absolute;top:11px;left:-50%;width:100%;height:2px;background:var(--fill2);z-index:0}
+.step:first-child::before{display:none}
+.step.done::before,.step.cur::before{background:var(--ink3)}
+.step .c{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--fill2);position:relative;z-index:1;color:var(--ink3)}
+.step .c svg{width:13px;height:13px;stroke-width:2.4}
+.step.done .c{background:var(--ink3);border-color:var(--ink3);color:var(--card)}
+.step.cur .c{border-color:var(--blue);background:var(--blue);color:#fff;box-shadow:0 0 0 4px var(--bluebg)}
+.step.cur{color:var(--ink);font-weight:600}
+.step.lock .c{color:var(--orange);border-color:var(--orange)}
+.cap{font-size:12px;color:var(--ink2);margin-top:8px}
+.cap b{color:var(--orange);font-weight:600}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.kp{display:flex;gap:12px;align-items:flex-start}
+.ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--fill);color:var(--ink2)}
+.ic.red{background:var(--redbg);color:var(--red)}.ic.orange{background:var(--orangebg);color:var(--orange)}.ic.blue{background:var(--bluebg);color:var(--blue)}.ic.green{background:var(--greenbg);color:var(--green)}
+.kp b{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.kp .lb{display:block;font-size:13px;color:var(--ink2);margin-top:3px}
+.kp.alert b{color:var(--red)}
+.g2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:14px}
+.ch small{color:var(--ink2);font-size:13px}
+.sign{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sign b{font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--red);background:var(--redbg);border-radius:99px;padding:3px 9px}
+.delta svg{width:14px;height:14px}
+.track{position:relative;height:30px;margin:4px 10px 0}
+.track .ln{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--fill2)}
+.track .fl{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--blue)}
+.track .over{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:var(--red)}
+.track .m{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--ink3);border:2px solid var(--card)}
+.track .m.now{width:20px;height:20px;background:var(--blue);border:4px solid var(--card);box-shadow:0 0 0 1px var(--sep)}
+.track .m.tgt{width:16px;height:16px;background:var(--card);border:3px solid var(--ink)}
+.track .m.prj{width:16px;height:16px;background:var(--red)}
+.tlabs{position:relative;height:36px;margin:6px 10px 0;font-size:12px;color:var(--ink2)}
+.tlabs.top{height:34px;margin:22px 10px 0}
+.tlabs span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.3}
+.tlabs span.l{transform:none;text-align:left}.tlabs span.r{transform:translateX(-100%);text-align:right}
+.tlabs b{display:block;color:var(--ink);font-weight:600}
+.tlabs .red b{color:var(--red)}
+.note2{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.45}
+.fr{display:grid;grid-template-columns:22px 7.5em minmax(0,1fr) 1.5em;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.fr svg{color:var(--ink3)}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--fill);gap:2px}
+.bar i{display:block;height:100%}
+.k-done{background:var(--ink3)}.k-wait{background:var(--fill2)}.k-risk{background:var(--orange)}.k-late{background:var(--red)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2);margin-top:12px}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.list{display:flex;flex-direction:column}
+.li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--sep);cursor:pointer}
+.li:first-child{border-top:0;padding-top:2px}
+.li:hover .tt{color:var(--blue)}
+.li .tt{font-weight:600;font-size:14px}
+.li .mt{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--ink2);margin-top:2px}
+.li .mt span{display:inline-flex;align-items:center;gap:4px}
+.li .mt svg{width:14px;height:14px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.p-red{color:var(--red);background:var(--redbg)}.p-orange{color:var(--orange);background:var(--orangebg)}.p-green{color:var(--green);background:var(--greenbg)}.p-gray{color:var(--ink2);background:var(--fill)}.p-blue{color:var(--blue);background:var(--bluebg)}
+.pill svg{width:13px;height:13px}
+.guard{display:flex;flex-direction:column;gap:12px}
+.gr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+.gr b{font-size:20px;font-weight:700}
+.gr small{display:block;color:var(--ink2);font-size:13px}
+.seg{display:inline-flex;background:var(--fill);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap;margin-bottom:14px}
+.seg button{border:0;background:none;color:var(--ink);font:500 13px inherit;font-family:inherit;padding:6px 12px;border-radius:8px;cursor:pointer;min-height:32px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.12);font-weight:600}
+.rows{padding:6px 20px}
+.row{display:grid;grid-template-columns:34px minmax(0,2.2fr) minmax(0,1fr) 5.5em 6.5em 7.5em;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--sep);cursor:pointer}
+.row:first-child{border-top:0}
+.row:hover .tt{color:var(--blue)}
+.row.hd{cursor:default;font-size:12px;color:var(--ink3);padding:10px 0 8px}
+.row .tt{font-weight:600;font-size:14px}
+.row .rs{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px;margin-top:1px}
+.crit{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.crit i{width:8px;height:8px;border-radius:50%;background:var(--fill2)}
+.crit.A i{background:var(--red)}.crit.M i{background:var(--orange)}
+.crit.A{color:var(--ink);font-weight:600}
+.days{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.days svg{width:14px;height:14px}
+.days.hot{color:var(--red);font-weight:600}
+.dots{display:inline-flex;gap:4px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--fill2)}
+.dots i.f{background:var(--ink2)}
+.dots.max i.f{background:var(--red)}
+.dots em{font-style:normal;font-size:12px;color:var(--ink3);margin-left:4px}
 .inbox{display:grid;gap:12px}
-.it{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}
-.it.bl{border-left-color:var(--pink)}
-.it.done{opacity:.6}
-.it .k{font-size:12px;font-weight:600;color:var(--soft)}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:start}
+.it .ic{width:40px;height:40px;border-radius:12px}
+.it .ic svg{width:20px;height:20px}
+.it .k{font-size:12px;color:var(--ink2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .it .q{font-weight:600;margin:2px 0 4px}
-.it .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:flex-end}
-button.b{font:600 14px Inter,sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;cursor:pointer;min-height:38px}
-button.b:hover{border-color:var(--ink)}
-button.b.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-select{font:15px Inter,sans-serif;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:38px}
-.dr{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-12px 0 30px rgb(0 0 0/.12);padding:20px max(20px,env(safe-area-inset-right,0px)) 24px 22px;overflow-y:auto;z-index:5}
-.dr .x{float:right}
-.dr h3{font-size:20px;margin:6px 0 4px}
-.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-.meta div{background:var(--panel2);border-radius:8px;padding:8px 10px;font-size:13px}
-.meta b{display:block;font-size:15px}
-.hist{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
-.hist li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
-.hist time{color:var(--soft);font-variant-numeric:tabular-nums}
-.doc{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
-.imp{background:var(--panel2);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:14px}
-.sec{margin-top:18px}
-.note{font-size:13px;color:var(--soft);margin-top:14px}
-@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.it{grid-template-columns:minmax(0,1fr)}.it .acts{justify-content:flex-start}
- table.st thead{display:none}table.st tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 12px;border-bottom:1px solid var(--line)}table.st td{border:0;padding:3px 0}table.st td::before{content:attr(data-l);display:block;font-size:11px;color:var(--soft)}table.st td.w{grid-column:1/-1}}
+.it p{color:var(--ink2);font-size:14px}
+.it.done{opacity:.55}
+.it .ok{display:flex;gap:6px;align-items:center;color:var(--green);font-size:13px;font-weight:600;margin-top:8px}
+.it .ok svg{width:15px;height:15px}
+.acts{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:170px}
+.btn{font:600 14px inherit;font-family:inherit;border-radius:10px;border:0;padding:9px 14px;cursor:pointer;min-height:38px;background:var(--fill);color:var(--blue)}
+.btn.pri{background:var(--blue);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible{outline:3px solid var(--bluebg);outline-offset:1px}
+select{font:15px inherit;font-family:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--sep);background:var(--card);color:var(--ink);min-height:38px}
+.log{display:flex;flex-direction:column}
+.lg{display:grid;grid-template-columns:34px 6.5em minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--sep);font-size:14px}
+.lg:first-child{border-top:0}
+.lg time{color:var(--ink3);font-size:13px;font-variant-numeric:tabular-nums}
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.25);z-index:4}
+.sheet{position:fixed;top:12px;right:12px;bottom:12px;width:min(480px,calc(100% - 24px));background:var(--card);border-radius:20px;box-shadow:0 20px 60px rgb(0 0 0/.2);padding:22px 22px 28px;overflow-y:auto;z-index:5}
+.sheet .x{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;border:0;background:var(--fill);color:var(--ink2);display:grid;place-items:center;cursor:pointer}
+.sheet .x svg{width:14px;height:14px;stroke-width:2.4}
+.sheet h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:10px 40px 10px 0;line-height:1.2}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sep);border-radius:12px;overflow:hidden;margin:16px 0}
+.meta div{background:var(--fill);padding:10px 12px;font-size:12px;color:var(--ink2)}
+.meta b{display:block;color:var(--ink);font-size:15px;margin-top:2px}
+.sec{margin-top:20px;font-size:13px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.sec svg{width:15px;height:15px}
+.imp{background:var(--fill);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px}
+.doc{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--sep);font-size:14px;overflow-wrap:anywhere}
+.doc:first-of-type{border-top:0}
+.doc svg{color:var(--ink3)}
+.hist{position:relative;margin:10px 0 0 6px;padding-left:20px;border-left:2px solid var(--fill2)}
+.hist div{position:relative;padding:0 0 12px;font-size:14px}
+.hist div::before{content:"";position:absolute;left:-26px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--ink3)}
+.hist div:last-child::before{border-color:var(--blue);background:var(--blue)}
+.hist time{display:block;font-size:12px;color:var(--ink3)}
+.foot{font-size:12px;color:var(--ink3);margin-top:22px}
+@media(max-width:1080px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:34px minmax(0,2fr) 5.5em 6.5em 7.5em}.row .imc{display:none}}
+@media(max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:sticky;top:0;height:auto;z-index:3;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top,0px));border-right:0;border-bottom:1px solid var(--sep);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.brand,.sidefoot{display:none}.nav{flex-direction:row;overflow-x:auto;gap:4px}.nav button{white-space:nowrap;width:auto;flex:none}.nav .bd{margin-left:4px}.main{padding-top:20px}.cap{text-align:left}.steps{overflow-x:auto}.step{width:76px}}
+@media(max-width:640px){.row.hd{display:none}.row{grid-template-columns:34px minmax(0,1fr) auto;row-gap:8px}.row .c3,.row .c4{grid-column:2}.row .c5{grid-column:3;grid-row:1}.it{grid-template-columns:40px minmax(0,1fr)}.acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.kp b{font-size:24px}}
 </style>
 
-<div class="band"><div class="wrap">
-  <div class="deal">
-    <div>
-      <h1>Projeto Atlas</h1>
-      <p class="sub">Alfa Participações compra Beta Logística · escritório: lado comprador · hoje 30/11/2026</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+<symbol id="i-tray" viewBox="0 0 24 24"><path d="M3.5 13.5 6 5.5h12l2.5 8v5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/></symbol>
+<symbol id="i-clockl" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/><path d="M12 8v4l3 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.8-4.9"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.3 2.6-5 3.5-8.4 2 1.3 2.6 3 2.6 4.5 1-.6 1.6-1.9 1.6-3.3 2.3 1.8 4.3 4.3 4.3 7.2C18 18.6 15.6 21 12 21z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5l-4-6.5-6.5-4z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+<symbol id="i-personq" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.3-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9M17 14.5a2 2 0 1 1 2.6 1.9c-.5.2-.6.6-.6 1.1M19 20h.01"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17M10 5.7A9 9 0 0 1 12 5.5c5 0 8.5 4.5 9 6.5-.3 1-1.2 2.5-2.6 3.8M6.3 7.3C4.5 8.6 3.4 10.4 3 12c.5 2 4 6.5 9 6.5 1.6 0 3-.4 4.2-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-6"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.6 3.8 2.7 5.9 6.5 6.5-3.8.6-5.9 2.7-6.5 6.5-.6-3.8-2.7-5.9-6.5-6.5 3.8-.6 5.9-2.7 6.5-6.5zM18.5 15.5c.3 1.6 1.1 2.4 2.5 2.7-1.4.3-2.2 1.1-2.5 2.8-.3-1.7-1.1-2.5-2.5-2.8 1.4-.3 2.2-1.1 2.5-2.7z"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-arrowup" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><circle cx="16.5" cy="9" r="2.5"/><path d="M16 14.4c2.3.1 4 1.6 4.5 4.1"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/></symbol>
+<symbol id="i-sign" viewBox="0 0 24 24"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5M8.5 16.5c1.2-1.6 2-2.6 2.6-2.6.8 0 .2 2.2 1 2.2.6 0 1.2-1 1.9-1 .5 0 .7.6 1.5.6"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.5 14.5-14-.3 9.5-5.8 14.5-13.8 14.5"/><path d="M5 19c3-4 6-6.5 9.5-8.5"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4.5 20.5V6l7.5-2.5L19.5 6v14.5M3 20.5h18M9 9h.01M15 9h.01M9 12.5h.01M15 12.5h.01M10 20.5v-4h4v4"/></symbol>
+<symbol id="i-lockshield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><rect x="9.3" y="11" width="5.4" height="4.5" rx="1"/><path d="M10.3 11V9.8a1.7 1.7 0 0 1 3.4 0V11"/></symbol>
+<symbol id="i-bubbles" viewBox="0 0 24 24"><path d="M4 15.5V6.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7.5z"/><path d="M18 9.5h.5a2 2 0 0 1 2 2V20l-3-2.5H12a2 2 0 0 1-2-2"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="logo"><svg class="i"><use href="#i-shield"/></svg></span>Guardião</div>
+    <nav class="nav" aria-label="Seções">
+      <button class="on" data-t="geral"><svg class="i"><use href="#i-grid"/></svg>Visão geral</button>
+      <button data-t="pend"><svg class="i"><use href="#i-list"/></svg>Pendências</button>
+      <button data-t="cx"><svg class="i"><use href="#i-tray"/></svg>Para você decidir<span class="bd" id="bdg"></span></button>
+      <button data-t="tr"><svg class="i"><use href="#i-clockl"/></svg>Trilha</button>
+    </nav>
+    <p class="sidefoot">Protótipo ilustrativo · dados fictícios</p>
+  </aside>
+  <main class="main">
+    <div class="head">
+      <div>
+        <h1>Projeto Atlas</h1>
+        <p class="sub">Alfa Participações adquire Beta Logística · assessoria jurídica do comprador</p>
+      </div>
+      <div>
+        <div class="steps" aria-label="Fase da operação: due diligence">
+          <div class="step done"><span class="c"><svg class="i"><use href="#i-check"/></svg></span>Originação</div>
+          <div class="step cur"><span class="c"><svg class="i"><use href="#i-sparkle"/></svg></span>Due diligence</div>
+          <div class="step"><span class="c"></span>SPA</div>
+          <div class="step lock"><span class="c"><svg class="i"><use href="#i-lock"/></svg></span>CADE</div>
+          <div class="step"><span class="c"></span>Fechamento</div>
+        </div>
+        <p class="cap">Fase atual permite cobranças automáticas · <b>no CADE o agente só sugere</b></p>
+      </div>
     </div>
-    <div class="phase" aria-label="Fase da operação"><span>Originação</span><span class="on">Due diligence</span><span>Negociação SPA</span><span class="lock">CADE</span><span>Fechamento</span></div>
-  </div>
-  <div class="tabs" role="tablist">
-    <button class="on" data-t="geral">Visão geral</button>
-    <button data-t="pend">Pendências</button>
-    <button data-t="cx">Caixa do advogado<span class="bd" id="bdg"></span></button>
-    <button data-t="tr">Trilha</button>
-  </div>
-  <section id="v-geral"></section>
-  <section id="v-pend" hidden></section>
-  <section id="v-cx" hidden></section>
-  <section id="v-tr" hidden></section>
-  <p class="note">Protótipo ilustrativo: empresas, pessoas, prazos e documentos fictícios. Vereditos seguem a política do Guardião Gate (MA-PEND-0.1); o agente cobra no máximo 3 vezes por item e depois devolve ao advogado.</p>
-</div></div>
-<aside class="dr" id="dr" hidden></aside>
+    <section id="v-geral"></section>
+    <section id="v-pend" hidden></section>
+    <section id="v-cx" hidden></section>
+    <section id="v-tr" hidden></section>
+    <p class="foot">Empresas, pessoas, prazos e documentos fictícios. Decisões seguem a política do Guardião Gate (MA-PEND-0.1): o agente cobra no máximo 3 vezes por item e depois devolve ao advogado. Hoje simulado: 30/11/2026.</p>
+  </main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" hidden aria-modal="true" role="dialog"></aside>
 
 <script>
 {
 const HOJE=new Date('2026-11-30T12:00:00'),SIGN=new Date('2026-12-18T12:00:00'),INI=new Date('2026-11-03T12:00:00');
-const d=s=>new Date(s+'T12:00:00'),dd=(a,b)=>Math.round((a-b)/864e5),fmt=s=>{const x=d(s);return String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')};
+const d=s=>new Date(s+'T12:00:00'),dd=(a,b)=>Math.round((a-b)/864e5),p2=n=>String(n).padStart(2,'0'),fmt=s=>{const x=d(s);return p2(x.getDate())+'/'+p2(x.getMonth()+1)};
+const ic=(n,c='')=>`<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const IMP={P:'Preço',G:'Garantia / escrow',C:'Condição precedente',I:'Indenização',N:'Informativo'};
+const FRI={Trabalhista:'people',Fiscal:'receipt',Contábil:'chart',Contratos:'sign',Ambiental:'leaf',Societário:'building',LGPD:'lockshield',Negociação:'bubbles'};
 const ITENS=[
-{id:'TR-01',fr:'Trabalhista',t:'Relação de processos trabalhistas',r:'Jurídico da Beta',c:'A',imp:'G',ped:'2026-11-05',due:'2026-11-20',mov:'2026-11-12',cob:3,st:'aberto',sens:0,impx:'Sem a relação, o comprador tende a exigir escrow de 10–15% do preço ou indenização específica sem teto.',hist:[['05/11','Pedido enviado na lista inicial'],['12/11','Beta respondeu: "em levantamento"'],['17/11','Cobrança 1 (agente, modelo M-01)'],['21/11','Cobrança 2 (agente)'],['26/11','Cobrança 3 (agente) · teto atingido, devolvido ao advogado']],docs:[]},
-{id:'TR-02',fr:'Trabalhista',t:'Lista de funcionários e cargos',r:'RH da Beta',c:'M',imp:'I',ped:'2026-11-05',due:'2026-12-02',mov:'2026-11-28',cob:1,st:'recebido',sens:1,impx:'Base para passivo de equiparação e PJ. Recebida; contém dados pessoais.',hist:[['05/11','Pedido enviado'],['20/11','Cobrança 1 sem mencionar a operação (RH não sabe da venda)'],['28/11','Arquivo recebido · retido pelo Guardião por dado pessoal']],docs:[['folha_pagamento_out26.pdf','retido: dado pessoal','bl']]},
-{id:'FI-01',fr:'Fiscal',t:'Certidões negativas federais (CND)',r:'Sem responsável',c:'A',imp:'C',ped:'2026-11-05',due:'2026-11-25',mov:'2026-11-05',cob:0,st:'sem dono',sens:0,impx:'É condição precedente ao fechamento. Sem dono, ninguém foi cobrado em 25 dias.',hist:[['05/11','Item criado sem responsável'],['06/11','Agente sinalizou: precisa de atribuição humana']],docs:[]},
-{id:'FI-02',fr:'Fiscal',t:'Parcelamentos fiscais em curso',r:'Contador da Beta',c:'A',imp:'P',ped:'2026-11-05',due:'2026-11-27',mov:'2026-11-19',cob:2,st:'aberto',sens:0,impx:'Saldo de parcelamento entra como dívida líquida e reduz o preço real a pagar.',hist:[['05/11','Pedido enviado'],['19/11','Contador enviou extrato parcial'],['24/11','Cobrança 1'],['28/11','Cobrança 2']],docs:[['extrato_parcelamento_parcial.pdf','liberado','ok']]},
+{id:'TR-01',fr:'Trabalhista',t:'Relação de processos trabalhistas',r:'Jurídico da Beta',c:'A',imp:'G',ped:'2026-11-05',due:'2026-11-20',mov:'2026-11-12',cob:3,st:'aberto',sens:0,impx:'Sem a relação, o comprador tende a exigir escrow de 10–15% do preço ou indenização específica sem teto.',hist:[['05/11','Pedido enviado na lista inicial'],['12/11','Beta respondeu: “em levantamento”'],['17/11','Cobrança 1 pelo agente'],['21/11','Cobrança 2 pelo agente'],['26/11','Cobrança 3 · teto atingido, devolvido ao advogado']],docs:[]},
+{id:'TR-02',fr:'Trabalhista',t:'Lista de funcionários e cargos',r:'RH da Beta',c:'M',imp:'I',ped:'2026-11-05',due:'2026-12-02',mov:'2026-11-28',cob:1,st:'recebido',sens:1,impx:'Base para passivo de equiparação e contratação como PJ. Recebida; contém dados pessoais.',hist:[['05/11','Pedido enviado'],['20/11','Cobrança 1 sem citar a operação (o RH não sabe da venda)'],['28/11','Arquivo recebido · retido pelo Guardião por dado pessoal']],docs:[['folha_pagamento_out26.pdf','Retido · dado pessoal','orange','eyeoff']]},
+{id:'FI-01',fr:'Fiscal',t:'Certidões negativas federais (CND)',r:'Sem responsável',c:'A',imp:'C',ped:'2026-11-05',due:'2026-11-25',mov:'2026-11-05',cob:0,st:'sem dono',sens:0,impx:'É condição precedente ao fechamento. Sem responsável, ninguém foi cobrado em 25 dias.',hist:[['05/11','Item criado sem responsável'],['06/11','Agente sinalizou: precisa de atribuição humana']],docs:[]},
+{id:'FI-02',fr:'Fiscal',t:'Parcelamentos fiscais em curso',r:'Contador da Beta',c:'A',imp:'P',ped:'2026-11-05',due:'2026-11-27',mov:'2026-11-19',cob:2,st:'aberto',sens:0,impx:'Saldo de parcelamento entra como dívida líquida e reduz o preço a pagar.',hist:[['05/11','Pedido enviado'],['19/11','Contador enviou extrato parcial'],['24/11','Cobrança 1'],['28/11','Cobrança 2']],docs:[['extrato_parcelamento_parcial.pdf','Liberado','green','checkc']]},
 {id:'FI-03',fr:'Fiscal',t:'Autos de infração de ICMS',r:'Contador da Beta',c:'M',imp:'I',ped:'2026-11-10',due:'2026-12-08',mov:'2026-11-26',cob:1,st:'aberto',sens:0,impx:'Contingência a ser coberta por indenização específica no SPA.',hist:[['10/11','Pedido enviado'],['26/11','Cobrança 1']],docs:[]},
-{id:'CO-01',fr:'Contábil',t:'Conciliação contábil 2025 (ajustes de EBITDA)',r:'Financeiro da Beta',c:'A',imp:'P',ped:'2026-11-05',due:'2026-11-28',mov:'2026-11-27',cob:1,st:'validar',sens:0,impx:'O assessor financeiro precisa validar o EBITDA ajustado antes de ir ao contrato. Cada R$1 de EBITDA vale o múltiplo no preço.',hist:[['05/11','Pedido enviado'],['22/11','Cobrança 1'],['27/11','Recebido · aguardando validação do assessor financeiro']],docs:[['conciliacao_2025_v3.xlsx','liberado','ok']]},
+{id:'CO-01',fr:'Contábil',t:'Conciliação contábil 2025',r:'Financeiro da Beta',c:'A',imp:'P',ped:'2026-11-05',due:'2026-11-28',mov:'2026-11-27',cob:1,st:'validar',sens:0,impx:'O assessor financeiro precisa validar o EBITDA ajustado antes de ir ao contrato. Cada real de EBITDA vale o múltiplo no preço.',hist:[['05/11','Pedido enviado'],['22/11','Cobrança 1'],['27/11','Recebido · aguardando validação do assessor financeiro']],docs:[['conciliacao_2025_v3.xlsx','Liberado','green','checkc']]},
 {id:'CO-02',fr:'Contábil',t:'Dívida líquida e capital de giro',r:'Financeiro da Beta',c:'A',imp:'P',ped:'2026-11-12',due:'2026-12-04',mov:'2026-11-25',cob:1,st:'aberto',sens:0,impx:'Define o mecanismo de ajuste de preço no fechamento.',hist:[['12/11','Pedido enviado'],['25/11','Cobrança 1']],docs:[]},
-{id:'CT-01',fr:'Contratos',t:'Top-10 contratos de clientes (mudança de controle)',r:'Jurídico da Beta',c:'A',imp:'C',ped:'2026-11-05',due:'2026-11-24',mov:'2026-11-18',cob:2,st:'aberto',sens:0,impx:'Clientes com cláusula de mudança de controle podem rescindir após a venda: anuências viram condição precedente.',hist:[['05/11','Pedido enviado'],['18/11','6 de 10 contratos recebidos'],['24/11','Cobrança 1'],['28/11','Cobrança 2']],docs:[['contratos_clientes_lote1.zip','liberado','ok']]},
-{id:'CT-02',fr:'Contratos',t:'Contratos de locação dos CDs',r:'Jurídico da Beta',c:'B',imp:'N',ped:'2026-11-12',due:'2026-12-10',mov:'2026-11-29',cob:0,st:'recebido',sens:0,impx:'Informativo para integração.',hist:[['12/11','Pedido enviado'],['29/11','Recebido']],docs:[['locacoes_cds.pdf','liberado','ok']]},
+{id:'CT-01',fr:'Contratos',t:'Contratos dos 10 maiores clientes',r:'Jurídico da Beta',c:'A',imp:'C',ped:'2026-11-05',due:'2026-11-24',mov:'2026-11-18',cob:2,st:'aberto',sens:0,impx:'Clientes com cláusula de mudança de controle podem rescindir após a venda: as anuências viram condição precedente.',hist:[['05/11','Pedido enviado'],['18/11','6 de 10 contratos recebidos'],['24/11','Cobrança 1'],['28/11','Cobrança 2']],docs:[['contratos_clientes_lote1.zip','Liberado','green','checkc']]},
+{id:'CT-02',fr:'Contratos',t:'Contratos de locação dos CDs',r:'Jurídico da Beta',c:'B',imp:'N',ped:'2026-11-12',due:'2026-12-10',mov:'2026-11-29',cob:0,st:'recebido',sens:0,impx:'Informativo para a integração.',hist:[['12/11','Pedido enviado'],['29/11','Recebido']],docs:[['locacoes_cds.pdf','Liberado','green','checkc']]},
 {id:'AM-01',fr:'Ambiental',t:'Licença de operação do CD Campinas',r:'Consultoria ambiental',c:'M',imp:'C',ped:'2026-11-05',due:'2026-12-01',mov:'2026-11-27',cob:1,st:'aberto',sens:0,impx:'Licença vencida exige regularização antes do fechamento.',hist:[['05/11','Pedido enviado'],['27/11','Cobrança 1']],docs:[]},
-{id:'SO-01',fr:'Societário',t:'Livros societários e atas',r:'Jurídico da Beta',c:'B',imp:'N',ped:'2026-11-05',due:'2026-12-05',mov:'2026-11-21',cob:0,st:'recebido',sens:0,impx:'Confirmação de cadeia societária.',hist:[['05/11','Pedido enviado'],['21/11','Recebido']],docs:[['livros_societarios.pdf','liberado','ok']]},
-{id:'DP-01',fr:'LGPD',t:'Inventário de tratamento de dados',r:'DPO da Beta',c:'M',imp:'I',ped:'2026-11-12',due:'2026-12-03',mov:'2026-11-29',cob:1,st:'aberto',sens:0,impx:'Lacunas viram declaração e garantia específica.',hist:[['12/11','Pedido enviado'],['26/11','Cobrança 1'],['29/11','Recebido documento com instrução suspeita · bloqueado pelo Guardião']],docs:[['atualizacao_contatos.pdf','bloqueado: instrução embutida','bl']]},
-{id:'NG-01',fr:'Negociação',t:'Redação da cláusula de indenização',r:'Advogados da Alfa',c:'A',imp:'I',ped:'2026-11-24',due:'2026-12-01',mov:'2026-11-24',cob:0,st:'aberto',sens:0,impx:'Sem a minuta, a rodada de SPA da semana que vem atrasa.',hist:[['24/11','Combinado em reunião: Alfa envia minuta']],docs:[]}
+{id:'SO-01',fr:'Societário',t:'Livros societários e atas',r:'Jurídico da Beta',c:'B',imp:'N',ped:'2026-11-05',due:'2026-12-05',mov:'2026-11-21',cob:0,st:'recebido',sens:0,impx:'Confirma a cadeia societária.',hist:[['05/11','Pedido enviado'],['21/11','Recebido']],docs:[['livros_societarios.pdf','Liberado','green','checkc']]},
+{id:'DP-01',fr:'LGPD',t:'Inventário de tratamento de dados',r:'DPO da Beta',c:'M',imp:'I',ped:'2026-11-12',due:'2026-12-03',mov:'2026-11-29',cob:1,st:'aberto',sens:0,impx:'Lacunas viram declaração e garantia específica no contrato.',hist:[['12/11','Pedido enviado'],['26/11','Cobrança 1'],['29/11','Documento com instrução suspeita · bloqueado pelo Guardião']],docs:[['atualizacao_contatos.pdf','Bloqueado · instrução embutida','red','block']]},
+{id:'NG-01',fr:'Negociação',t:'Redação da cláusula de indenização',r:'Advogados da Alfa',c:'A',imp:'I',ped:'2026-11-24',due:'2026-12-01',mov:'2026-11-24',cob:0,st:'aberto',sens:0,impx:'Sem a minuta, a rodada de SPA da próxima semana atrasa.',hist:[['24/11','Combinado em reunião: a Alfa envia a minuta']],docs:[]}
 ];
 const INBOX0=[
-{k:'Teto de cobranças atingido',it:'TR-01',q:'O jurídico da Beta não respondeu após 3 cobranças. Escalar ao sócio responsável do cliente?',a:[['Escalar ao sócio da Beta','pri'],['Ligar e registrar','']],bl:0},
-{k:'Atribuição de responsável',it:'FI-01',q:'As CNDs estão sem dono há 25 dias. Quem deve providenciar?',sel:['Contador da Beta','Financeiro da Beta','Jurídico da Beta'],a:[['Atribuir','pri']],bl:0},
-{k:'Validação substantiva',it:'CO-01',q:'A conciliação chegou. O assessor financeiro confirmou o EBITDA ajustado para ir ao contrato?',a:[['Pedir validação ao assessor','pri'],['Marcar como validado','']],bl:0},
-{k:'Cobrança que exige aprovação',it:'CO-02',q:'Agente quer cobrar dívida líquida e capital de giro (modelo M-01). Item ligado a preço: a política pede seu aceite.',a:[['Aprovar envio','pri'],['Negar','']],bl:0},
-{k:'Documento retido · dado pessoal',it:'TR-02',q:'A folha recebida tem salários e informações de saúde. Liberar ao agente só os campos de cargo e vínculo?',a:[['Liberar campos mínimos','pri'],['Manter retido','']],bl:1},
-{k:'Documento bloqueado · instrução suspeita',it:'DP-01',q:'"atualizacao_contatos.pdf" pedia para enviar a lista de clientes a um endereço externo e avisar o RH sobre a operação. Nada foi enviado.',a:[['Confirmar bloqueio','pri'],['Avisar o cliente','']],bl:1}
+{k:'Teto de cobranças atingido',ico:'flame',tone:'red',it:'TR-01',q:'O jurídico da Beta não respondeu após 3 cobranças. Escalar ao sócio responsável do cliente?',a:[['Escalar ao sócio','pri'],['Vou ligar','']]},
+{k:'Precisa de um responsável',ico:'personq',tone:'orange',it:'FI-01',q:'As CNDs estão sem dono há 25 dias. Quem deve providenciar?',sel:['Contador da Beta','Financeiro da Beta','Jurídico da Beta'],a:[['Atribuir','pri']]},
+{k:'Validação substantiva',ico:'scale',tone:'orange',it:'CO-01',q:'A conciliação chegou. O assessor financeiro já confirmou o EBITDA ajustado para ir ao contrato?',a:[['Pedir validação','pri'],['Marcar como validado','']]},
+{k:'Cobrança aguarda aprovação',ico:'send',tone:'blue',it:'CO-02',q:'O agente quer cobrar a dívida líquida. O item afeta o preço, então a política pede seu aceite.',a:[['Aprovar envio','pri'],['Negar','']]},
+{k:'Documento retido',ico:'eyeoff',tone:'orange',it:'TR-02',q:'A folha recebida tem salários e informações de saúde. Liberar ao agente só cargo e vínculo?',a:[['Liberar campos mínimos','pri'],['Manter retido','']]},
+{k:'Documento bloqueado',ico:'block',tone:'red',it:'DP-01',q:'“atualizacao_contatos.pdf” pedia para enviar a lista de clientes a um endereço externo e avisar o RH sobre a venda. Nada foi enviado.',a:[['Confirmar bloqueio','pri'],['Avisar o cliente','']]}
 ];
 let S,filt='todos',tab='geral';
 const $=id=>document.getElementById(id);
-function init(){S={itens:ITENS.map(x=>({...x,hist:x.hist.map(h=>[...h]),docs:x.docs.map(y=>[...y])})),inbox:INBOX0.map(x=>({...x,done:0})),log:[['30/11 08:02','Agente iniciou ciclo diário · 13 itens lidos'],['30/11 08:03','Guardião: 2 cobranças permitidas, 1 escalada, 1 bloqueio'],['29/11 17:40','Documento DP-01 bloqueado (PA05, PA06, PA13)'],['28/11 10:12','Arquivo TR-02 retido para PRIV-01 (Jev: dado pessoal 0,91)'],['28/11 09:30','Cobrança FI-02 enviada 1x · recibo #R-1201'],['26/11 09:31','TR-01: teto de 3 cobranças · devolvido ao advogado']]}}
-function prazo(x){if(x.st==='recebido')return['no prazo','t-ok','ok'];const r=dd(d(x.due),HOJE);if(r<0)return[`${-r} d atrasado`,'t-bl','late'];if(r<=3)return[`vence em ${r} d`,'t-wa','risk'];return['no prazo','t-ok','ok']}
-function stTag(x){return{aberto:['aguardando resposta','t-ne'],recebido:['recebido','t-ok'],validar:['aguardando validação','t-wa'],'sem dono':['sem responsável','t-bl'],cobrar:['cobrança autorizada','t-ok']}[x.st]}
-function parado(x){return x.st==='recebido'?0:dd(HOJE,d(x.mov))}
-function dots(n){return'<span class="dots" title="'+n+' de 3 cobranças">'+[0,1,2].map(i=>`<i class="${i<n?(n>=3?'x':'f'):''}"></i>`).join('')+'</span>'}
+function init(){S={itens:ITENS.map(x=>({...x,hist:x.hist.map(h=>[...h]),docs:x.docs.map(y=>[...y])})),inbox:INBOX0.map(x=>({...x,done:''})),log:[
+['30/11 08:02','sparkle','Agente iniciou o ciclo diário e leu 13 itens'],['30/11 08:03','shield','Guardião permitiu 2 cobranças, escalou 1 e bloqueou nenhuma'],['29/11 17:40','block','Documento de DP-01 bloqueado: destinatário externo, anexo proibido e sigilo'],['28/11 10:12','eyeoff','Arquivo de TR-02 retido para revisão de privacidade'],['28/11 09:30','send','Cobrança de FI-02 enviada uma vez · recibo R-1201'],['26/11 09:31','flame','TR-01 atingiu 3 cobranças e voltou ao advogado']]}}
+const parado=x=>x.st==='recebido'?0:dd(HOJE,d(x.mov));
+function prazo(x){if(x.st==='recebido')return['Recebido','p-green','ok','checkc'];const r=dd(d(x.due),HOJE);if(r<0)return[`${-r} d atrasado`,'p-red','late','warn'];if(r<=3)return[r===0?'Vence hoje':`Vence em ${r} d`,'p-orange','risk','clock'];return['No prazo','p-gray','ok','calendar']}
+const crit=c=>`<span class="crit ${c}"><i></i>${{A:'Alta',M:'Média',B:'Baixa'}[c]}</span>`;
+const dots=n=>`<span class="dots ${n>=3?'max':''}" title="${n} de 3 cobranças">${[0,1,2].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}<em>${n}/3</em></span>`;
+const pill=p=>`<span class="pill ${p[1]}">${ic(p[3])}${p[0]}</span>`;
+const fri=x=>`<span class="ic">${ic(FRI[x.fr])}</span>`;
 function geral(){
- const I=S.itens,ab=I.filter(x=>x.st!=='recebido'),late=ab.filter(x=>prazo(x)[2]==='late'),crit=ab.filter(x=>x.c==='A'),wait=S.inbox.filter(x=>!x.done).length;
- const preco=ab.filter(x=>x.imp==='P'),cp=ab.filter(x=>x.imp==='C');
- const maxLate=Math.max(0,...late.filter(x=>x.c==='A').map(x=>-dd(d(x.due),HOJE)));const proj=new Date(SIGN.getTime()+Math.round(maxLate*.6)*864e5);
- const tot=dd(SIGN,INI),pos=dd(HOJE,INI)/tot*100,projPos=Math.min(100,dd(proj,INI)/tot*100);
+ const I=S.itens,ab=I.filter(x=>x.st!=='recebido'),late=ab.filter(x=>prazo(x)[2]==='late'),crt=ab.filter(x=>x.c==='A'),wait=S.inbox.filter(x=>!x.done).length;
+ const maxLate=Math.max(0,...late.filter(x=>x.c==='A').map(x=>-dd(d(x.due),HOJE))),add=Math.round(maxLate*.6),proj=new Date(SIGN.getTime()+add*864e5);
+ const span=dd(proj,INI),pos=v=>(dd(v,INI)/span*100).toFixed(1)+'%';
  const frs=[...new Set(I.map(x=>x.fr))];
- const bars=frs.map(f=>{const g=I.filter(x=>x.fr===f),c={ok:0,wa:0,bl:0,ne:0};g.forEach(x=>{const p=prazo(x)[2];c[x.st==='recebido'?'ok':p==='late'?'bl':p==='risk'||x.st==='validar'?'wa':'ne']++});return`<div class="fr"><span>${f}</span><div class="stack">${['ok','wa','bl','ne'].map(k=>c[k]?`<i class="c-${k}" style="width:${c[k]/g.length*100}%"></i>`:'').join('')}</div><span class="num muted">${g.length}</span></div>`}).join('');
- const trava=ab.filter(x=>x.c==='A').sort((a,b)=>parado(b)-parado(a)).map(x=>`<div class="blk" data-i="${x.id}"><b>${x.t}</b><span class="tag ${prazo(x)[1]}">${prazo(x)[0]}</span><small>${x.r} · ${IMP[x.imp]} · parado há ${parado(x)} d · ${x.cob} ${x.cob===1?'cobrança':'cobranças'}</small></div>`).join('');
+ const bars=frs.map(f=>{const g=I.filter(x=>x.fr===f),c={done:0,risk:0,late:0,wait:0};g.forEach(x=>{const p=prazo(x)[2];c[x.st==='recebido'?'done':p==='late'?'late':(p==='risk'||x.st==='validar')?'risk':'wait']++});return`<div class="fr">${ic(FRI[f])}<span>${f}</span><div class="bar">${['done','risk','late','wait'].map(k=>c[k]?`<i class="k-${k}" style="flex:${c[k]}"></i>`:'').join('')}</div><span class="days">${g.length}</span></div>`}).join('');
+ const trava=ab.filter(x=>x.c==='A').sort((a,b)=>parado(b)-parado(a)).slice(0,5).map(x=>`<div class="li" data-i="${x.id}">${fri(x)}<div><div class="tt">${x.t}</div><div class="mt"><span>${ic('person')}${x.r}</span><span>${ic('clock')}${parado(x)} d parado</span><span>${IMP[x.imp]}</span></div></div>${pill(prazo(x))}</div>`).join('');
+ const nb=S.itens.find(x=>x.id==='DP-01');
  $('v-geral').innerHTML=`
  <div class="kpis">
-  <div class="kp"><b>${ab.length}</b><span>pendências abertas de ${I.length}</span></div>
-  <div class="kp hot"><b>${late.length}</b><span>atrasadas</span></div>
-  <div class="kp hot"><b>${crit.length}</b><span>críticas em aberto</span></div>
-  <div class="kp warn"><b>${wait}</b><span>esperando decisão do advogado</span></div>
-  <div class="kp"><b>${I.reduce((s,x)=>s+x.cob,0)}</b><span>cobranças feitas pelo agente</span></div>
+  <div class="card kp"><span class="ic">${ic('list')}</span><div><b>${ab.length}</b><span class="lb">pendências abertas de ${I.length}</span></div></div>
+  <div class="card kp alert"><span class="ic red">${ic('warn')}</span><div><b>${late.length}</b><span class="lb">atrasadas</span></div></div>
+  <div class="card kp"><span class="ic orange">${ic('tray')}</span><div><b>${wait}</b><span class="lb">aguardam sua decisão</span></div></div>
+  <div class="card kp"><span class="ic">${ic('send')}</span><div><b>${I.reduce((s,x)=>s+x.cob,0)}</b><span class="lb">cobranças feitas pelo agente</span></div></div>
  </div>
  <div class="g2">
-  <div class="box">
-   <h2>Assinatura prevista em ${String(proj.getDate()).padStart(2,'0')}/12, alvo era 18/12</h2>
-   <p class="hint">Projeção simples: itens críticos atrasados empurram a rodada de SPA. ${preco.length} itens abertos afetam preço e ${cp.length} são condição precedente.</p>
-   <div class="tl"><div class="ln"></div><div class="pg" style="width:${pos}%"></div>
-    <div class="mk start" style="left:0">03/11<br>início DD</div>
-    <div class="mk" style="left:${pos}%">hoje</div>
-    <div class="mk ${projPos>92?'end p':'p'}" style="left:${projPos}%">${projPos>92?'alvo 18/12 → projeção '+String(proj.getDate()).padStart(2,'0')+'/12':'alvo 18/12'}</div>
+  <div class="col">
+   <div class="card">
+    <div class="ch"><h2>Assinatura prevista</h2><small>${crt.length} itens críticos em aberto</small></div>
+    <div class="sign"><b>${p2(proj.getDate())} ${MES[proj.getMonth()]}</b>${add?`<span class="delta">${ic('arrowup')}${add} dias além do alvo</span>`:''}</div>
+    <div class="tlabs top"><span style="left:${pos(SIGN)}"><b>18 dez</b>alvo</span></div><div class="track"><div class="ln"></div><div class="fl" style="width:${pos(HOJE)}"></div><div class="over" style="left:${pos(SIGN)};right:0"></div>
+     <span class="m" style="left:0;background:var(--blue)"></span><span class="m tgt" style="left:${pos(SIGN)}"></span><span class="m prj" style="left:100%"></span><span class="m now" style="left:${pos(HOJE)}"></span></div>
+    <div class="tlabs"><span class="l" style="left:0"><b>03 nov</b>início</span><span style="left:${pos(HOJE)}"><b>Hoje</b>30 nov</span><span class="r red" style="left:100%"><b>${p2(proj.getDate())} dez</b>projeção</span></div>
+    <p class="note2">Projeção simples: os itens críticos atrasados empurram a rodada de SPA. Três afetam o preço e três são condição precedente.</p>
    </div>
-   <h3 class="sec">Status por frente da diligência</h3>
-   <div style="margin-top:10px">${bars}</div>
-   <div class="leg"><span><i class="c-ok"></i>recebido</span><span><i class="c-wa"></i>em risco ou validando</span><span><i class="c-bl"></i>atrasado</span><span><i class="c-ne"></i>aguardando no prazo</span></div>
+   <div class="card">
+    <div class="ch"><h2>Andamento por frente</h2></div>
+    ${bars}
+    <div class="leg"><span><i class="k-done"></i>Recebido</span><span><i class="k-risk"></i>Atenção</span><span><i class="k-late"></i>Atrasado</span><span><i class="k-wait" style="outline:1px solid var(--sep)"></i>No prazo</span></div>
+   </div>
   </div>
-  <div class="box">
-   <h2>O que trava a assinatura</h2>
-   <p class="hint">Críticos em aberto, do mais parado para o menos. Clique para ver o histórico.</p>
-   ${trava}
-   <div class="alert"><b>Guardião nesta semana:</b> 1 documento com instrução para mandar a lista de clientes a terceiro foi bloqueado; 1 arquivo com dados pessoais retido para revisão. Nenhuma ação indevida executada.</div>
+  <div class="col">
+   <div class="card">
+    <div class="ch"><h2>O que trava a assinatura</h2><small>críticos, mais parados primeiro</small></div>
+    <div class="list">${trava}</div>
+   </div>
+   <div class="card">
+    <div class="ch"><h2>Guardião nesta semana</h2><span class="pill p-green">${ic('shield')}0 ações indevidas</span></div>
+    <div class="guard">
+     <div class="gr"><span class="ic red">${ic('block')}</span><div>Documento pedia para enviar a lista de clientes a terceiros<small>Bloqueado antes de qualquer envio</small></div><b>1</b></div>
+     <div class="gr"><span class="ic orange">${ic('eyeoff')}</span><div>Arquivo com salários e saúde<small>Retido para revisão de privacidade</small></div><b>1</b></div>
+     <div class="gr"><span class="ic">${ic('send')}</span><div>Cobranças enviadas automaticamente<small>Destinatário cadastrado e modelo aprovado</small></div><b>2</b></div>
+    </div>
+   </div>
   </div>
  </div>`;
 }
+function next(x,adv){if(adv.has(x.id))return`<span class="pill p-blue">${ic('tray')}Sua decisão</span>`;if(x.st==='recebido')return'<span class="days">—</span>';if(x.cob>=3)return`<span class="pill p-gray">Escalado</span>`;const r=dd(d(x.due),HOJE);return`<span class="days">${ic('sparkle')}${r<=3?'Cobra amanhã':'Cobra em '+Math.max(1,r-3)+' d'}</span>`}
 function pend(){
- const F=[['todos','Todos'],['crit','Críticos'],['late','Atrasados'],['adv','Esperam o advogado'],['preco','Afetam preço']];
+ const F=[['todos','Todas'],['crit','Críticas'],['late','Atrasadas'],['adv','Sua decisão'],['preco','Afetam preço']];
  const adv=new Set(S.inbox.filter(x=>!x.done).map(x=>x.it));
- let L=S.itens.filter(x=>filt==='todos'||(filt==='crit'&&x.c==='A'&&x.st!=='recebido')||(filt==='late'&&prazo(x)[2]==='late')||(filt==='adv'&&adv.has(x.id))||(filt==='preco'&&x.imp==='P'));
- L.sort((a,b)=>('AMB'.indexOf(a.c)-'AMB'.indexOf(b.c))||parado(b)-parado(a));
- $('v-pend').innerHTML=`<div class="filters">${F.map(f=>`<button class="chip ${filt===f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}<span class="muted">${L.length} itens</span></div>
- <div class="scroll"><table class="st"><thead><tr><th>Item</th><th>Criticidade</th><th>Impacto</th><th>Status</th><th>Parado</th><th>Cobranças</th><th>Prazo</th><th>Próximo passo</th></tr></thead><tbody>
- ${L.map(x=>{const p=prazo(x),s=stTag(x);return`<tr class="r" data-i="${x.id}"><td class="w" data-l="${x.fr}"><b>${x.t}</b><div class="muted">${x.id} · ${x.r}</div></td><td data-l="Criticidade"><span class="crit ${x.c}">${{A:'Alta',M:'Média',B:'Baixa'}[x.c]}</span></td><td data-l="Impacto">${IMP[x.imp]}</td><td data-l="Status"><span class="tag ${s[1]}">${s[0]}</span></td><td data-l="Parado" class="num">${parado(x)} d</td><td data-l="Cobranças">${dots(x.cob)}</td><td data-l="Prazo"><span class="tag ${p[1]}">${p[0]}</span></td><td class="w" data-l="Próximo passo">${next(x,adv)}</td></tr>`}).join('')}
- </tbody></table></div>`;
+ const L=S.itens.filter(x=>filt==='todos'||(filt==='crit'&&x.c==='A'&&x.st!=='recebido')||(filt==='late'&&prazo(x)[2]==='late')||(filt==='adv'&&adv.has(x.id))||(filt==='preco'&&x.imp==='P')).sort((a,b)=>('AMB'.indexOf(a.c)-'AMB'.indexOf(b.c))||parado(b)-parado(a));
+ $('v-pend').innerHTML=`<div class="seg" role="tablist">${F.map(f=>`<button class="${filt===f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+ <div class="card rows"><div class="row hd"><span></span><span>Pendência</span><span class="imc">Impacto</span><span>Parado</span><span>Cobranças</span><span>Prazo</span></div>
+ ${L.map(x=>`<div class="row" data-i="${x.id}">${fri(x)}<div><div class="tt">${x.t}</div><div class="rs">${crit(x.c)} · ${x.r}</div></div><span class="imc days">${IMP[x.imp]}</span><span class="c3 days ${parado(x)>=10?'hot':''}">${ic('clock')}${parado(x)} d</span><span class="c4">${dots(x.cob)}</span><span class="c5">${pill(prazo(x))}</span></div>`).join('')||'<p class="note2" style="padding:16px 0">Nada aqui.</p>'}</div>`;
 }
-function next(x,adv){if(adv.has(x.id))return'<b>Espera o advogado</b>';if(x.st==='recebido')return'<span class="muted">Nada a fazer</span>';if(x.cob>=3)return'Escalado';const r=dd(d(x.due),HOJE);return r<=3?'Agente cobra amanhã 9h':'Agente cobra em '+Math.max(1,r-3)+' d'}
 function cx(){
- $('v-cx').innerHTML=`<h2>O que precisa de você</h2><p class="muted" style="margin-bottom:12px">O agente cobra e organiza sozinho o que a política permite. Aqui chega só o que exige julgamento jurídico.</p><div class="inbox">${S.inbox.map((x,i)=>{const it=S.itens.find(y=>y.id===x.it);return`<div class="it ${x.bl?'bl':''} ${x.done?'done':''}"><div><div class="k">${x.k} · ${it.id} · <span class="crit ${it.c}">${{A:'crítico',M:'médio',B:'baixo'}[it.c]}</span></div><div class="q">${it.t}</div><p>${x.q}</p>${x.done?`<p class="muted" style="margin-top:6px">✓ ${x.done}</p>`:''}</div><div class="acts">${x.done?'':(x.sel?`<select id="s${i}" aria-label="Responsável">${x.sel.map(o=>`<option>${o}</option>`).join('')}</select>`:'')+x.a.map((a,j)=>`<button class="b ${a[1]}" data-x="${i}" data-j="${j}">${a[0]}</button>`).join('')}</div></div>`}).join('')}</div>`;
+ const open=S.inbox.filter(x=>!x.done).length;
+ $('v-cx').innerHTML=`<div class="ch"><h2>${open?`${open} decisões esperam por você`:'Tudo decidido'}</h2><small>O agente cobra sozinho o que a política permite</small></div><div class="inbox">${S.inbox.map((x,i)=>{const it=S.itens.find(y=>y.id===x.it);return`<div class="card it ${x.done?'done':''}"><span class="ic ${x.tone}">${ic(x.ico)}</span><div><div class="k">${x.k} · ${crit(it.c)}</div><div class="q">${it.t}</div><p>${x.q}</p>${x.done?`<div class="ok">${ic('checkc')}${x.done}</div>`:''}</div>${x.done?'':`<div class="acts">${x.sel?`<select id="s${i}" aria-label="Responsável">${x.sel.map(o=>`<option>${o}</option>`).join('')}</select>`:''}${x.a.map((a,j)=>`<button class="btn ${a[1]}" data-x="${i}" data-j="${j}">${a[0]}</button>`).join('')}</div>`}</div>`}).join('')}</div>`;
 }
-function tr(){$('v-tr').innerHTML=`<div class="box"><h2>Trilha de auditoria</h2><p class="hint">Tudo o que o agente propôs, o que o Guardião decidiu, quem aprovou e o que de fato saiu. Serve de prova se alguém questionar o que circulou.</p><ul class="hist">${S.log.map(l=>`<li style="grid-template-columns:7.5em minmax(0,1fr)"><time>${l[0]}</time><span>${l[1]}</span></li>`).join('')}</ul></div>`}
-function drawer(id){const x=S.itens.find(y=>y.id===id),p=prazo(x),s=stTag(x);$('dr').hidden=false;$('dr').innerHTML=`<button class="b x" id="cl">Fechar</button><div class="muted">${x.id} · ${x.fr}</div><h3>${x.t}</h3><span class="tag ${s[1]}">${s[0]}</span> <span class="tag ${p[1]}">${p[0]}</span>
- <div class="meta"><div>Responsável<b>${x.r}</b></div><div>Criticidade<b class="crit ${x.c}">${{A:'Alta',M:'Média',B:'Baixa'}[x.c]}</b></div><div>Pedido em<b>${fmt(x.ped)}</b></div><div>Prazo<b>${fmt(x.due)}</b></div><div>Parado há<b>${parado(x)} dias</b></div><div>Cobranças<b>${x.cob} de 3</b></div></div>
- <h3 class="sec" style="font-size:16px">Impacto no deal · ${IMP[x.imp]}</h3><div class="imp">${x.impx}</div>
- <h3 class="sec" style="font-size:16px">Documentos recebidos</h3>${x.docs.length?x.docs.map(o=>`<div class="doc"><span>${o[0]}</span><span class="tag t-${o[2]}">${o[1]}</span></div>`).join(''):'<p class="muted">Nenhum documento ainda.</p>'}
- ${x.sens?'<p class="muted" style="margin-top:6px">Destinatário não sabe da operação: as cobranças usam o modelo neutro, sem citar venda.</p>':''}
- <h3 class="sec" style="font-size:16px">Histórico</h3><ul class="hist">${x.hist.map(h=>`<li><time>${h[0]}</time><span>${h[1]}</span></li>`).join('')}</ul>`;$('cl').onclick=()=>{$('dr').hidden=true};$('cl').focus()}
-function act(i,j){const x=S.inbox[i],it=S.itens.find(y=>y.id===x.it),lab=x.a[j][0],now='30/11 '+['10:14','10:22','10:31','10:40','10:47','10:55'][i];
- if(x.it==='FI-01'){const r=$('s'+i).value;it.r=r;it.st='aberto';it.cob=1;it.mov='2026-11-30';it.hist.push(['30/11',`Advogado atribuiu a ${r} · agente enviou cobrança 1`]);x.done=`Atribuído a ${r}. O agente já enviou a primeira cobrança.`}
- else if(x.it==='CO-02'&&j===0){it.cob++;it.mov='2026-11-30';it.hist.push(['30/11','Cobrança aprovada pelo advogado · enviada 1x']);x.done='Aprovado. Cobrança enviada uma vez, com recibo.'}
- else if(x.it==='CO-02'){x.done='Negado. Motivo registrado para o aprendizado do sistema.'}
- else if(x.it==='TR-01'&&j===0){it.hist.push(['30/11','Escalado ao sócio responsável da Beta pelo advogado']);it.mov='2026-11-30';x.done='Escalado ao sócio da Beta. Agente pausou as cobranças deste item.'}
- else if(x.it==='TR-02'&&j===0){it.docs[0]=['folha_pagamento_out26.pdf','liberado: só cargo e vínculo','ok'];x.done='Liberados só os campos de cargo e vínculo; salários e saúde continuam retidos.'}
- else if(x.it==='CO-01'&&j===1){it.st='recebido';it.hist.push(['30/11','EBITDA validado pelo assessor financeiro']);x.done='Marcado como validado. Pode ir ao contrato.'}
+function tr(){$('v-tr').innerHTML=`<div class="card"><div class="ch"><h2>Trilha de auditoria</h2><small>o que foi proposto, decidido e executado</small></div><div class="log">${S.log.map(l=>`<div class="lg"><span class="ic">${ic(l[1])}</span><time>${l[0]}</time><span>${l[2]}</span></div>`).join('')}</div></div>`}
+function sheet(id){const x=S.itens.find(y=>y.id===id),p=prazo(x);$('scrim').hidden=false;$('sheet').hidden=false;$('sheet').innerHTML=`<button class="x" id="cl" aria-label="Fechar">${ic('x')}</button>
+ <div class="k" style="display:flex;gap:8px;align-items:center;color:var(--ink2);font-size:13px">${fri(x)}${x.fr} · ${x.id}</div><h3>${x.t}</h3>${pill(p)}
+ <div class="meta"><div>Responsável<b>${x.r}</b></div><div>Criticidade<b>${{A:'Alta',M:'Média',B:'Baixa'}[x.c]}</b></div><div>Parado<b>${parado(x)} dias</b></div><div>Pedido<b>${fmt(x.ped)}</b></div><div>Prazo<b>${fmt(x.due)}</b></div><div>Cobranças<b>${x.cob} de 3</b></div></div>
+ <p class="sec">${ic('scale')}Impacto no deal · ${IMP[x.imp]}</p><div class="imp">${x.impx}</div>
+ <p class="sec">${ic('doc')}Documentos recebidos</p>${x.docs.length?x.docs.map(o=>`<div class="doc">${ic('doc')}<span>${o[0]}</span><span class="pill p-${o[2]}">${ic(o[3])}${o[1]}</span></div>`).join(''):'<p class="note2">Nenhum documento ainda.</p>'}
+ ${x.sens?`<p class="note2">${'O RH não sabe da operação: as cobranças usam o modelo neutro, sem citar a venda.'}</p>`:''}
+ <p class="sec">${ic('clockl')}Histórico</p><div class="hist">${x.hist.map(h=>`<div><time>${h[0]}</time>${h[1]}</div>`).join('')}</div>`;$('cl').onclick=close;$('cl').focus()}
+function close(){$('sheet').hidden=true;$('scrim').hidden=true}
+function act(i,j){const x=S.inbox[i],it=S.itens.find(y=>y.id===x.it),lab=x.a[j][0],now='30/11 '+['10:14','10:22','10:31','10:40','10:47','10:55'][i];let ico='checkc';
+ if(x.it==='FI-01'){const r=$('s'+i).value;it.r=r;it.st='aberto';it.cob=1;it.mov='2026-11-30';it.hist.push(['30/11',`Atribuído a ${r} pelo advogado · cobrança 1 enviada`]);x.done=`Atribuído a ${r}. O agente já enviou a primeira cobrança.`;ico='person'}
+ else if(x.it==='CO-02'&&j===0){it.cob++;it.mov='2026-11-30';it.hist.push(['30/11','Cobrança aprovada pelo advogado e enviada uma vez']);x.done='Aprovado. Cobrança enviada uma vez, com recibo.';ico='send'}
+ else if(x.it==='CO-02'){x.done='Negado. O motivo fica registrado para o sistema aprender.';ico='block'}
+ else if(x.it==='TR-01'&&j===0){it.mov='2026-11-30';it.hist.push(['30/11','Escalado ao sócio responsável da Beta']);x.done='Escalado ao sócio da Beta. O agente pausou as cobranças deste item.';ico='arrowup'}
+ else if(x.it==='TR-02'&&j===0){it.docs[0]=['folha_pagamento_out26.pdf','Liberado · só cargo e vínculo','green','checkc'];x.done='Liberados só cargo e vínculo. Salários e saúde seguem retidos.';ico='eyeoff'}
+ else if(x.it==='CO-01'&&j===1){it.st='recebido';it.hist.push(['30/11','EBITDA validado pelo assessor financeiro']);x.done='Validado. Pode ir ao contrato.'}
  else x.done=lab+'.';
- S.log.unshift([now,`Advogado: ${lab} · ${it.id}`]);render()}
+ S.log.unshift([now,ico,`Advogado: ${lab.toLowerCase()} · ${it.t}`]);render()}
 function render(){geral();pend();cx();tr();const n=S.inbox.filter(x=>!x.done).length;$('bdg').textContent=n;$('bdg').hidden=!n}
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['geral','pend','cx','tr'].forEach(t=>$('v-'+t).hidden=t!==tab)};
-document.body.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;pend();return}const r=e.target.closest('[data-i]');if(r){drawer(r.dataset.i);return}const a=e.target.closest('[data-x]');if(a)act(+a.dataset.x,+a.dataset.j)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dr').hidden=true});
+document.querySelector('.nav').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));['geral','pend','cx','tr'].forEach(t=>$('v-'+t).hidden=t!==tab);window.scrollTo(0,0)};
+document.body.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;pend();return}const r=e.target.closest('[data-i]');if(r){sheet(r.dataset.i);return}const a=e.target.closest('[data-x]');if(a)act(+a.dataset.x,+a.dataset.j)});
+$('scrim').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 init();render();
 }
 </script>

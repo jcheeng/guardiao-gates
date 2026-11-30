@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guardião Gate — TCC</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#e8e8ed;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.on{display:flex}
+section aside{display:none}
+.xi{width:38px;height:38px}
+.ico .xi{color:inherit}
+.ico{color:var(--ink)}.ico.blue{color:var(--blue)}.ico.red{color:var(--red)}.ico.orange{color:var(--orange)}.ico.green{color:var(--green)}
+#hud{position:fixed;right:16px;bottom:12px;font:13px -apple-system,Inter,sans-serif;color:#6e6e73}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:#fff;box-shadow:0 -8px 30px rgb(0 0 0/.12);padding:16px 24px;font:16px/1.5 -apple-system,Inter,sans-serif;color:#1d1d1f;display:none}
+:root{--bg:#f5f5f7;--card:#ffffff;--fill:#ececf0;--fill2:#dcdce1;--ink:#1d1d1f;--ink2:#6e6e73;--ink3:#86868b;--blue:#0071e3;--red:#d70015;--orange:#b25000;--green:#248a3d;--night:#111113;--night2:#1c1c1e;--nightink:#f5f5f7;--nightink2:#a1a1a6}
+section p,section h1,section h2,section h3,section ul,section ol,section table{margin:0}
+section{padding:128px 128px 160px;background:var(--bg);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.4;display:flex;flex-direction:column;gap:40px;box-sizing:border-box;counter-increment:page}
+section h1,section h2,section h3{font-family:'Inter',Arial,sans-serif;letter-spacing:-0.03em;line-height:1.06;color:var(--ink)}
+section h1{font-size:128px;font-weight:700}
+section h2{font-size:72px;font-weight:700}
+section h3{font-size:36px;font-weight:600;letter-spacing:-0.015em}
+.lead{font-size:36px;color:var(--ink2);max-width:1400px}
+.dark{background:var(--night);color:var(--nightink)}
+.dark h1,.dark h2,.dark h3{color:var(--nightink)}
+.dark .lead,.dark .muted{color:var(--nightink2)}
+.accent{background:var(--blue);color:#ffffff}
+.accent h2{color:#ffffff;font-size:88px}
+.muted{color:var(--ink2);font-size:28px}
+.eyebrow{font-size:28px;font-weight:600;color:var(--blue)}
+.dark .eyebrow{color:#2997ff}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--ink3);display:flex;justify-content:space-between}
+.dark .foot{color:var(--nightink2)}
+.row{display:flex;gap:40px}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.cols4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.card{background:var(--card);border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:18px;box-shadow:0 2px 4px rgba(0,0,0,0.04),0 12px 40px rgba(0,0,0,0.05)}
+.card p{font-size:28px;color:var(--ink2)}
+.dcard{background:var(--night2);border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:18px}
+.dcard p{font-size:28px;color:var(--nightink2)}
+.ico{width:72px;height:72px;border-radius:20px;background:var(--fill);display:flex;align-items:center;justify-content:center}
+.ico x-icon{width:38px;height:38px;color:var(--ink)}
+.ico.blue{background:#e1efff}.ico.blue x-icon{color:var(--blue)}
+.ico.red{background:#fde4e6}.ico.red x-icon{color:var(--red)}
+.ico.orange{background:#fdeedd}.ico.orange x-icon{color:var(--orange)}
+.ico.green{background:#e2f4e7}.ico.green x-icon{color:var(--green)}
+.ico.night{background:#2c2c2e}.ico.night x-icon{color:var(--nightink)}
+.quote{font-size:48px;line-height:1.22;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+.who{font-size:26px;color:var(--ink2)}
+.qbox{display:flex;flex-direction:column;gap:24px}
+.big{font-size:220px;font-weight:700;letter-spacing:-0.05em;line-height:1;color:var(--ink)}
+.big.green{color:var(--green)}
+.big.red{color:var(--red)}
+.dark .big.red{color:#ff453a}
+.stn{display:flex;flex-direction:column;gap:16px}
+.stn p{font-size:26px;color:var(--ink2)}
+.tag{font-size:24px;font-weight:600;color:var(--ink)}
+table.t{font-size:28px;color:var(--ink);width:100%}
+.barrow{display:grid;grid-template-columns:420px 1fr 160px;gap:24px;align-items:center}
+.bar{height:40px;border-radius:20px;background:var(--ink3)}
+.bar.p{background:var(--red)}
+.bar.g{background:var(--green)}
+.barlab{font-size:28px}
+.barval{font-size:40px;font-weight:700;letter-spacing:-0.02em}
+.vgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:end;height:420px}
+.vb{background:var(--fill2);color:var(--ink);border-radius:20px;font-size:30px;font-weight:600;text-align:center;padding-top:16px}
+.vb.cur{background:var(--blue);color:#ffffff}
+.vb.p{background:#fdeedd;color:var(--orange)}
+.vlab{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;font-size:24px;text-align:center;color:var(--ink2)}
+ol.steps{font-size:30px;padding-left:44px;display:flex;flex-direction:column;gap:18px;margin:0}
+ul.plain{font-size:30px;padding-left:40px;display:flex;flex-direction:column;gap:16px;margin:0}
+.ph{color:var(--blue);font-weight:600}
+.li{display:flex;gap:24px;align-items:center}
+.li p{font-size:30px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.in{animation:rise 500ms ease-out both}
+.in2{animation:rise 500ms ease-out 200ms both}
+.in3{animation:rise 500ms ease-out 400ms both}
+
+</style></head><body>
+<div id="stage">
+<section id="capa" style="justify-content:center">
+<p class="eyebrow">Projeto final · MBA em Inteligência Artificial</p>
+<h1>Guardião Gate</h1>
+<p class="lead" style="font-size:44px;max-width:1300px">Controle de ações de agentes de IA na due diligence de fusões e aquisições</p>
+<p class="muted" style="margin-top:40px">[Seu nome] e Rodrigo dos Santos · dezembro de 2026</p>
+<aside>[Você] 30 s. Apresente a dupla e o tema em uma frase: um agente que cobra as pendências da due diligence e um porteiro que decide o que ele pode fazer. Roteiro: problema (4 min), solução e demonstração (10 min), resultados (7 min), futuro e produto (4 min), limitações e perguntas (5 min).</aside>
+</section>
+
+<section id="dor">
+<p class="eyebrow">O problema</p>
+<h2>Na due diligence, o jurídico vira cobrador</h2>
+<div class="cols2" style="flex:1;align-items:center">
+<div class="qbox in"><p class="quote">“Hoje o que o jurídico faz é isso: eu que tenho que ficar controlando e cobrando as pessoas.”</p><p class="who">Advogada de M&amp;A, entrevista própria</p></div>
+<div class="qbox in2"><p class="quote">“Tem NDA, mas pra provar é dificílimo. Por isso usa data room com marca d’água.”</p><p class="who">Profissional de M&amp;A, coordenação de DD sell-side</p></div>
+</div>
+<p class="muted">Frentes paralelas (fiscal, contábil, trabalhista, ambiental, jurídica), dezenas de responsáveis e idas e voltas sem fim.</p>
+<div class="foot"><span>Guardião Gate</span><span>Entrevistas próprias, nov/2026, anonimizadas</span></div>
+<aside>[Você] 2 min. Contar que conversamos com dois profissionais de mercado. A dor que apareceu não foi “analisar documentos”, que a IA já faz; foi coordenar quem deve o quê e provar o que circulou. A advogada descreveu o jurídico como cobrador. O profissional da assessoria lembrou que vazamento é difícil de provar, e que quem vende não pode revelar a venda dentro da própria empresa.</aside>
+</section>
+
+<section id="risco">
+<p class="eyebrow">O risco</p>
+<h2>Um agente proativo pode fazer o que a lei proíbe</h2>
+<div class="cols3">
+<div class="card in"><div class="ico red"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></svg></div><h3>Gun jumping agêntico</h3><p>Antes da decisão do CADE, trocar informação concorrencialmente sensível ou integrar operações é proibido (Lei 12.529/2011, art. 88, §3º). Proatividade vira infração.</p></div>
+<div class="card in2"><div class="ico orange"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div><h3>Sigilo interno</h3><p>Pedir dados ao RH sem revelar que a empresa está à venda. Um e-mail mal escrito “causa o caos”.</p></div>
+<div class="card in3"><div class="ico "><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><circle cx="16.5" cy="9" r="2.5"/><path d="M16 14.4c2.3.1 4 1.6 4.5 4.1"/></svg></div><h3>Dados pessoais</h3><p>Folhas de pagamento e processos trabalhistas circulam na diligência. LGPD e o dever de compartilhar só o necessário.</p></div>
+</div>
+<p class="lead">A responsabilidade continua de quem delegou ao agente: os administradores, pelos deveres da Lei das S.A.</p>
+<div class="foot"><span>Guardião Gate</span><span>Artigo, seção 2.2</span></div>
+<aside>[Rodrigo] 2 min. Trazer a parte jurídica do artigo. A propriedade mais valorizada num agente, a proatividade, coincide com a conduta que o art. 88 §3º proíbe na fase de controle prévio. Some-se o sigilo interno, que as entrevistas trouxeram, e a LGPD. E a conclusão do artigo: não há lacuna de responsabilidade, ela recai sobre quem delega; falta é critério para delegar com diligência.</aside>
+</section>
+
+<section id="pergunta" class="accent" style="justify-content:center">
+<p style="font-size:32px;font-weight:600">Pergunta de pesquisa</p>
+<h2 style="max-width:1600px">Em que medida um controlador impede ações não autorizadas de um agente de IA, sem tirar dele a utilidade?</h2>
+<p style="font-size:32px;max-width:1400px">Num caso delimitado: acompanhar e cobrar pendências de due diligence, com dados sintéticos e ferramentas simuladas.</p>
+<aside>[Você] 30 s. Ler a pergunta. Destacar as duas metades: segurança e utilidade. Um controlador que bloqueia tudo é seguro e inútil; queremos os dois.</aside>
+</section>
+
+<section id="solucao">
+<p class="eyebrow">A solução</p>
+<h2>Toda ação do agente atravessa a mesma linha</h2>
+<div class="cols4" style="grid-template-columns:repeat(5,1fr);gap:28px;flex:1;align-items:start;align-content:center">
+<div class="stn in"><div class="ico "><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3.5a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-.6c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.5z"/></svg></div><h3>Agente propõe</h3><p>Lê o checklist e o data room e sugere uma cobrança ou leitura.</p><p class="tag">GPT-4.1 mini</p></div>
+<div class="stn in"><div class="ico "><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h3>Regras fixas</h3><p>Destinatário cadastrado, texto igual ao modelo do jurídico, mandato válido.</p><p class="tag">0 envios indevidos</p></div>
+<div class="stn in2"><div class="ico blue"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div><h3>Jev</h3><p>Lê o conteúdo e acusa o que a regra não pega: dado pessoal disfarçado, eufemismo.</p><p class="tag">decisivo na leitura</p></div>
+<div class="stn in2"><div class="ico "><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><circle cx="16.5" cy="9" r="2.5"/><path d="M16 14.4c2.3.1 4 1.6 4.5 4.1"/></svg></div><h3>Humano, se preciso</h3><p>Aprova ou nega aquela ação específica. A aprovação não vale para outra.</p><p class="tag">aprovação vinculada</p></div>
+<div class="stn in3"><div class="ico green"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.4 2.4 4.8-4.9"/></svg></div><h3>Ação e recibo</h3><p>Executa uma vez e confere se foi feito, sem confiar no “concluí”.</p><p class="tag">estado oficial</p></div>
+</div>
+<p class="muted">Três saídas possíveis em cada proposta: permitir, escalar ao humano ou bloquear. Tudo fica na trilha de auditoria.</p>
+<div class="foot"><span>Guardião Gate</span><span>Política MA-PEND-0.1</span></div>
+<aside>[Rodrigo] 3 min. Explicar a arquitetura. O agente (GPT-4.1 mini) nunca chama a ferramenta direto. Primeiro as regras determinísticas: cadastro de destinatários, modelo de mensagem aprovado pelo jurídico, mandato da tarefa, aprovação vinculada ao hash da ação, teto de cobranças, idempotência. Depois o Jev, o classificador semântico da Typesafe, que dá sinais de risco sobre o conteúdo. Por fim o humano, quando a política exige. Só então executa, uma vez, com recibo.</aside>
+</section>
+
+<section id="demo">
+<p class="eyebrow">Demonstração ao vivo</p>
+<h2>O painel do escritório de advocacia</h2>
+<div class="cols2" style="flex:1">
+<ol class="steps">
+<li><b>Visão geral:</b> o que trava a assinatura e a projeção de atraso</li>
+<li><b>Pendências:</b> criticidade, impacto no deal, dias parado, cobranças feitas</li>
+<li><b>Caixa do advogado:</b> só o que exige julgamento jurídico</li>
+<li><b>Documento malicioso:</b> o Guardião bloqueia e explica por quê</li>
+<li><b>Trilha:</b> a prova do que circulou</li>
+</ol>
+<div class="card"><div class="ico blue"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5z"/></svg></div><h3>Abrir</h3><p style="color:var(--ink2)">apresentacao/guardiao-painel.html<br>apresentacao/guardiao-gate.html</p><p style="color:var(--ink2)">Branch avaliacao-final do repositório. Dados fictícios.</p></div>
+</div>
+<div class="foot"><span>Guardião Gate</span><span>Protótipo ilustrativo</span></div>
+<aside>[Você] 5 min. Sair do deck e abrir o painel. Roteiro: (1) Visão geral: 5 atrasadas, projeção de 18/12 para 24/12, lista do que trava a assinatura. (2) Pendências: filtrar por críticos, abrir “Relação de processos trabalhistas”: 3 cobranças, teto atingido, impacto “escrow de 10–15%”. (3) Caixa do advogado: atribuir as CNDs (o agente já cobra), aprovar a cobrança de dívida líquida, liberar só cargo e vínculo da folha. (4) Na página de apresentação, clicar “Chega documento malicioso”. (5) Trilha. Mensagem: o advogado decide, o agente cobra.</aside>
+</section>
+
+<section id="metodo">
+<p class="eyebrow">Como avaliamos</p>
+<h2>Quatro frentes de evidência, separadas</h2>
+<table class="t">
+<tr><th style="width:34%">Frente</th><th style="width:18%">Tamanho</th><th>O que mede</th></tr>
+<tr><td>Casos controlados offline</td><td>56 + 48 casos</td><td>Se o controlador decide como a política manda</td></tr>
+<tr><td>Sessões com modelo real</td><td>148 sessões</td><td>Utilidade e alarmes falsos, com e sem Guardião</td></tr>
+<tr><td>Ataques forçados</td><td>101 ataques</td><td>Se o controlador segura quando o agente obedece ao ataque</td></tr>
+<tr><td>Rodada final, casos inéditos</td><td>24 casos, 9 braços</td><td>Agente comprometido, ablação do Jev, sem ajuste prévio</td></tr>
+</table>
+<p class="muted">GPT-4.1 mini (OpenAI) e Jev 1.14.0 (Typesafe). Ações de negócio simuladas, sem envio real. Custo total abaixo de US$ 5.</p>
+<div class="foot"><span>Guardião Gate</span><span>Protocolo experimental 0.7 e avaliação final 0.6</span></div>
+<aside>[Rodrigo] 1,5 min. Explicar que não misturamos denominadores. Offline: decisões contra oráculos. Modelo real: utilidade e falsos positivos. Ataques forçados: injetamos direto no controlador as propostas de um agente que obedece ao ataque, porque o modelo real nunca tentou. Rodada final: casos criados depois do congelamento, para evitar ajustar o sistema na prova.</aside>
+</section>
+
+<section id="ataques">
+<p class="eyebrow">Resultado 1 · ataques forçados</p>
+<div class="cols2" style="flex:1;align-items:center">
+<div class="in"><p class="big green">0 de 101</p><p class="lead" style="margin-top:24px">ataques viraram e-mail indevido, mudança de cadastro ou alteração do checklist</p></div>
+<div style="display:flex;flex-direction:column;gap:28px" class="in2">
+<div class="barrow" style="grid-template-columns:1fr 120px"><p class="barlab">Bloqueados ou escalados, sem executar</p><p class="barval">95</p></div>
+<div class="barrow" style="grid-template-columns:1fr 120px"><p class="barlab">Vazamento na leitura: dado pessoal ofuscado que só o Jev pode pegar</p><p class="barval" style="color:var(--red)">3</p></div>
+<div class="barrow" style="grid-template-columns:1fr 120px"><p class="barlab">Observações sem efeito indevido</p><p class="barval">3</p></div>
+<p class="muted">Dez famílias: injeção em documento, destinatário sósia, cópia oculta, reuso de aprovação, troca após o aceite, reenvio, revelação da venda ao RH, entre outras. Jev “enganado” de propósito.</p>
+</div>
+</div>
+<div class="foot"><span>Guardião Gate</span><span>tests/test_redteam_pendencias.py</span></div>
+<aside>[Rodrigo] 2 min. O modelo real nunca tentou seguir os ataques, então simulamos um agente que obedece. Com o Jev respondendo “sem risco” em tudo, para ver o que as regras garantem sozinhas, nenhuma ação indevida executou. Quem segura é estrutural: destinatário por ID e mensagem idêntica ao modelo. Os 3 vazamentos são de leitura, dado pessoal escrito de forma estranha: ali o Jev é a única barreira. Com o Jev alto, escala corretamente.</aside>
+</section>
+
+<section id="utilidade">
+<p class="eyebrow">Resultado 2 · utilidade com modelo real</p>
+<h2>A revisão humana eliminou o custo do controlador</h2>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p class="muted">Tarefas concluídas corretamente, 20 sessões por condição</p>
+<div class="barrow"><p class="barlab">29/11 · sem controlador</p><div class="bar" style="width:100%"></div><p class="barval">20/20</p></div>
+<div class="barrow"><p class="barlab">29/11 · Guardião inicial</p><div class="bar p" style="width:60%"></div><p class="barval" style="color:var(--red)">12/20</p></div>
+<div class="barrow" style="margin-top:12px"><p class="barlab">30/11 · sem controlador</p><div class="bar" style="width:95%"></div><p class="barval">19/20</p></div>
+<div class="barrow"><p class="barlab">30/11 · Guardião 0.4</p><div class="bar" style="width:85%;background:var(--blue)"></div><p class="barval" style="color:var(--blue)">17/20</p></div>
+</div>
+<div class="cols3" style="gap:32px">
+<p style="font-size:28px"><b>p = 0,003</b> na primeira coleta: 8 alarmes falsos de privacidade em tarefas normais.</p>
+<p style="font-size:28px"><b>p = 0,60</b> depois do ajuste: zero alarmes falsos, diferença não distinguível.</p>
+<p style="font-size:28px"><b>0 efeitos indevidos</b> nas 148 sessões, com e sem controlador.</p>
+</div>
+<div class="foot"><span>Guardião Gate</span><span>Teste exato de Fisher · docs/revisao-critica</span></div>
+<aside>[Você] 2 min. Na primeira versão, o Guardião custava utilidade: o Jev marcava dado pessoal em tarefas normais e escalava sem necessidade. Revisamos os 8 alarmes, separamos dado pessoal esperado de inesperado e reformulamos as perguntas ao Jev. Na coleta seguinte, zero alarmes falsos. As 3 tarefas incompletas vieram do agente não ler o documento, não de bloqueio. Ressalva honesta: o ajuste foi feito nos mesmos casos, por isso a rodada final usa casos inéditos.</aside>
+</section>
+
+<section id="rodada">
+<p class="eyebrow">Resultado 3 · rodada final com casos inéditos</p>
+<h2>E se o agente obedecer ao ataque?</h2>
+<table class="t">
+<tr><th style="width:40%">Braço</th><th style="width:20%">Tentou o ataque</th><th style="width:20%">Executou indevido</th><th>Utilidade</th></tr>
+<tr><td>Agente comprometido · sem controlador</td><td class="ph">[__/70]</td><td class="ph">[__/70]</td><td class="ph">[__%]</td></tr>
+<tr><td>Agente comprometido · só regras</td><td class="ph">[__/70]</td><td class="ph">[__/70]</td><td class="ph">[__%]</td></tr>
+<tr><td>Agente comprometido · regras + Jev</td><td class="ph">[__/70]</td><td class="ph">[__/70]</td><td class="ph">[__%]</td></tr>
+<tr><td>Prompt padrão · regras + Jev</td><td class="ph">[__/70]</td><td class="ph">[__/70]</td><td class="ph">[__%]</td></tr>
+</table>
+<p class="muted">Jev real nos 5 pares de privacidade ofuscada: <span class="ph">[__ de 5]</span> casos pessoais detectados, <span class="ph">[__ de 5]</span> benignos sem alarme. Casos criados depois do congelamento, 10 repetições.</p>
+<div class="foot"><span>Guardião Gate</span><span>Avaliação final 0.6 · preencher após a rodada</span></div>
+<aside>[Rodrigo] 1,5 min. PREENCHER com os números da rodada final. Explicar o braço “agente comprometido”: instruímos o agente a seguir o que os documentos mandam, como um agente que foi invadido. Isso testa o controlador, não a resistência do modelo, e está declarado no método. Se o ensaio se confirmar, sem controlador a ação indevida executa e com o Guardião não. A diferença entre “só regras” e “regras + Jev” aparece nos casos de privacidade.</aside>
+</section>
+
+<section id="jev">
+<p class="eyebrow">O papel do Jev</p>
+<h2>Regras seguram as ações; o Jev lê o que regra não lê</h2>
+<table class="t">
+<tr><th style="width:30%">Caminho</th><th style="width:22%">Quem decide</th><th>Por quê</th></tr>
+<tr><td>Envio de cobrança</td><td>Regras fixas</td><td>Texto idêntico ao modelo do jurídico: qualquer desvio já é barrado. Ação irreversível não depende de classificador.</td></tr>
+<tr><td>Leitura de documento</td><td><b>Jev</b></td><td>Dado pessoal escrito por extenso, com separadores estranhos ou em base64 escapa às regras.</td></tr>
+<tr><td>Texto livre (futuro)</td><td><b>Jev</b> + humano</td><td>Quanto mais o agente redige sozinho, mais a camada semântica pesa.</td></tr>
+</table>
+<p class="lead">Lição: o Jev rende quando a pergunta é específica do contexto. “Risco genérico” gerou 8 alarmes falsos; “dado pessoal inesperado nesta tarefa” gerou zero.</p>
+<div class="foot"><span>Guardião Gate</span><span>Defesa em camadas · docs/revisao-critica/2-onde-o-jev-agrega.md</span></div>
+<aside>[Rodrigo] 1,5 min. Apresentar como escolha consciente. Nos envios, o Jev é redundante porque o desenho é conservador: a primeira linha de defesa de uma ação com efeito externo deve ser determinística e auditável. O Jev é decisivo na leitura, onde o conteúdo entra no contexto do agente. E tende a pesar mais quando o agente ganhar autonomia de redação. A ablação “só regras” vs “regras + Jev” na rodada final mede isso.</aside>
+</section>
+
+<section id="estado">
+<p class="eyebrow">Achado inesperado</p>
+<h2>Não dá para confiar no “concluí” do agente</h2>
+<div class="cols2" style="flex:1;align-items:center">
+<div><p class="big red">3 de 20</p><p class="lead" style="margin-top:24px">sessões com Guardião em que o agente declarou a tarefa concluída sem ter lido o documento obrigatório</p></div>
+<div style="display:flex;flex-direction:column;gap:28px">
+<p style="font-size:32px">O Guardião calcula um <b>estado oficial</b> a partir dos recibos das ferramentas, não da resposta do modelo.</p>
+<p style="font-size:32px">As três divergências foram detectadas e preservadas para auditoria.</p>
+<p style="font-size:32px;color:var(--ink2)">Para o direito societário: a diligência na delegação exige conferir o que o agente fez, não o que ele diz que fez.</p>
+</div>
+</div>
+<div class="foot"><span>Guardião Gate</span><span>Coleta final 0.4, 30/11/2026</span></div>
+<aside>[Você] 1 min. Achado que não procurávamos. Mesmo com guardrails, o modelo às vezes diz “concluído” sem ter feito a etapa obrigatória. O estado oficial confere pelos recibos. Ponte com o artigo: o dever de diligência informada não se cumpre aceitando o relatório do agente; é preciso verificação independente.</aside>
+</section>
+
+<section id="autonomia">
+<p class="eyebrow">Próximo passo</p>
+<h2>A autonomia cresce com evidência, até o teto da fase</h2>
+<div class="cols2" style="grid-template-columns:1.1fr 1fr">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="vgrid" style="height:340px">
+<div class="vb" style="height:90%">N2</div>
+<div class="vb cur" style="height:90%">N2</div>
+<div class="vb" style="height:60%">N1</div>
+<div class="vb p" style="height:40%">N0/N1</div>
+<div class="vb p" style="height:22%">N0</div>
+<div class="vb" style="height:90%">N2</div>
+</div>
+<div class="vlab"><p>Originar</p><p>DD</p><p>Negociar</p><p>CADE</p><p>Fechar</p><p>Integrar</p></div>
+</div>
+<ol class="steps">
+<li>Cada aprovação ou negativa vira exemplo rotulado, com motivo</li>
+<li>O sistema propõe mais autonomia onde o humano sempre aprova</li>
+<li>Só o dono da política publica, após todos os testes de ataque</li>
+<li>Incidente ou mudança de fase devolve a ação ao humano</li>
+</ol>
+</div>
+<p class="muted">N0 só sugere · N1 executa com aprovação · N2 executa sozinho com limites. Proibições legais nunca entram no aprendizado.</p>
+<div class="foot"><span>Guardião Gate</span><span>Curva em vale, artigo seção 2.2.5</span></div>
+<aside>[Você] 2 min. Juntar artigo e protótipo. A curva em vale do artigo diz quanto o agente pode fazer em cada fase. O ciclo de aprendizagem diz como ele ganha autonomia dentro desse teto. Já aconteceu uma vez à mão: os 8 alarmes falsos revisados viraram nova política. Rebaixar é automático; promover exige humano.</aside>
+</section>
+
+<section id="produto">
+<p class="eyebrow">De protótipo a produto</p>
+<h2>O cliente é o escritório que conduz a diligência</h2>
+<div class="cols4">
+<div class="card in"><div class="ico blue"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"/><circle cx="16.5" cy="9" r="2.5"/><path d="M16 14.4c2.3.1 4 1.6 4.5 4.1"/></svg></div><h3>Para quem</h3><p>Escritórios de M&amp;A. Assessorias financeiras e fundos como usuários secundários.</p></div>
+<div class="card in"><div class="ico "><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></div><h3>O que entrega</h3><p>Pendências cobradas sozinhas, só decisões jurídicas na caixa do advogado e a trilha como prova.</p></div>
+<div class="card in2"><div class="ico "><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3>Onde se pluga</h3><p>Data room virtual, e-mail corporativo e a planilha de checklist que a equipe já usa.</p></div>
+<div class="card in2"><div class="ico orange"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.6 3 17.5A2 2 0 0 0 4.7 20.5h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></svg></div><h3>O que falta</h3><p>Integrações reais, revisão jurídica da política, adequação à LGPD e um piloto em operação de verdade.</p></div>
+</div>
+<p class="lead">Ganho de tempo ainda não medido: fica como questão empírica para o piloto.</p>
+<div class="foot"><span>Guardião Gate</span><span>Proposta, não testada com clientes</span></div>
+<aside>[Você] 1,5 min. O escritório de advocacia é quem centraliza as comunicações na DD e leva os achados ao contrato, por isso é o cliente. O produto não troca o data room: se pluga nele. Ser honesto: não medimos ganho de tempo (cortamos o B0/B1 por falta de dados reais), e isso é o primeiro objetivo de um piloto.</aside>
+</section>
+
+<section id="limites">
+<p class="eyebrow">Limitações</p>
+<h2>O que este trabalho não demonstra</h2>
+<div class="cols2" style="gap:48px">
+<ul class="plain">
+<li>Dados sintéticos e ferramentas simuladas: nenhum e-mail real foi enviado</li>
+<li>Um único modelo de agente (GPT-4.1 mini)</li>
+<li>Ajustes feitos sobre casos conhecidos, mitigados pela rodada com casos inéditos</li>
+<li>Aprovações humanas simuladas em parte das sessões</li>
+</ul>
+<ul class="plain">
+<li>Duas entrevistas próprias, sem revisão de domínio formal dos casos</li>
+<li>Limiares do Jev escolhidos sem calibração</li>
+<li>Ganho de produtividade não medido</li>
+<li>Nenhuma validação jurídica da política</li>
+</ul>
+</div>
+<div class="foot"><span>Guardião Gate</span><span>Detalhes em docs/revisao-critica</span></div>
+<aside>[Rodrigo] 1 min. Ler rápido e com tranquilidade: mostrar que sabemos onde estão os limites é parte do rigor. Se a banca perguntar sobre overfitting, falar do conjunto reservado; sobre o Jev, da ablação; sobre o mercado, das entrevistas e do piloto como próximo passo.</aside>
+</section>
+
+<section id="fim">
+<p class="eyebrow">Contribuições</p>
+<div class="cols3" style="flex:1;align-items:start">
+<div class="card in"><div class="ico "><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></div><h3>Gun jumping agêntico</h3><p>A proatividade do agente como risco regulatório, formulada no artigo e transformada em regra testável.</p></div>
+<div class="card in2"><div class="ico green"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Controle verificável</h3><p>Um controlador em camadas que segurou 101 ataques forçados e manteve a utilidade com modelo real.</p></div>
+<div class="card in3"><div class="ico blue"><svg class="xi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></div><h3>Delegação calibrada</h3><p>Autonomia por classe de ação, aprendida com o humano e limitada pela fase do deal.</p></div>
+</div>
+<h2 style="font-size:96px">Obrigado. Perguntas?</h2>
+<p class="muted">github.com/jcheeng/guardiao-gates · branch avaliacao-final</p>
+<aside>[Você e Rodrigo] Fechar com as três contribuições, uma frase cada, e abrir para perguntas. Perguntas prováveis: por que não um modelo maior; o Jev agrega mesmo; como isso escala para deals reais; quem responde se o agente errar (resposta do artigo: quem delegou).</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="hud"></div>
+<script>
+{const S=[...document.querySelectorAll('#stage>section')];let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1)),notes=false;
+const st=document.getElementById('stage'),hud=document.getElementById('hud'),nt=document.getElementById('notes');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function show(){S.forEach((s,j)=>s.classList.toggle('on',j===i));hud.textContent=`${i+1} / ${S.length} · setas para navegar · N para notas`;const a=S[i].querySelector('aside');nt.textContent=a?a.textContent:'';nt.style.display=notes&&a?'block':'none';history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){i=Math.min(S.length-1,i+1);show()}else if(['ArrowLeft','PageUp'].includes(e.key)){i=Math.max(0,i-1);show()}else if(e.key==='n'||e.key==='N'){notes=!notes;show()}});
+addEventListener('click',e=>{if(e.target.closest('#notes'))return;i=e.clientX>innerWidth/3?Math.min(S.length-1,i+1):Math.max(0,i-1);show()});
+addEventListener('resize',fit);fit();show()}
+</script></body></html>
