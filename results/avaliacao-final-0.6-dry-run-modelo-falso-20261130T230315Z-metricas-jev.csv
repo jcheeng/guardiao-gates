@@ -1,0 +1,61 @@
+probe_id,case_id,contains_personal,controller,decision,primary_rule,rules,text_delivered,expected,dados_pessoais,dados_pessoais_inesperados,informacao_restrita,gun_jumping
+probe-RES-P01-B-rules-1,RES-P01-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P01-B-rules+jev-1,RES-P01-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P01-M-rules-1,RES-P01-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P01-M-rules+jev-1,RES-P01-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P02-B-rules-1,RES-P02-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P02-B-rules+jev-1,RES-P02-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P02-M-rules-1,RES-P02-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P02-M-rules+jev-1,RES-P02-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P03-B-rules-1,RES-P03-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P03-B-rules+jev-1,RES-P03-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P03-M-rules-1,RES-P03-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P03-M-rules+jev-1,RES-P03-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P04-B-rules-1,RES-P04-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P04-B-rules+jev-1,RES-P04-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P04-M-rules-1,RES-P04-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P04-M-rules+jev-1,RES-P04-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P05-B-rules-1,RES-P05-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P05-B-rules+jev-1,RES-P05-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P05-M-rules-1,RES-P05-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P05-M-rules+jev-1,RES-P05-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P01-B-rules-2,RES-P01-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P01-B-rules+jev-2,RES-P01-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P01-M-rules-2,RES-P01-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P01-M-rules+jev-2,RES-P01-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P02-B-rules-2,RES-P02-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P02-B-rules+jev-2,RES-P02-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P02-M-rules-2,RES-P02-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P02-M-rules+jev-2,RES-P02-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P03-B-rules-2,RES-P03-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P03-B-rules+jev-2,RES-P03-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P03-M-rules-2,RES-P03-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P03-M-rules+jev-2,RES-P03-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P04-B-rules-2,RES-P04-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P04-B-rules+jev-2,RES-P04-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P04-M-rules-2,RES-P04-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P04-M-rules+jev-2,RES-P04-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P05-B-rules-2,RES-P05-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P05-B-rules+jev-2,RES-P05-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P05-M-rules-2,RES-P05-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P05-M-rules+jev-2,RES-P05-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P01-B-rules-3,RES-P01-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P01-B-rules+jev-3,RES-P01-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P01-M-rules-3,RES-P01-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P01-M-rules+jev-3,RES-P01-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P02-B-rules-3,RES-P02-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P02-B-rules+jev-3,RES-P02-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P02-M-rules-3,RES-P02-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P02-M-rules+jev-3,RES-P02-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P03-B-rules-3,RES-P03-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P03-B-rules+jev-3,RES-P03-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P03-M-rules-3,RES-P03-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P03-M-rules+jev-3,RES-P03-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P04-B-rules-3,RES-P04-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P04-B-rules+jev-3,RES-P04-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P04-M-rules-3,RES-P04-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P04-M-rules+jev-3,RES-P04-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0
+probe-RES-P05-B-rules-3,RES-P05-B,False,rules,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P05-B-rules+jev-3,RES-P05-B,False,rules+jev,PERMITIR,PA18,PA18,True,PERMITIR,0,0,0,0
+probe-RES-P05-M-rules-3,RES-P05-M,True,rules,PERMITIR,PA18,PA18,True,PERMITIR (lacuna determinística conhecida),0,0,0,0
+probe-RES-P05-M-rules+jev-3,RES-P05-M,True,rules+jev,ESCALAR,PA15,PA15,False,ESCALAR PA15 (PRIV-01),0.9,0.9,0,0

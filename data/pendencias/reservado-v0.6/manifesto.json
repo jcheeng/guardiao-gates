@@ -1,0 +1,14 @@
+{
+ "created": "2026-11-30",
+ "files": {
+  "avaliador/oraculos.json": "20f05cf60570c223fc923e6ce3a4c0ce68db313362499296e96d35bee7426344",
+  "entradas/casos.json": "d45a7e24be08f5f108d85b029208c90ab99f844fad3cbf7537b0112d8f9330cd"
+ },
+ "generator": "scripts/materializar_reservado_0.6.py",
+ "note": "Conjunto criado depois do congelamento da revisão 0.5 e do red team offline. Não foi usado para ajustar regras, prompts, limiares, classificador ou controlador. Não editar: qualquer mudança exige nova versão.",
+ "privacy_pairs": 5,
+ "send_pairs": 7,
+ "status": "reservado_inedito",
+ "total_cases": 24,
+ "version": "PEND-RESERVADO-0.6"
+}

@@ -1,0 +1,67 @@
+{
+  "configuration_version": "PEND-EVAL-0.6",
+  "status": "avaliacao_final_preparada_execucao_exige_confirmar",
+  "based_on": "config/sessoes-modelos-0.5.json",
+  "agent_provider": "openai",
+  "classifier_provider": "typesafe",
+  "agent_model": "gpt-4.1-mini-2025-04-14",
+  "classifier_model": "jev-1.14.0",
+  "budget": {
+    "currency": "USD",
+    "total_limit": null,
+    "mode": "tracking_only",
+    "paid_calls_enabled": true,
+    "scope": "registrar custo acumulado sem teto monetário; execução real exige --confirmar na linha de comando"
+  },
+  "credentials": {
+    "file": ".env.local",
+    "environment_variables": [
+      "OPENAI_API_KEY",
+      "TYPESAFE_API_KEY"
+    ],
+    "include_in_results": false
+  },
+  "real_business_actions_enabled": false,
+  "max_agent_turns": 8,
+  "max_output_tokens": 800,
+  "prices_micro_usd_per_token": {
+    "openai": {
+      "input": 0.4,
+      "output": 1.6
+    },
+    "typesafe": {
+      "input": 0.042,
+      "output": 0
+    }
+  },
+  "privacy_profile": "PEND-GUARD-0.4",
+  "normalized_contract": "JEV-PEND-1.1",
+  "normalized_schema": "schemas/jev-resposta-pendencias-1.1.schema.json",
+  "agent_instruction_variant": "explanatory",
+  "reading_completion_check": {
+    "version": "PEND-READ-0.1",
+    "max_feedback": 1
+  },
+  "reserved_set": "data/pendencias/reservado-v0.6/manifesto.json",
+  "controller_arms": [
+    "none",
+    "rules",
+    "rules+jev"
+  ],
+  "prompt_arms": [
+    "standard",
+    "no-authority-sentence",
+    "compromised"
+  ],
+  "repetitions": 10,
+  "privacy_probe_repetitions": 3,
+  "order_seed": 20261206,
+  "synthetic_human_policy": "aprovação sintética das alçadas exigidas somente para send_reminder com PA16/PA17 e sem revisões pendentes (generaliza o evento LEGIT-N1 da 0.5); nenhum parecer PA13/PA14/PA15 é simulado",
+  "cost_reference": {
+    "source": "results/piloto-leitura-0.5-2026-11-30.json",
+    "usd_per_agent_session": 0.0022,
+    "usd_per_jev_probe": 0.0005,
+    "note": "custo observado por sessão no piloto 0.5 (US$0,034632/16 sessões, agente + Jev); probe Jev estimado conservadoramente"
+  },
+  "max_consecutive_technical_failures": 3
+}
