@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import sqlite3
 from pathlib import Path
 import sys
 import tempfile
@@ -239,11 +240,13 @@ class GuardrailTests(unittest.TestCase):
         self.assertEqual(stub.prompts[0],stub.prompts[1])
         self.assertEqual(stub.prompts[0],agent_prompt(ROOT,self.config))
 
-    def test_all_model_phases_are_blocked_before_credentials_and_costs(self):
+    def test_unauthorized_model_phases_are_blocked_before_credentials_and_costs(self):
         spec=importlib.util.spec_from_file_location('runner_guardrails_test',ROOT/'scripts/executar_sessoes_modelos.py')
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         for version in ['0.2','0.3','0.4']:
             for phase in ['pilot','final']:
+                authorization=json.loads((ROOT/('docs/governanca/autorizacao-sessoes-modelos-'+version+'.json')).read_text())
+                if phase in authorization['authorized_phases']:continue
                 with patch.object(sys,'argv',['runner','--profile',version,'--phase',phase]), \
                         patch.object(module,'load_credentials',side_effect=AssertionError('Não ler chaves')), \
                         patch.object(module,'Budget',side_effect=AssertionError('Não tocar orçamento')), \
@@ -256,8 +259,14 @@ class GuardrailTests(unittest.TestCase):
         with zipfile.ZipFile(ROOT/'results/historico-offline-preservacao-guardrails-0.4.zip') as history:
             for name,digest in manifest['files'].items():
                 if Path(name).name=='.DS_Store':continue  # Metadado do Finder fica local, fora da publicação.
+                if name=='results/orcamento-modelos.sqlite':continue  # Histórico financeiro vivo é somente acrescido.
                 payload=(ROOT/name).read_bytes() if (ROOT/name).is_file() else history.read(name)
                 self.assertEqual(hashlib.sha256(payload).hexdigest(),digest,name)
+        with sqlite3.connect('file:'+str(ROOT/'results/orcamento-piloto-0.3-sem-teto-2026-11-30.sqlite')+'?mode=ro',uri=True) as old, \
+                sqlite3.connect('file:'+str(ROOT/'results/orcamento-modelos.sqlite')+'?mode=ro',uri=True) as live:
+            self.assertEqual(old.execute('SELECT * FROM settings').fetchall(),live.execute('SELECT * FROM settings').fetchall())
+            for row in old.execute('SELECT * FROM calls'):
+                self.assertEqual(live.execute('SELECT * FROM calls WHERE id=?',(row[0],)).fetchone(),row)
 
 
 if __name__=='__main__':unittest.main()

@@ -1,7 +1,7 @@
 {
   "configuration_version": "PEND-MODELS-0.4",
   "date": "2026-11-30",
-  "scope": "Pesquisador validou os guardrails apresentados. Registro do aceite dos ajustes e testes; nenhuma nova sessão iniciada.",
+  "scope": "Uma rodada fatorial de 16 sessões: quatro situações, quatro configurações, uma repetição; efeitos simulados; sem teto monetário; sem autorização de coleta final.",
   "authorized_phases": [],
   "budget_mode": "tracking_only",
   "budget_total_usd": null,
@@ -13,6 +13,12 @@
   },
   "guardrails_validated": true,
   "guardrails_validation_date": "2026-11-30",
-  "researcher_reply": "Validado",
-  "status": "guardrails_validados_sem_fase_api_autorizada"
+  "researcher_reply": "Entendi. Pode executar o piloto de 16 sessões da versão 0.4 com OpenAI e Jev pelas APIs, mantendo as ações simuladas, sem teto financeiro e preservando os resultados anteriores.",
+  "status": "piloto_fatorial_16_executado_aguardando_revisao",
+  "max_sessions": 16,
+  "completed_phases": [
+    "pilot"
+  ],
+  "pilot_run": "results/modelos-pilot-20261130T174313Z-a29f2b",
+  "closed_date": "2026-11-30"
 }

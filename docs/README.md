@@ -4,6 +4,9 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 
 ## Apresentação e planejamento
 
+- [Piloto 0.4: 16 sessões, proteção pessoal e pendência no indicador de conclusão](../results/resumo-piloto-fatorial-0.4.md).
+- [Plano comparativo de instruções e controlador para as 16 sessões](especificacao/piloto-fatorial-0.4-16-sessoes.md).
+
 - [Visão geral do projeto (Word)](visao-geral/visao-geral-do-projeto.docx).
 - [Estado atual e pendências](planejamento/estado-atual.md).
 - [Roadmap do notebook](planejamento/roadmap-notebook.md).
