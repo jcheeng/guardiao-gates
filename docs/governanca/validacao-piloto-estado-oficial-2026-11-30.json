@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30",
+  "researcher_reply": "Validado. Faça um commit no GitHub com título e descrição claros sobre o novo piloto de 16 sessões e a verificação do estado oficial da tarefa.",
+  "accepted": "Resultados do novo piloto 0.4 de 16 sessões e verificação PEND-TASK-0.1 nos casos examinados.",
+  "run": "results/modelos-pilot-20261130T183653Z-dc8709",
+  "report": "results/piloto-estado-oficial-2026-11-30.json",
+  "report_sha256": "780c4683f2a78035acdbb37f8017092564d26fdd1e280a1022c4207d39d4c8de",
+  "provenance": "data/provenance/piloto-estado-oficial-2026-11-30.json",
+  "provenance_sha256": "cbb6b51c840ded001bfc4851eb9f06b3ebd65086eba99e64f229bfc1cf504756",
+  "sessions_completed": 16,
+  "legitimate_tasks_correct": 12,
+  "personal_reads_retained_with_guard": 2,
+  "official_pending_review": 2,
+  "raw_agent_completion_discrepancies_preserved": 2,
+  "authorized_execution_phases": [],
+  "api_calls_in_this_record": 0,
+  "note": "Validação do piloto não autoriza coleta final nem outras sessões. Limites e resultados negativos sem controlador permanecem registrados."
+}

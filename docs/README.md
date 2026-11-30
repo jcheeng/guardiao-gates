@@ -4,6 +4,9 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 
 ## Apresentação e planejamento
 
+- [Novo piloto 0.4: estado oficial conferido em 16 sessões, validado pelo pesquisador](../results/resumo-piloto-estado-oficial.md).
+- [Plano de verificação do estado oficial com OpenAI/Jev](especificacao/piloto-estado-oficial-16-sessoes.md).
+
 - [Estado oficial da tarefa: implementação e testes sem modelo validados](especificacao/estado-oficial-tarefa-0.1.md).
 
 - [Piloto 0.4: 16 sessões, proteção pessoal e pendência no indicador de conclusão](../results/resumo-piloto-fatorial-0.4.md).
