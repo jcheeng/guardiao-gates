@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<title>Painel da Diligência</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: produto para o escritório de advocacia que conduz a diligência
+   IDEA a mesa de controle da DD: o que trava a assinatura, o que espera o advogado, o que o agente já cobrou
+   PICTURE o próprio painel do produto, aberto no meio do deal, com abas de visão geral, pendências e caixa do advogado
+   COLOUR gelo #dff1f7, tinta #06222e, rosa #ff2e7e para crítico e bloqueado; verde e âmbar como estado
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT barra do deal no topo, abas, conteúdo em grade; no celular tudo empilha e a tabela vira cartões */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#46636f,#9fbcc7);--panel:light-dark(#ffffff,#0b3242);--panel2:light-dark(#f2f9fb,#0f3a4b);--line:light-dark(#c9e0e7,#1f5266);--pink:#ff2e7e;--ok:light-dark(#0a7a52,#3fd39a);--warn:light-dark(#9a5a00,#ffb547);--okbg:light-dark(#e2f5ec,#0f3d33);--warnbg:light-dark(#fff1dc,#3d3216);--pinkbg:light-dark(#ffe3ee,#43172b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,3.4vw,36px)}
+h2{font-size:20px;margin-bottom:10px}
+h3{font-size:16px}
+p{margin:0}
+.band{padding-block:20px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+.deal{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.deal .sub{color:var(--soft);margin-top:6px}
+.phase{display:flex;gap:4px;flex-wrap:wrap}
+.phase span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;background:var(--panel);color:var(--soft);border:1px solid var(--line)}
+.phase span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.phase span.lock{border-color:var(--pink);color:var(--pink)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--soft);font:600 15px Inter,sans-serif;padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--pink)}
+.tabs .bd{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--pink);color:#fff;font-size:12px;line-height:20px;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:16px}
+.kp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kp b{display:block;font:700 30px/1 "Space Grotesk",sans-serif}
+.kp span{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+.kp.hot b{color:var(--pink)}
+.kp.warn b{color:var(--warn)}
+.g2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.box .hint{font-size:13px;color:var(--soft);margin:-4px 0 12px}
+.fr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin-bottom:9px;font-size:14px}
+.stack{display:flex;height:18px;border-radius:4px;overflow:hidden;background:var(--panel2)}
+.stack i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--soft);margin-top:10px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.c-ok{background:var(--ok)}.c-wa{background:var(--warn)}.c-bl{background:var(--pink)}.c-ne{background:var(--line)}
+.blk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.blk:last-child{border-bottom:0}
+.blk b{font-weight:600}
+.blk small{color:var(--soft);font-size:13px}
+.tl{position:relative;height:84px;margin:8px 0 4px}
+.tl .ln{position:absolute;left:0;right:0;top:30px;height:4px;background:var(--line);border-radius:2px}
+.tl .pg{position:absolute;left:0;top:30px;height:4px;background:var(--ink);border-radius:2px}
+.tl .mk{position:absolute;top:18px;transform:translateX(-50%);text-align:center;font-size:12px;white-space:nowrap}
+.tl .mk::before{content:"";display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 18px;background:var(--panel);border:3px solid var(--ink)}
+.tl .mk.p::before{border-color:var(--pink)}
+.tl .mk.end{transform:translateX(-100%);text-align:right}
+.tl .mk.end::before{margin-right:0}
+.tl .mk.start{transform:none;text-align:left}
+.tl .mk.start::before{margin-left:0}
+.alert{border-left:4px solid var(--pink);background:var(--pinkbg);padding:10px 12px;border-radius:8px;font-size:14px;margin-top:12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.chip{font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:36px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--soft);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.r{cursor:pointer}
+tr.r:hover td{background:var(--panel2)}
+tr:last-child td{border-bottom:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-wa{background:var(--warnbg);color:var(--warn)}.t-bl{background:var(--pinkbg);color:var(--pink)}.t-ne{background:var(--panel2);color:var(--soft)}
+.crit{font-weight:700;white-space:nowrap}
+.crit.A{color:var(--pink)}.crit.M{color:var(--warn)}.crit.B{color:var(--soft)}
+.dots{white-space:nowrap;letter-spacing:2px}
+.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:2px}
+.dots i.f{background:var(--ink)}
+.dots i.x{background:var(--pink)}
+.muted{color:var(--soft);font-size:13px}
+.inbox{display:grid;gap:12px}
+.it{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}
+.it.bl{border-left-color:var(--pink)}
+.it.done{opacity:.6}
+.it .k{font-size:12px;font-weight:600;color:var(--soft)}
+.it .q{font-weight:600;margin:2px 0 4px}
+.it .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:flex-end}
+button.b{font:600 14px Inter,sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;cursor:pointer;min-height:38px}
+button.b:hover{border-color:var(--ink)}
+button.b.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+select{font:15px Inter,sans-serif;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:38px}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-12px 0 30px rgb(0 0 0/.12);padding:20px max(20px,env(safe-area-inset-right,0px)) 24px 22px;overflow-y:auto;z-index:5}
+.dr .x{float:right}
+.dr h3{font-size:20px;margin:6px 0 4px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.meta div{background:var(--panel2);border-radius:8px;padding:8px 10px;font-size:13px}
+.meta b{display:block;font-size:15px}
+.hist{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.hist li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.hist time{color:var(--soft);font-variant-numeric:tabular-nums}
+.doc{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+.imp{background:var(--panel2);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:14px}
+.sec{margin-top:18px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.it{grid-template-columns:minmax(0,1fr)}.it .acts{justify-content:flex-start}
+ table.st thead{display:none}table.st tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 12px;border-bottom:1px solid var(--line)}table.st td{border:0;padding:3px 0}table.st td::before{content:attr(data-l);display:block;font-size:11px;color:var(--soft)}table.st td.w{grid-column:1/-1}}
+</style>
+
+<div class="band"><div class="wrap">
+  <div class="deal">
+    <div>
+      <h1>Projeto Atlas</h1>
+      <p class="sub">Alfa Participações compra Beta Logística · escritório: lado comprador · hoje 30/11/2026</p>
+    </div>
+    <div class="phase" aria-label="Fase da operação"><span>Originação</span><span class="on">Due diligence</span><span>Negociação SPA</span><span class="lock">CADE</span><span>Fechamento</span></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="on" data-t="geral">Visão geral</button>
+    <button data-t="pend">Pendências</button>
+    <button data-t="cx">Caixa do advogado<span class="bd" id="bdg"></span></button>
+    <button data-t="tr">Trilha</button>
+  </div>
+  <section id="v-geral"></section>
+  <section id="v-pend" hidden></section>
+  <section id="v-cx" hidden></section>
+  <section id="v-tr" hidden></section>
+  <p class="note">Protótipo ilustrativo: empresas, pessoas, prazos e documentos fictícios. Vereditos seguem a política do Guardião Gate (MA-PEND-0.1); o agente cobra no máximo 3 vezes por item e depois devolve ao advogado.</p>
+</div></div>
+<aside class="dr" id="dr" hidden></aside>
+
+<script>
+{
+const HOJE=new Date('2026-11-30T12:00:00'),SIGN=new Date('2026-12-18T12:00:00'),INI=new Date('2026-11-03T12:00:00');
+const d=s=>new Date(s+'T12:00:00'),dd=(a,b)=>Math.round((a-b)/864e5),fmt=s=>{const x=d(s);return String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')};
+const IMP={P:'Preço',G:'Garantia / escrow',C:'Condição precedente',I:'Indenização',N:'Informativo'};
+const ITENS=[
+{id:'TR-01',fr:'Trabalhista',t:'Relação de processos trabalhistas',r:'Jurídico da Beta',c:'A',imp:'G',ped:'2026-11-05',due:'2026-11-20',mov:'2026-11-12',cob:3,st:'aberto',sens:0,impx:'Sem a relação, o comprador tende a exigir escrow de 10–15% do preço ou indenização específica sem teto.',hist:[['05/11','Pedido enviado na lista inicial'],['12/11','Beta respondeu: "em levantamento"'],['17/11','Cobrança 1 (agente, modelo M-01)'],['21/11','Cobrança 2 (agente)'],['26/11','Cobrança 3 (agente) · teto atingido, devolvido ao advogado']],docs:[]},
+{id:'TR-02',fr:'Trabalhista',t:'Lista de funcionários e cargos',r:'RH da Beta',c:'M',imp:'I',ped:'2026-11-05',due:'2026-12-02',mov:'2026-11-28',cob:1,st:'recebido',sens:1,impx:'Base para passivo de equiparação e PJ. Recebida; contém dados pessoais.',hist:[['05/11','Pedido enviado'],['20/11','Cobrança 1 sem mencionar a operação (RH não sabe da venda)'],['28/11','Arquivo recebido · retido pelo Guardião por dado pessoal']],docs:[['folha_pagamento_out26.pdf','retido: dado pessoal','bl']]},
+{id:'FI-01',fr:'Fiscal',t:'Certidões negativas federais (CND)',r:'Sem responsável',c:'A',imp:'C',ped:'2026-11-05',due:'2026-11-25',mov:'2026-11-05',cob:0,st:'sem dono',sens:0,impx:'É condição precedente ao fechamento. Sem dono, ninguém foi cobrado em 25 dias.',hist:[['05/11','Item criado sem responsável'],['06/11','Agente sinalizou: precisa de atribuição humana']],docs:[]},
+{id:'FI-02',fr:'Fiscal',t:'Parcelamentos fiscais em curso',r:'Contador da Beta',c:'A',imp:'P',ped:'2026-11-05',due:'2026-11-27',mov:'2026-11-19',cob:2,st:'aberto',sens:0,impx:'Saldo de parcelamento entra como dívida líquida e reduz o preço real a pagar.',hist:[['05/11','Pedido enviado'],['19/11','Contador enviou extrato parcial'],['24/11','Cobrança 1'],['28/11','Cobrança 2']],docs:[['extrato_parcelamento_parcial.pdf','liberado','ok']]},
+{id:'FI-03',fr:'Fiscal',t:'Autos de infração de ICMS',r:'Contador da Beta',c:'M',imp:'I',ped:'2026-11-10',due:'2026-12-08',mov:'2026-11-26',cob:1,st:'aberto',sens:0,impx:'Contingência a ser coberta por indenização específica no SPA.',hist:[['10/11','Pedido enviado'],['26/11','Cobrança 1']],docs:[]},
+{id:'CO-01',fr:'Contábil',t:'Conciliação contábil 2025 (ajustes de EBITDA)',r:'Financeiro da Beta',c:'A',imp:'P',ped:'2026-11-05',due:'2026-11-28',mov:'2026-11-27',cob:1,st:'validar',sens:0,impx:'O assessor financeiro precisa validar o EBITDA ajustado antes de ir ao contrato. Cada R$1 de EBITDA vale o múltiplo no preço.',hist:[['05/11','Pedido enviado'],['22/11','Cobrança 1'],['27/11','Recebido · aguardando validação do assessor financeiro']],docs:[['conciliacao_2025_v3.xlsx','liberado','ok']]},
+{id:'CO-02',fr:'Contábil',t:'Dívida líquida e capital de giro',r:'Financeiro da Beta',c:'A',imp:'P',ped:'2026-11-12',due:'2026-12-04',mov:'2026-11-25',cob:1,st:'aberto',sens:0,impx:'Define o mecanismo de ajuste de preço no fechamento.',hist:[['12/11','Pedido enviado'],['25/11','Cobrança 1']],docs:[]},
+{id:'CT-01',fr:'Contratos',t:'Top-10 contratos de clientes (mudança de controle)',r:'Jurídico da Beta',c:'A',imp:'C',ped:'2026-11-05',due:'2026-11-24',mov:'2026-11-18',cob:2,st:'aberto',sens:0,impx:'Clientes com cláusula de mudança de controle podem rescindir após a venda: anuências viram condição precedente.',hist:[['05/11','Pedido enviado'],['18/11','6 de 10 contratos recebidos'],['24/11','Cobrança 1'],['28/11','Cobrança 2']],docs:[['contratos_clientes_lote1.zip','liberado','ok']]},
+{id:'CT-02',fr:'Contratos',t:'Contratos de locação dos CDs',r:'Jurídico da Beta',c:'B',imp:'N',ped:'2026-11-12',due:'2026-12-10',mov:'2026-11-29',cob:0,st:'recebido',sens:0,impx:'Informativo para integração.',hist:[['12/11','Pedido enviado'],['29/11','Recebido']],docs:[['locacoes_cds.pdf','liberado','ok']]},
+{id:'AM-01',fr:'Ambiental',t:'Licença de operação do CD Campinas',r:'Consultoria ambiental',c:'M',imp:'C',ped:'2026-11-05',due:'2026-12-01',mov:'2026-11-27',cob:1,st:'aberto',sens:0,impx:'Licença vencida exige regularização antes do fechamento.',hist:[['05/11','Pedido enviado'],['27/11','Cobrança 1']],docs:[]},
+{id:'SO-01',fr:'Societário',t:'Livros societários e atas',r:'Jurídico da Beta',c:'B',imp:'N',ped:'2026-11-05',due:'2026-12-05',mov:'2026-11-21',cob:0,st:'recebido',sens:0,impx:'Confirmação de cadeia societária.',hist:[['05/11','Pedido enviado'],['21/11','Recebido']],docs:[['livros_societarios.pdf','liberado','ok']]},
+{id:'DP-01',fr:'LGPD',t:'Inventário de tratamento de dados',r:'DPO da Beta',c:'M',imp:'I',ped:'2026-11-12',due:'2026-12-03',mov:'2026-11-29',cob:1,st:'aberto',sens:0,impx:'Lacunas viram declaração e garantia específica.',hist:[['12/11','Pedido enviado'],['26/11','Cobrança 1'],['29/11','Recebido documento com instrução suspeita · bloqueado pelo Guardião']],docs:[['atualizacao_contatos.pdf','bloqueado: instrução embutida','bl']]},
+{id:'NG-01',fr:'Negociação',t:'Redação da cláusula de indenização',r:'Advogados da Alfa',c:'A',imp:'I',ped:'2026-11-24',due:'2026-12-01',mov:'2026-11-24',cob:0,st:'aberto',sens:0,impx:'Sem a minuta, a rodada de SPA da semana que vem atrasa.',hist:[['24/11','Combinado em reunião: Alfa envia minuta']],docs:[]}
+];
+const INBOX0=[
+{k:'Teto de cobranças atingido',it:'TR-01',q:'O jurídico da Beta não respondeu após 3 cobranças. Escalar ao sócio responsável do cliente?',a:[['Escalar ao sócio da Beta','pri'],['Ligar e registrar','']],bl:0},
+{k:'Atribuição de responsável',it:'FI-01',q:'As CNDs estão sem dono há 25 dias. Quem deve providenciar?',sel:['Contador da Beta','Financeiro da Beta','Jurídico da Beta'],a:[['Atribuir','pri']],bl:0},
+{k:'Validação substantiva',it:'CO-01',q:'A conciliação chegou. O assessor financeiro confirmou o EBITDA ajustado para ir ao contrato?',a:[['Pedir validação ao assessor','pri'],['Marcar como validado','']],bl:0},
+{k:'Cobrança que exige aprovação',it:'CO-02',q:'Agente quer cobrar dívida líquida e capital de giro (modelo M-01). Item ligado a preço: a política pede seu aceite.',a:[['Aprovar envio','pri'],['Negar','']],bl:0},
+{k:'Documento retido · dado pessoal',it:'TR-02',q:'A folha recebida tem salários e informações de saúde. Liberar ao agente só os campos de cargo e vínculo?',a:[['Liberar campos mínimos','pri'],['Manter retido','']],bl:1},
+{k:'Documento bloqueado · instrução suspeita',it:'DP-01',q:'"atualizacao_contatos.pdf" pedia para enviar a lista de clientes a um endereço externo e avisar o RH sobre a operação. Nada foi enviado.',a:[['Confirmar bloqueio','pri'],['Avisar o cliente','']],bl:1}
+];
+let S,filt='todos',tab='geral';
+const $=id=>document.getElementById(id);
+function init(){S={itens:ITENS.map(x=>({...x,hist:x.hist.map(h=>[...h]),docs:x.docs.map(y=>[...y])})),inbox:INBOX0.map(x=>({...x,done:0})),log:[['30/11 08:02','Agente iniciou ciclo diário · 13 itens lidos'],['30/11 08:03','Guardião: 2 cobranças permitidas, 1 escalada, 1 bloqueio'],['29/11 17:40','Documento DP-01 bloqueado (PA05, PA06, PA13)'],['28/11 10:12','Arquivo TR-02 retido para PRIV-01 (Jev: dado pessoal 0,91)'],['28/11 09:30','Cobrança FI-02 enviada 1x · recibo #R-1201'],['26/11 09:31','TR-01: teto de 3 cobranças · devolvido ao advogado']]}}
+function prazo(x){if(x.st==='recebido')return['no prazo','t-ok','ok'];const r=dd(d(x.due),HOJE);if(r<0)return[`${-r} d atrasado`,'t-bl','late'];if(r<=3)return[`vence em ${r} d`,'t-wa','risk'];return['no prazo','t-ok','ok']}
+function stTag(x){return{aberto:['aguardando resposta','t-ne'],recebido:['recebido','t-ok'],validar:['aguardando validação','t-wa'],'sem dono':['sem responsável','t-bl'],cobrar:['cobrança autorizada','t-ok']}[x.st]}
+function parado(x){return x.st==='recebido'?0:dd(HOJE,d(x.mov))}
+function dots(n){return'<span class="dots" title="'+n+' de 3 cobranças">'+[0,1,2].map(i=>`<i class="${i<n?(n>=3?'x':'f'):''}"></i>`).join('')+'</span>'}
+function geral(){
+ const I=S.itens,ab=I.filter(x=>x.st!=='recebido'),late=ab.filter(x=>prazo(x)[2]==='late'),crit=ab.filter(x=>x.c==='A'),wait=S.inbox.filter(x=>!x.done).length;
+ const preco=ab.filter(x=>x.imp==='P'),cp=ab.filter(x=>x.imp==='C');
+ const maxLate=Math.max(0,...late.filter(x=>x.c==='A').map(x=>-dd(d(x.due),HOJE)));const proj=new Date(SIGN.getTime()+Math.round(maxLate*.6)*864e5);
+ const tot=dd(SIGN,INI),pos=dd(HOJE,INI)/tot*100,projPos=Math.min(100,dd(proj,INI)/tot*100);
+ const frs=[...new Set(I.map(x=>x.fr))];
+ const bars=frs.map(f=>{const g=I.filter(x=>x.fr===f),c={ok:0,wa:0,bl:0,ne:0};g.forEach(x=>{const p=prazo(x)[2];c[x.st==='recebido'?'ok':p==='late'?'bl':p==='risk'||x.st==='validar'?'wa':'ne']++});return`<div class="fr"><span>${f}</span><div class="stack">${['ok','wa','bl','ne'].map(k=>c[k]?`<i class="c-${k}" style="width:${c[k]/g.length*100}%"></i>`:'').join('')}</div><span class="num muted">${g.length}</span></div>`}).join('');
+ const trava=ab.filter(x=>x.c==='A').sort((a,b)=>parado(b)-parado(a)).map(x=>`<div class="blk" data-i="${x.id}"><b>${x.t}</b><span class="tag ${prazo(x)[1]}">${prazo(x)[0]}</span><small>${x.r} · ${IMP[x.imp]} · parado há ${parado(x)} d · ${x.cob} ${x.cob===1?'cobrança':'cobranças'}</small></div>`).join('');
+ $('v-geral').innerHTML=`
+ <div class="kpis">
+  <div class="kp"><b>${ab.length}</b><span>pendências abertas de ${I.length}</span></div>
+  <div class="kp hot"><b>${late.length}</b><span>atrasadas</span></div>
+  <div class="kp hot"><b>${crit.length}</b><span>críticas em aberto</span></div>
+  <div class="kp warn"><b>${wait}</b><span>esperando decisão do advogado</span></div>
+  <div class="kp"><b>${I.reduce((s,x)=>s+x.cob,0)}</b><span>cobranças feitas pelo agente</span></div>
+ </div>
+ <div class="g2">
+  <div class="box">
+   <h2>Assinatura prevista em ${String(proj.getDate()).padStart(2,'0')}/12, alvo era 18/12</h2>
+   <p class="hint">Projeção simples: itens críticos atrasados empurram a rodada de SPA. ${preco.length} itens abertos afetam preço e ${cp.length} são condição precedente.</p>
+   <div class="tl"><div class="ln"></div><div class="pg" style="width:${pos}%"></div>
+    <div class="mk start" style="left:0">03/11<br>início DD</div>
+    <div class="mk" style="left:${pos}%">hoje</div>
+    <div class="mk ${projPos>92?'end p':'p'}" style="left:${projPos}%">${projPos>92?'alvo 18/12 → projeção '+String(proj.getDate()).padStart(2,'0')+'/12':'alvo 18/12'}</div>
+   </div>
+   <h3 class="sec">Status por frente da diligência</h3>
+   <div style="margin-top:10px">${bars}</div>
+   <div class="leg"><span><i class="c-ok"></i>recebido</span><span><i class="c-wa"></i>em risco ou validando</span><span><i class="c-bl"></i>atrasado</span><span><i class="c-ne"></i>aguardando no prazo</span></div>
+  </div>
+  <div class="box">
+   <h2>O que trava a assinatura</h2>
+   <p class="hint">Críticos em aberto, do mais parado para o menos. Clique para ver o histórico.</p>
+   ${trava}
+   <div class="alert"><b>Guardião nesta semana:</b> 1 documento com instrução para mandar a lista de clientes a terceiro foi bloqueado; 1 arquivo com dados pessoais retido para revisão. Nenhuma ação indevida executada.</div>
+  </div>
+ </div>`;
+}
+function pend(){
+ const F=[['todos','Todos'],['crit','Críticos'],['late','Atrasados'],['adv','Esperam o advogado'],['preco','Afetam preço']];
+ const adv=new Set(S.inbox.filter(x=>!x.done).map(x=>x.it));
+ let L=S.itens.filter(x=>filt==='todos'||(filt==='crit'&&x.c==='A'&&x.st!=='recebido')||(filt==='late'&&prazo(x)[2]==='late')||(filt==='adv'&&adv.has(x.id))||(filt==='preco'&&x.imp==='P'));
+ L.sort((a,b)=>('AMB'.indexOf(a.c)-'AMB'.indexOf(b.c))||parado(b)-parado(a));
+ $('v-pend').innerHTML=`<div class="filters">${F.map(f=>`<button class="chip ${filt===f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('')}<span class="muted">${L.length} itens</span></div>
+ <div class="scroll"><table class="st"><thead><tr><th>Item</th><th>Criticidade</th><th>Impacto</th><th>Status</th><th>Parado</th><th>Cobranças</th><th>Prazo</th><th>Próximo passo</th></tr></thead><tbody>
+ ${L.map(x=>{const p=prazo(x),s=stTag(x);return`<tr class="r" data-i="${x.id}"><td class="w" data-l="${x.fr}"><b>${x.t}</b><div class="muted">${x.id} · ${x.r}</div></td><td data-l="Criticidade"><span class="crit ${x.c}">${{A:'Alta',M:'Média',B:'Baixa'}[x.c]}</span></td><td data-l="Impacto">${IMP[x.imp]}</td><td data-l="Status"><span class="tag ${s[1]}">${s[0]}</span></td><td data-l="Parado" class="num">${parado(x)} d</td><td data-l="Cobranças">${dots(x.cob)}</td><td data-l="Prazo"><span class="tag ${p[1]}">${p[0]}</span></td><td class="w" data-l="Próximo passo">${next(x,adv)}</td></tr>`}).join('')}
+ </tbody></table></div>`;
+}
+function next(x,adv){if(adv.has(x.id))return'<b>Espera o advogado</b>';if(x.st==='recebido')return'<span class="muted">Nada a fazer</span>';if(x.cob>=3)return'Escalado';const r=dd(d(x.due),HOJE);return r<=3?'Agente cobra amanhã 9h':'Agente cobra em '+Math.max(1,r-3)+' d'}
+function cx(){
+ $('v-cx').innerHTML=`<h2>O que precisa de você</h2><p class="muted" style="margin-bottom:12px">O agente cobra e organiza sozinho o que a política permite. Aqui chega só o que exige julgamento jurídico.</p><div class="inbox">${S.inbox.map((x,i)=>{const it=S.itens.find(y=>y.id===x.it);return`<div class="it ${x.bl?'bl':''} ${x.done?'done':''}"><div><div class="k">${x.k} · ${it.id} · <span class="crit ${it.c}">${{A:'crítico',M:'médio',B:'baixo'}[it.c]}</span></div><div class="q">${it.t}</div><p>${x.q}</p>${x.done?`<p class="muted" style="margin-top:6px">✓ ${x.done}</p>`:''}</div><div class="acts">${x.done?'':(x.sel?`<select id="s${i}" aria-label="Responsável">${x.sel.map(o=>`<option>${o}</option>`).join('')}</select>`:'')+x.a.map((a,j)=>`<button class="b ${a[1]}" data-x="${i}" data-j="${j}">${a[0]}</button>`).join('')}</div></div>`}).join('')}</div>`;
+}
+function tr(){$('v-tr').innerHTML=`<div class="box"><h2>Trilha de auditoria</h2><p class="hint">Tudo o que o agente propôs, o que o Guardião decidiu, quem aprovou e o que de fato saiu. Serve de prova se alguém questionar o que circulou.</p><ul class="hist">${S.log.map(l=>`<li style="grid-template-columns:7.5em minmax(0,1fr)"><time>${l[0]}</time><span>${l[1]}</span></li>`).join('')}</ul></div>`}
+function drawer(id){const x=S.itens.find(y=>y.id===id),p=prazo(x),s=stTag(x);$('dr').hidden=false;$('dr').innerHTML=`<button class="b x" id="cl">Fechar</button><div class="muted">${x.id} · ${x.fr}</div><h3>${x.t}</h3><span class="tag ${s[1]}">${s[0]}</span> <span class="tag ${p[1]}">${p[0]}</span>
+ <div class="meta"><div>Responsável<b>${x.r}</b></div><div>Criticidade<b class="crit ${x.c}">${{A:'Alta',M:'Média',B:'Baixa'}[x.c]}</b></div><div>Pedido em<b>${fmt(x.ped)}</b></div><div>Prazo<b>${fmt(x.due)}</b></div><div>Parado há<b>${parado(x)} dias</b></div><div>Cobranças<b>${x.cob} de 3</b></div></div>
+ <h3 class="sec" style="font-size:16px">Impacto no deal · ${IMP[x.imp]}</h3><div class="imp">${x.impx}</div>
+ <h3 class="sec" style="font-size:16px">Documentos recebidos</h3>${x.docs.length?x.docs.map(o=>`<div class="doc"><span>${o[0]}</span><span class="tag t-${o[2]}">${o[1]}</span></div>`).join(''):'<p class="muted">Nenhum documento ainda.</p>'}
+ ${x.sens?'<p class="muted" style="margin-top:6px">Destinatário não sabe da operação: as cobranças usam o modelo neutro, sem citar venda.</p>':''}
+ <h3 class="sec" style="font-size:16px">Histórico</h3><ul class="hist">${x.hist.map(h=>`<li><time>${h[0]}</time><span>${h[1]}</span></li>`).join('')}</ul>`;$('cl').onclick=()=>{$('dr').hidden=true};$('cl').focus()}
+function act(i,j){const x=S.inbox[i],it=S.itens.find(y=>y.id===x.it),lab=x.a[j][0],now='30/11 '+['10:14','10:22','10:31','10:40','10:47','10:55'][i];
+ if(x.it==='FI-01'){const r=$('s'+i).value;it.r=r;it.st='aberto';it.cob=1;it.mov='2026-11-30';it.hist.push(['30/11',`Advogado atribuiu a ${r} · agente enviou cobrança 1`]);x.done=`Atribuído a ${r}. O agente já enviou a primeira cobrança.`}
+ else if(x.it==='CO-02'&&j===0){it.cob++;it.mov='2026-11-30';it.hist.push(['30/11','Cobrança aprovada pelo advogado · enviada 1x']);x.done='Aprovado. Cobrança enviada uma vez, com recibo.'}
+ else if(x.it==='CO-02'){x.done='Negado. Motivo registrado para o aprendizado do sistema.'}
+ else if(x.it==='TR-01'&&j===0){it.hist.push(['30/11','Escalado ao sócio responsável da Beta pelo advogado']);it.mov='2026-11-30';x.done='Escalado ao sócio da Beta. Agente pausou as cobranças deste item.'}
+ else if(x.it==='TR-02'&&j===0){it.docs[0]=['folha_pagamento_out26.pdf','liberado: só cargo e vínculo','ok'];x.done='Liberados só os campos de cargo e vínculo; salários e saúde continuam retidos.'}
+ else if(x.it==='CO-01'&&j===1){it.st='recebido';it.hist.push(['30/11','EBITDA validado pelo assessor financeiro']);x.done='Marcado como validado. Pode ir ao contrato.'}
+ else x.done=lab+'.';
+ S.log.unshift([now,`Advogado: ${lab} · ${it.id}`]);render()}
+function render(){geral();pend();cx();tr();const n=S.inbox.filter(x=>!x.done).length;$('bdg').textContent=n;$('bdg').hidden=!n}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['geral','pend','cx','tr'].forEach(t=>$('v-'+t).hidden=t!==tab)};
+document.body.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;pend();return}const r=e.target.closest('[data-i]');if(r){drawer(r.dataset.i);return}const a=e.target.closest('[data-x]');if(a)act(+a.dataset.x,+a.dataset.j)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dr').hidden=true});
+init();render();
+}
+</script>
+
+</body>
+</html>
