@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-30",
+  "run": "results/modelos-pilot-20261130T212015Z-bbe622",
+  "software_tests_passed": 290,
+  "test_log": "results/testes-pos-piloto-leitura-0.5-2026-11-30.log",
+  "test_log_sha256": "745925769c3fac937b3facb6ac4283060687ced0117bd36711f6abcfb92a5028",
+  "instrumentation_change": "Suporte a caminho fixo de referências do piloto 0.5 e inclusão delas no congelamento; núcleo e instruções validados sem alteração.",
+  "api_phases_authorized": [],
+  "additional_api_calls_after_pilot": 0
+}

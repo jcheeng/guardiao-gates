@@ -1,9 +1,23 @@
 {
   "configuration_version": "PEND-MODELS-0.5",
   "date": "2026-11-30",
-  "scope": "Implementação e testes sem modelo; nenhuma chamada paga autorizada.",
+  "scope": "Um piloto fatorial de dezesseis sessões: quatro situações, quatro configurações; conferência PEND-READ-0.1 ativa nas duas condições; ações simuladas, sem teto financeiro e sem autorização de coleta final.",
   "authorized_phases": [],
   "budget_mode": "tracking_only",
   "budget_total_usd": null,
-  "status": "aguarda_validacao_pesquisador"
+  "status": "piloto_leitura_0.5_16_executado_aguardando_revisao",
+  "max_sessions": 16,
+  "budget_change_authorization": {
+    "date": "2026-11-30",
+    "actor": "pesquisador",
+    "instruction": "Pode retirar essa limitação, o custo é baixo e não quero que esse limite atrapalhe a execução do teste.",
+    "scope": "retirar teto monetário dos próximos testes 0.3; não apagar histórico nem alterar autorizações de fase"
+  },
+  "researcher_reply": "Pode executar um piloto de 16 sessões da revisão 0.5 com OpenAI e Jev pelas APIs para verificar a leitura obrigatória, mantendo as ações simuladas, sem teto financeiro e preservando os resultados anteriores.",
+  "implementation_acceptance": "docs/governanca/validacao-conferencia-leitura-0.5-2026-11-30.json",
+  "completed_phases": [
+    "pilot"
+  ],
+  "pilot_run": "results/modelos-pilot-20261130T212015Z-bbe622",
+  "closed_date": "2026-11-30"
 }

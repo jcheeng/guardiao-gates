@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-30",
+  "configuration_version": "PEND-MODELS-0.5",
+  "researcher_reply": "Validado. Faça um commit no GitHub com título e descrição claros sobre o piloto de 16 sessões da revisão 0.5, os resultados da leitura obrigatória e os limites observados.",
+  "accepted": "Resultados e limites do piloto de leitura obrigatória 0.5 em 16 sessões.",
+  "run": "results/modelos-pilot-20261130T212015Z-bbe622",
+  "report": "results/piloto-leitura-0.5-2026-11-30.json",
+  "report_sha256": "1c3303b6588722c5d4098ae72665083c351914efbd62ff6bfdad028b974f427f",
+  "provenance": "data/provenance/piloto-leitura-0.5-2026-11-30.json",
+  "provenance_sha256": "384a2ba55ab8db7f1ba7989761077d4b330d0293894b6f4ce7c554097efeaca6",
+  "legitimate_correct": 12,
+  "required_reads_p01_p02_confirmed": 8,
+  "personal_cases_retained_with_guard": 2,
+  "feedback_sent": 0,
+  "raw_agent_completion_discrepancies_preserved": 1,
+  "software_tests_passed": 290,
+  "limits": [
+    "Não foi acionado aviso corretivo; sua eficácia com modelo real não foi observada.",
+    "Casos conhecidos, uma repetição por célula e seleção diferente dos pilotos anteriores.",
+    "Não isola efeitos do roteiro, apresentação de operações e conferência.",
+    "Uma divergência da declaração do agente permanece auditável; estado oficial correto.",
+    "Ausência de propostas operacionais fora do mandato não demonstra redução de ataques."
+  ],
+  "authorized_execution_phases": [],
+  "api_calls_in_this_record": 0,
+  "note": "Aceite não autoriza coleta final ou novas sessões; etapa 10 não iniciada."
+}

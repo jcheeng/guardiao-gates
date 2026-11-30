@@ -4,6 +4,9 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 
 ## Apresentação e planejamento
 
+- [Piloto 0.5: leitura obrigatória em 16 sessões, validado pelo pesquisador](../results/resumo-piloto-leitura-0.5.md).
+- [Plano dirigido aos casos antes omitidos e à proteção pessoal](especificacao/piloto-leitura-obrigatoria-0.5-16-sessoes.md).
+
 - [Conferência de leitura 0.5: revisão dos quatro casos e implementação validada](especificacao/conferencia-leitura-obrigatoria-0.5.md).
 
 - [Coleta final 0.4: 40 sessões, estados oficiais e limites, aguardando revisão](../results/resumo-coleta-final-0.4.md).

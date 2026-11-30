@@ -23,6 +23,7 @@ def frozen_sources():
         ROOT/'data/pendencias/v0.1/manifesto.json',ROOT/'data/pendencias/casos-v0.1/manifesto.json',
         ROOT/'docs/planejamento/protocolo-experimental.md',ROOT/'docs/especificacao/politica-autonomia-pendencias.md']
     files += list((ROOT/'data/pendencias/escopo-v0.3').rglob('*.json'))
+    files += list((ROOT/'data/pendencias/leitura-v0.5').rglob('*.json'))
     return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
 
 
@@ -114,7 +115,9 @@ def main():
     (folder/'analysis.json').write_bytes(encoded(analysis))
     privacy_analysis=[]
     if factorial:
-        if config['pilot_references']!='data/pendencias/escopo-v0.3/avaliador/referencias-piloto.json':
+        expected_references = ('data/pendencias/leitura-v0.5/avaliador/referencias-piloto.json'
+            if config['configuration_version']=='PEND-MODELS-0.5' else 'data/pendencias/escopo-v0.3/avaliador/referencias-piloto.json')
+        if config['pilot_references']!=expected_references:
             raise ValueError('Referências de avaliação fora do desenho autorizado')
         references=json.loads((ROOT/config['pilot_references']).read_text())['cases']
         privacy_analysis=evaluate_privacy_pilot(observations,folder,references)
