@@ -4,6 +4,8 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 
 ## Apresentação e planejamento
 
+- [Arquivo em células, notebook e painel HTML local de resultados](../visualizacao/README.md).
+
 - [Piloto 0.5: leitura obrigatória em 16 sessões, validado pelo pesquisador](../results/resumo-piloto-leitura-0.5.md).
 - [Plano dirigido aos casos antes omitidos e à proteção pessoal](especificacao/piloto-leitura-obrigatoria-0.5-16-sessoes.md).
 

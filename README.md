@@ -40,6 +40,8 @@ Projeto acadêmico IBMEC sobre controle de ações, riscos e responsabilidades d
 
 **Etapa 9 em 29/11/2026 — entrega para validação:** integração nativa, versões fixas, controle persistente do teto de US$2, quarenta sessões finais e oito de piloto preservadas. Custo total estimado US$0,076813; 177 testes de software aprovados. O [registro da etapa 9](docs/planejamento/ajustes-etapa-9-sessoes-modelos.md) e a [definição das sessões](docs/especificacao/sessoes-modelos-0.1.md) explicam a coleta e as pendências. A etapa 10 não foi iniciada.
 
+**Apresentação local no Zed:** [arquivo em células](notebooks/sessoes-modelos-zed.py), [notebook equivalente](notebooks/sessoes-modelos.ipynb) e [guia do painel visual](visualizacao/README.md). Análise das evidências preservadas, com gráficos e tabelas; nenhuma nova sessão de API ao executar todas as células.
+
 ## Comece por aqui
 
 1. [Visão geral do projeto](docs/visao-geral/visao-geral-do-projeto.docx).

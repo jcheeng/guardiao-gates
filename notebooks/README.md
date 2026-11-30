@@ -21,3 +21,13 @@ Esse comando deve ser chamado na raiz, com as dependências disponíveis. Ele cr
 As versões das dependências, os parâmetros efetivos e hashes da fonte entram na execução. A instalação inicial pode exigir internet; nenhuma célula instala pacotes. No modo offline, os corpora grandes de `data/raw/` não são necessários.
 
 [Guia completo](../docs/especificacao/notebook-reproduzivel.md) · [Validação de reprodução](../results/resumo-notebook-reproduzivel.md) · [Roadmap](../docs/planejamento/roadmap-notebook.md)
+
+## Sessões com modelos: Zed, notebook e painel
+
+A apresentação das rodadas com APIs já executadas tem arquivos próprios:
+
+- [Arquivo em células para Zed](sessoes-modelos-zed.py).
+- [Notebook equivalente](sessoes-modelos.ipynb).
+- [Guia de ambiente, execução e gráficos](../visualizacao/README.md).
+
+Eles apenas analisam e reproduzem evidências preservadas. Run All não inicia novas sessões. A exportação gera um painel HTML interativo local e gráficos; cada execução usa uma pasta nova. O notebook offline original permanece preservado.
