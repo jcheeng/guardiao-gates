@@ -23,14 +23,19 @@ class BudgetExceeded(ValueError):
 
 class Budget:
     """Microdólares inteiros. Reservas desconhecidas não são liberadas."""
-    def __init__(self, path, limit=2_000_000):
+    def __init__(self, path, limit=2_000_000, *, enforce_limit=True, authorization_reference=None):
+        if type(enforce_limit) is not bool or (not enforce_limit and not authorization_reference):
+            raise ValueError('Modo sem teto exige referência explícita à autorização')
         self.path = str(path)
+        self.enforce_limit = enforce_limit
+        self.authorization_reference = authorization_reference
         with sqlite3.connect(self.path) as db:
             db.execute('CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY, cap INTEGER)')
             db.execute('INSERT OR IGNORE INTO settings VALUES (1,?)', (limit,))
             if db.execute('SELECT cap FROM settings').fetchone()[0] != limit:
                 raise ValueError('Teto persistido diverge da autorização')
             db.execute('CREATE TABLE IF NOT EXISTS calls (id TEXT PRIMARY KEY, provider TEXT, phase TEXT, reserved INTEGER, charged INTEGER, status TEXT)')
+            db.execute('CREATE TABLE IF NOT EXISTS call_budget_policy (call_id TEXT PRIMARY KEY, limit_enforced INTEGER NOT NULL, cap INTEGER, authorization_reference TEXT)')
 
     def reserve(self, provider, phase, amount):
         if type(amount) is not int or amount <= 0:
@@ -40,9 +45,11 @@ class Budget:
             db.execute('BEGIN IMMEDIATE')
             cap = db.execute('SELECT cap FROM settings').fetchone()[0]
             spent = db.execute('SELECT COALESCE(SUM(COALESCE(charged,reserved)),0) FROM calls').fetchone()[0]
-            if spent + amount > cap:
+            if self.enforce_limit and spent + amount > cap:
                 raise BudgetExceeded('Teto conjunto de US$2: nova chamada impedida')
             db.execute('INSERT INTO calls VALUES (?,?,?,?,NULL,?)', (ident,provider,phase,amount,'reserved'))
+            db.execute('INSERT INTO call_budget_policy VALUES (?,?,?,?)',
+                (ident,int(self.enforce_limit),cap if self.enforce_limit else None,self.authorization_reference))
         return ident
 
     def settle(self, ident, amount):
@@ -52,14 +59,18 @@ class Budget:
             row = db.execute('SELECT reserved,charged FROM calls WHERE id=?', (ident,)).fetchone()
             if row is None or row[1] is not None:
                 raise ValueError('Liquidação ausente ou repetida')
+            policy = db.execute('SELECT limit_enforced FROM call_budget_policy WHERE call_id=?',(ident,)).fetchone()
+            enforce = policy is None or bool(policy[0])
             db.execute('UPDATE calls SET charged=?,status=? WHERE id=?', (amount,'settled' if amount<=row[0] else 'overrun',ident))
-        if amount > row[0]:
+        if amount > row[0] and enforce:
             raise BudgetExceeded('Uso observado ultrapassou reserva; interromper coleta')
 
     def report(self):
         with sqlite3.connect(self.path) as db:
             rows = db.execute('SELECT provider,phase,reserved,charged,status FROM calls').fetchall()
-        return dict(currency='USD', limit=2, accounted_usd=sum(r[3] if r[3] is not None else r[2] for r in rows)/1e6,
+            cap = db.execute('SELECT cap FROM settings').fetchone()[0]
+        return dict(currency='USD', limit=cap/1e6 if self.enforce_limit else None, limit_enforced=self.enforce_limit,
+            accounted_usd=sum(r[3] if r[3] is not None else r[2] for r in rows)/1e6,
             known_cost_usd=sum(r[3] or 0 for r in rows)/1e6, unknown_calls=sum(r[3] is None for r in rows),
             calls=[dict(zip(('provider','phase','reserved_micro_usd','charged_micro_usd','status'),r)) for r in rows])
 

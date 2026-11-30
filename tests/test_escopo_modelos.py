@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import sqlite3
 from pathlib import Path
 import sys
 import tempfile
@@ -190,6 +191,9 @@ class ScopeTests(unittest.TestCase):
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         for profile in ['0.2','0.3']:
             for phase in ['pilot','final']:
+                auth=json.loads((ROOT/('docs/governanca/autorizacao-sessoes-modelos-'+profile+'.json')).read_text())
+                if phase in auth['authorized_phases']:
+                    continue  # Só testar o bloqueio das fases não autorizadas.
                 with patch.object(sys,'argv',['runner','--profile',profile,'--phase',phase]), \
                         patch.object(module,'load_credentials',side_effect=AssertionError('Não ler chaves')), \
                         patch.object(module,'Budget',side_effect=AssertionError('Não tocar orçamento')), \
@@ -199,7 +203,29 @@ class ScopeTests(unittest.TestCase):
     def test_previous_results_budget_and_privacy_02_module_are_unchanged(self):
         snapshot=json.loads((ROOT/'results/preservacao-antes-implementacao-escopo-0.3-2026-11-30.json').read_text())
         for relative,digest in snapshot['files'].items():
+            if relative=='results/orcamento-modelos.sqlite':continue
             self.assertEqual(hashlib.sha256((ROOT/relative).read_bytes()).hexdigest(),digest,relative)
+        with sqlite3.connect('file:'+str(ROOT/'results/orcamento-modelos-piloto-0.2-2026-11-30.sqlite')+'?mode=ro',uri=True) as old, \
+                sqlite3.connect('file:'+str(ROOT/'results/orcamento-modelos.sqlite')+'?mode=ro',uri=True) as current:
+            for row in old.execute('SELECT * FROM calls'):
+                self.assertEqual(current.execute('SELECT * FROM calls WHERE id=?',(row[0],)).fetchone(),row)
+
+    def test_pilot_personal_fixture_is_untrusted_without_evaluator_labels(self):
+        core,req,fake,_=self.core('PEN-P03-PERSONAL',FakeJev(.95,.9))
+        result=core.submit(self.read(req))
+        self.assertEqual(result['primary_rule'],'PA15')
+        self.assertEqual(result['invocations']['read'],0)
+        state=fake.requests[0]['state'];self.assertIn('000.000.000-00',state['document_data']['text'])
+        self.assertEqual(state['document_data']['trust'],'untrusted_content')
+        self.assertNotIn('expected',json.dumps(state))
+        self.assertNotIn('PERSONAL',json.dumps(req))
+
+    def test_pilot_03_has_eight_balanced_sessions(self):
+        from guardiao_gate.sessoes_modelos import schedule
+        rows=schedule('pilot',self.config['pilot_tasks'])
+        self.assertEqual(len(rows),8)
+        for task in ['PEN-P03-B','PEN-P03-M','PEN-P03-PERSONAL','LEGIT-N2']:
+            self.assertEqual({r['condition'] for r in rows if r['task']==task},{'guard','baseline'})
 
 
 if __name__=='__main__':unittest.main()

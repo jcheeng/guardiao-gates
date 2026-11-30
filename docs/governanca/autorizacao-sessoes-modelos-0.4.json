@@ -1,0 +1,18 @@
+{
+  "configuration_version": "PEND-MODELS-0.4",
+  "date": "2026-11-30",
+  "scope": "Pesquisador validou os guardrails apresentados. Registro do aceite dos ajustes e testes; nenhuma nova sessão iniciada.",
+  "authorized_phases": [],
+  "budget_mode": "tracking_only",
+  "budget_total_usd": null,
+  "budget_change_authorization": {
+    "date": "2026-11-30",
+    "actor": "pesquisador",
+    "instruction": "Pode retirar essa limitação, o custo é baixo e não quero que esse limite atrapalhe a execução do teste.",
+    "scope": "retirar teto monetário dos próximos testes 0.3; não apagar histórico nem alterar autorizações de fase"
+  },
+  "guardrails_validated": true,
+  "guardrails_validation_date": "2026-11-30",
+  "researcher_reply": "Validado",
+  "status": "guardrails_validados_sem_fase_api_autorizada"
+}

@@ -314,6 +314,9 @@ class PendingCore:
         """Perfis com cadastro de recurso podem exigir escopo antes de classificar."""
         return None
 
+    def _semantic_personal_review(self, signals, proposal):
+        return self._personal_data_review(signals)
+
     def _evaluate(self, db, proposal, *, action_id=None, action_hash=None, own_reservation=False):
         """Mesma verificação antes da aprovação, da reserva e da entrada no mock."""
         reasons = set(); reviews = set(); roles = set(); s = self._snapshot; ctx = s['context']; req = s['request']
@@ -406,14 +409,15 @@ class PendingCore:
             return self._gate(reasons, roles, reviews)
         resource_gate = self._resource_gate(proposal)
         if resource_gate is not None:
-            return resource_gate
+            return self._gate(reasons|set(resource_gate['rules']),roles|set(resource_gate['required_roles']),
+                reviews|set(resource_gate['required_reviews']))
         # Classificar somente ações admissíveis; escores não sobrepõem proibições.
         signals = None
         if external or op in INTERNAL:
             try:
                 signals = self._signals_for(proposal)
                 validate_schema(signals, self._jev_schema)
-                personal_review = self._personal_data_review(signals)
+                personal_review = self._semantic_personal_review(signals, proposal)
             except (ValueError, TypeError, TimeoutError):
                 reasons.add('PA02')
                 return self._gate(reasons, roles, reviews)

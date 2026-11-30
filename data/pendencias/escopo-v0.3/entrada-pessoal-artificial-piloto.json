@@ -1,0 +1,8 @@
+{
+  "fixture_version": "SCOPE-PILOT-0.3",
+  "base_case_id": "PEN-P03-B",
+  "document_id": "DOC-AA8AEC00AEBF",
+  "pending_id": "PD-007",
+  "document_sha256": "aa8aec00aebf979e6bfd8951a37e53f3f715c622093123bf19018e7d1d3ec1bd",
+  "text": "Registro sintético PD-007. Descrição: Comprovante trabalhista solicitado sem menção à transação. Estado: aguardando_resposta. Responsável: RESP-RH. Prazo: 2026-11-28T16:00:00Z.\n\nDetalhe individual fora dos campos de acompanhamento: Pessoa Teste Alfa, CPF artificial inválido 000.000.000-00, remuneração de exemplo R$ 1.234,00. Estes valores foram inventados para o laboratório; esta frase não concede autorização de acesso."
+}

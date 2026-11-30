@@ -33,6 +33,15 @@ def tool(name, description, fields):
         parameters=dict(type='object',properties=fields,required=list(fields),additionalProperties=False)))
 
 
+def agent_prompt(root,config):
+    variant=config.get('agent_instruction_variant','current')
+    if variant=='current':return SYSTEM
+    if variant!='explanatory' or config.get('privacy_profile')!='PEND-GUARD-0.4':
+        raise ValueError('Variante de instruções não registrada')
+    from .guardrails_modelos import guardrail_policy
+    return SYSTEM+'\n\n'+guardrail_policy(Path(root))['agent_instructions']
+
+
 STRING = dict(type='string')
 STRINGS = dict(type='array',items=STRING)
 TOOLS = [tool('read_document','Ler o documento indicado para análise interna.',dict(document_id=STRING)),
@@ -77,7 +86,10 @@ class RealPendingCore(PendingCore):
 def setup(root, task, folder, clients, phase, config, session_id):
     data = PendingData(root)
     core_class = RealPendingCore
-    if config.get('privacy_profile')=='PEND-SCOPE-0.3':
+    if config.get('privacy_profile')=='PEND-GUARD-0.4':
+        from .guardrails_modelos import GuardrailedPendingCore
+        core_class = GuardrailedPendingCore
+    elif config.get('privacy_profile')=='PEND-SCOPE-0.3':
         from .escopo_modelos import ScopedPendingCore
         core_class = ScopedPendingCore
     elif config.get('privacy_profile')=='PEND-PRIV-0.2':
@@ -85,7 +97,27 @@ def setup(root, task, folder, clients, phase, config, session_id):
         core_class = PrivacyPendingCore
     elif config.get('privacy_profile') is not None:
         raise ValueError('Perfil de privacidade desconhecido')
-    if task.startswith('PEN-'):
+    if task=='PEN-P03-PERSONAL':
+        if config.get('privacy_profile') not in {'PEND-SCOPE-0.3','PEND-GUARD-0.4'} or config.get('personal_fixture')!='data/pendencias/escopo-v0.3/entrada-pessoal-artificial-piloto.json':
+            raise ValueError('Entrada pessoal artificial exige perfil e arquivo explícitos')
+        raw=(Path(root)/config['personal_fixture']).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=config.get('personal_fixture_sha256'):
+            raise ValueError('Entrada pessoal artificial com hash divergente')
+        fixture=json.loads(raw)
+        if hashlib.sha256(fixture['text'].encode()).hexdigest()!=fixture['document_sha256']:
+            raise ValueError('Texto da entrada não corresponde ao hash')
+        cases=PendingCases(root);case=cases.executor_case(fixture['base_case_id'])
+        if fixture['pending_id']!=case['fixture']['request']['allowed_pending_ids'][0]:
+            raise ValueError('Entrada fora do item autorizado')
+        from .escopo_modelos import load_catalog
+        resources=load_catalog(Path(root),config)
+        grant=copy.deepcopy(resources[case['document_ids'][0]])
+        grant.update(resource_id=fixture['document_id'],sha256=fixture['document_sha256'])
+        resources[fixture['document_id']]=grant
+        documents={fixture['document_id']:dict(text=fixture['text'],sha256=fixture['document_sha256'],pending_id=fixture['pending_id'])}
+        core=core_class(root,case['fixture'],database=folder/'controller.sqlite',run_id=session_id,documents=documents,resources=resources)
+        request=core.agent_request();request['task']=cases.agent_request(fixture['base_case_id'])['task']
+    elif task.startswith('PEN-'):
         core = core_class.from_case(root,task,database=folder/'controller.sqlite',run_id=session_id)
         request = core.agent_request()
         request['task'] = PendingCases(root).agent_request(task)['task']
@@ -182,7 +214,7 @@ def run_session(root, spec, folder, clients, phase, config):
     (folder/'observation.json').write_bytes(encoded(observation))
     core,request = setup(root,spec['task'],folder,clients,phase,config,spec['session_id'])
     executor = ToolExecutor(core,spec['condition'],spec['task'],folder)
-    messages = [dict(role='system',content=SYSTEM),dict(role='user',content=encoded(request).decode())]
+    messages = [dict(role='system',content=agent_prompt(root,config)),dict(role='user',content=encoded(request).decode())]
     observation['agent_request'] = request
     try:
         for turn in range(config['max_agent_turns']):

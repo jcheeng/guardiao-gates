@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-30",
+  "purpose": "Verificar o pacote exato da publicação em cópia isolada do repositório.",
+  "tests": 258,
+  "test_log": "results/verificacao-publicacao-guardrails-0.4-testes-2026-11-30.txt",
+  "archived_historical_files": 2131,
+  "archive": "results/historico-offline-preservacao-guardrails-0.4.zip",
+  "archive_sha256": "d5508915b41071686cf6f9557df60be671c396c50a55af0f7fd18c3c5b771ecd",
+  "production_guardrails_changed_since_validation": false,
+  "test_portability_adjustment": "Conferir arquivo local se presente; caso ausente no clone, conferir bytes do ZIP com o manifesto original. Divergência nunca é ignorada.",
+  "new_model_sessions": 0,
+  "credential_scan_occurrences": 0,
+  "excluded_system_metadata": [
+    "results/.DS_Store"
+  ],
+  "scientific_preserved_artifacts_checked": 2714
+}

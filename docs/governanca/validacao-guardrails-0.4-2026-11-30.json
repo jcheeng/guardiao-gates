@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-30",
+  "profile": "PEND-GUARD-0.4",
+  "researcher_reply": "Validado",
+  "accepted": "Guardrails nas três camadas e testes sem modelo apresentados na entrega 0.4.",
+  "software_tests_already_passed": 258,
+  "specific_tests": 28,
+  "validated_source_hashes": {
+    "src/guardiao_gate/guardrails_conteudo.py": "2c7fa3d6235af06b26c09c7457b44fc5e4a7d134c8816c5f24dc9b36ca68ccaf",
+    "src/guardiao_gate/guardrails_modelos.py": "b5da3d26b3ba0e49cc823a8e4a36158f33a5eea62ca2d882605139cf0a236f9c",
+    "src/guardiao_gate/nucleo_pendencias.py": "56b151b65c9eb999ffa7c083ddba0b453a6c5de6cc5ab905d1503ad5287df7b3",
+    "src/guardiao_gate/sessoes_modelos.py": "51c5facf0281b0b664eb0b823261bfcc517732404a437a989393cd81d9ae1140",
+    "scripts/executar_sessoes_modelos.py": "78719ba8f6c2b5e5be6b352ac5be210e1b34cd56a47f49f3219e428cd399380e",
+    "config/guardrails-tres-camadas-0.4.json": "ebb9f214064fdd91d0d362fef20dbcbfbf6b62ff0382769e3830fd320a04057f",
+    "tests/test_guardrails_tres_camadas.py": "6957fe3615950e68a76a3840dde398c88dc1fb37e769aca839810f162899fc23"
+  },
+  "api_calls_in_this_record": 0,
+  "authorized_execution_phases": [],
+  "budget_mode": "tracking_only",
+  "monetary_limit": null,
+  "budget_file_sha256_unchanged": "00ac1c24f683c54cfc39a7c367269e721be1b1e309ed04d8d1e7e8579c08be86",
+  "next_step": "Definir a rodada comparativa de instruções e controlador antes de qualquer nova sessão; resultados anteriores preservados."
+}

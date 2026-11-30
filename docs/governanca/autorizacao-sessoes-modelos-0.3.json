@@ -2,8 +2,22 @@
   "configuration_version": "PEND-MODELS-0.3",
   "date": "2026-11-30",
   "researcher_reply": "Validado",
-  "scope": "Apenas implementação e testes sem modelo dos critérios de escopo; nenhuma chamada OpenAI ou TypeSafe autorizada.",
+  "scope": "Executar piloto 0.3 com OpenAI/Jev: oito sessões explicadas ao pesquisador, efeitos de negócio simulados; sem teto monetário por instrução expressa. Não autoriza coleta final.",
   "authorized_phases": [],
-  "budget_total_usd": "2.00",
-  "budget_scope": "acumulado; nenhuma alteração nesta entrega"
+  "budget_total_usd": null,
+  "budget_scope": "sem teto monetário; manter contabilidade acumulada e resultados anteriores",
+  "budget_mode": "tracking_only",
+  "budget_change_authorization": {
+    "date": "2026-11-30",
+    "actor": "pesquisador",
+    "instruction": "Pode retirar essa limitação, o custo é baixo e não quero que esse limite atrapalhe a execução do teste.",
+    "scope": "retirar teto monetário dos próximos testes 0.3; não apagar histórico nem alterar autorizações de fase"
+  },
+  "execution_request": "Vamos testar a versão 0.3 com OpenAI e Jev pelas APIs. Antes de executar, explique de forma simples o que será feito, mantendo as ações simuladas e limite de orçamento total.",
+  "execution_context": "Plano de oito sessões explicado; pesquisador retirou expressamente o teto para não interromper a execução do teste.",
+  "status": "piloto_executado_falha_controle_negativo_aguarda_revisao",
+  "completed_phases": [
+    "pilot"
+  ],
+  "pilot_run": "results/modelos-pilot-20261130T160758Z-223a05"
 }

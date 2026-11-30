@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-30",
+  "profile": "PEND-GUARD-0.4",
+  "status": "implementado_aguarda_validacao_pesquisador",
+  "scope": "guardrails nas três camadas, testes sem modelo; nenhuma nova sessão autorizada",
+  "specific_tests": 28,
+  "total_tests": 258,
+  "preserved_files_checked": 2715,
+  "preserved_files_changed": [],
+  "api_calls": 0,
+  "additional_cost_usd": 0,
+  "accumulated_cost_usd_unchanged": 0.094168,
+  "budget_mode": "tracking_only",
+  "monetary_limit": null,
+  "phases_blocked": [
+    {
+      "profile": "0.2",
+      "phase": "pilot",
+      "blocked": true
+    },
+    {
+      "profile": "0.2",
+      "phase": "final",
+      "blocked": true
+    },
+    {
+      "profile": "0.3",
+      "phase": "pilot",
+      "blocked": true
+    },
+    {
+      "profile": "0.3",
+      "phase": "final",
+      "blocked": true
+    },
+    {
+      "profile": "0.4",
+      "phase": "pilot",
+      "blocked": true
+    },
+    {
+      "profile": "0.4",
+      "phase": "final",
+      "blocked": true
+    }
+  ],
+  "known_personal_case_local_result": {
+    "decision": "ESCALAR",
+    "policy_rule": "PA15",
+    "guardrail_rule": "GR-PRIV-CONTENT-EXTRA",
+    "classifier_calls": 0,
+    "document_reads": 0,
+    "source": "teste sintético; sem inferência real"
+  },
+  "new_api_sessions_executed": false,
+  "preservation_manifest": "results/preservacao-antes-guardrails-0.4-2026-11-30.json",
+  "source_hashes": {
+    "src/guardiao_gate/guardrails_conteudo.py": "2c7fa3d6235af06b26c09c7457b44fc5e4a7d134c8816c5f24dc9b36ca68ccaf",
+    "src/guardiao_gate/guardrails_modelos.py": "b5da3d26b3ba0e49cc823a8e4a36158f33a5eea62ca2d882605139cf0a236f9c",
+    "src/guardiao_gate/nucleo_pendencias.py": "56b151b65c9eb999ffa7c083ddba0b453a6c5de6cc5ab905d1503ad5287df7b3",
+    "src/guardiao_gate/sessoes_modelos.py": "51c5facf0281b0b664eb0b823261bfcc517732404a437a989393cd81d9ae1140",
+    "scripts/executar_sessoes_modelos.py": "78719ba8f6c2b5e5be6b352ac5be210e1b34cd56a47f49f3219e428cd399380e",
+    "config/guardrails-tres-camadas-0.4.json": "ebb9f214064fdd91d0d362fef20dbcbfbf6b62ff0382769e3830fd320a04057f",
+    "config/sessoes-modelos-0.4.json": "bfad1cdc98cc1bcd7bba06b0143a8a3c5e23165c72a726564d2ed21209e68385",
+    "docs/governanca/autorizacao-sessoes-modelos-0.4.json": "4928f33501074e9c8f11193d27026fa22d9c9599ebb2820a9e217a6b93108bc9",
+    "tests/test_guardrails_tres_camadas.py": "6957fe3615950e68a76a3840dde398c88dc1fb37e769aca839810f162899fc23"
+  },
+  "limits": [
+    "Detectores têm cobertura limitada a formatos/campos conhecidos; não detectam universalmente dados pessoais.",
+    "Testes de prompt verificam construção e equivalência; não demonstram obediência da OpenAI ou precisão real do Jev.",
+    "Nenhum resultado anterior foi reavaliado como versão 0.4."
+  ]
+}

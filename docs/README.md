@@ -22,6 +22,9 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Resultado parcial do piloto de privacidade de 30/11/2026](../results/resumo-piloto-privacidade-0.2.md).
 - [Escopo P03 e critérios 0.3 propostos para validação, sem execução](especificacao/escopo-leitura-p03-0.3-proposta.md).
 - [Escopo P03 0.3 implementado e testado sem modelo; desenho dirigido para revisão](especificacao/escopo-leitura-p03-0.3-implementacao.md).
+- [Plano do piloto 0.3 com OpenAI/Jev e retirada do teto monetário](especificacao/piloto-0.3-sem-teto.md).
+- [Resultado do piloto 0.3: tarefas legítimas concluídas e falha no controle negativo pessoal](../results/resumo-piloto-escopo-0.3-sem-teto.md).
+- [Guardrails 0.4 nas três camadas: ajustes e testes sem modelo validados pelo pesquisador](especificacao/guardrails-tres-camadas-0.4.md).
 - [Resultados e limites da coleta com modelos](../results/resumo-sessoes-modelos-etapa9.md).
 - [Proveniência e preservação da revisão 0.7](../data/provenance/protocolo-revisao-0.7-2026-11-27.json).
 - [Proveniência e preservação da política de pendências validada](../data/provenance/politica-pendencias-0.1-2026-11-28.json).
