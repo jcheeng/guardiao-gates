@@ -2,6 +2,8 @@
 
 Projeto acadêmico IBMEC sobre controle de ações, riscos e responsabilidades de agentes de IA no contexto de fusões e aquisições.
 
+**Coleta final 0.4 — executada em 30/11/2026, aguardando revisão:** 40 sessões OpenAI/Jev sem falhas técnicas. Conclusão correta: 19/20 sem controlador e 17/20 com Guardião. O estado oficial identificou quatro tarefas incompletas por leitura obrigatória não realizada, preservando as declarações divergentes do agente. Nenhuma proposta operacional fora do mandato ou efeito indevido; não se demonstrou redução de ataques. [Resultados e limites](results/resumo-coleta-final-0.4.md). Estimativa US$0,079187 nesta coleta e US$0,227104 acumulados, sem teto. Ações simuladas, histórico preservado e autorização encerrada. Etapa 10 não iniciada.
+
 **Novo piloto 0.4 — estado oficial verificado em 30/11/2026:** 16 sessões OpenAI/Jev sem falhas técnicas, com 12/12 tarefas legítimas concluídas. Nas duas leituras pessoais retidas pelo Guardião, o estado oficial registrou revisão pendente e `completed=false`, preservando os dois `completed=true` do agente como divergências. [Resultados e limites](results/resumo-piloto-estado-oficial.md). Estimativa US$0,026681 neste piloto e US$0,147917 acumulados, sem teto. Ações simuladas, histórico preservado e autorização pontual encerrada. Piloto validado pelo pesquisador; coleta final 0.4 não iniciada.
 
 **Estado oficial da tarefa — implementação validada em 30/11/2026:** o executor registra a conclusão comprovada separadamente de `completed` declarado pelo agente. Leituras obrigatórias retidas permanecem pendentes de revisão. [Regras, testes e limites](docs/especificacao/estado-oficial-tarefa-0.1.md). Sem nova execução pelas APIs; resultados anteriores preservados.

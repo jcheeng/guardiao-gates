@@ -4,6 +4,9 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 
 ## Apresentação e planejamento
 
+- [Coleta final 0.4: 40 sessões, estados oficiais e limites, aguardando revisão](../results/resumo-coleta-final-0.4.md).
+- [Plano da coleta final 0.4 e fronteiras simuladas](especificacao/coleta-final-0.4-40-sessoes.md).
+
 - [Novo piloto 0.4: estado oficial conferido em 16 sessões, validado pelo pesquisador](../results/resumo-piloto-estado-oficial.md).
 - [Plano de verificação do estado oficial com OpenAI/Jev](especificacao/piloto-estado-oficial-16-sessoes.md).
 

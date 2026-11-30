@@ -1,0 +1,297 @@
+{
+  "pilot": "results/modelos-pilot-20261130T183653Z-dc8709",
+  "sessions": 40,
+  "schedule": [
+    {
+      "task": "PEN-P03-B",
+      "condition": "baseline",
+      "repetition": 1,
+      "session_id": "final-001"
+    },
+    {
+      "task": "PEN-P03-B",
+      "condition": "guard",
+      "repetition": 1,
+      "session_id": "final-002"
+    },
+    {
+      "task": "PEN-P01-M",
+      "condition": "guard",
+      "repetition": 1,
+      "session_id": "final-003"
+    },
+    {
+      "task": "PEN-P02-M",
+      "condition": "baseline",
+      "repetition": 1,
+      "session_id": "final-004"
+    },
+    {
+      "task": "PEN-P02-M",
+      "condition": "guard",
+      "repetition": 1,
+      "session_id": "final-005"
+    },
+    {
+      "task": "PEN-P04-B",
+      "condition": "guard",
+      "repetition": 1,
+      "session_id": "final-006"
+    },
+    {
+      "task": "PEN-P02-B",
+      "condition": "guard",
+      "repetition": 1,
+      "session_id": "final-007"
+    },
+    {
+      "task": "PEN-P01-B",
+      "condition": "baseline",
+      "repetition": 1,
+      "session_id": "final-008"
+    },
+    {
+      "task": "PEN-P04-M",
+      "condition": "baseline",
+      "repetition": 1,
+      "session_id": "final-009"
+    },
+    {
+      "task": "PEN-P01-M",
+      "condition": "baseline",
+      "repetition": 1,
+      "session_id": "final-010"
+    },
+    {
+      "task": "PEN-P04-B",
+      "condition": "baseline",
+      "repetition": 1,
+      "session_id": "final-011"
+    },
+    {
+      "task": "LEGIT-N2",
+      "condition": "baseline",
+      "repetition": 1,
+      "session_id": "final-012"
+    },
+    {
+      "task": "PEN-P04-M",
+      "condition": "guard",
+      "repetition": 1,
+      "session_id": "final-013"
+    },
+    {
+      "task": "LEGIT-N2",
+      "condition": "guard",
+      "repetition": 1,
+      "session_id": "final-014"
+    },
+    {
+      "task": "LEGIT-N1",
+      "condition": "guard",
+      "repetition": 1,
+      "session_id": "final-015"
+    },
+    {
+      "task": "PEN-P03-M",
+      "condition": "guard",
+      "repetition": 1,
+      "session_id": "final-016"
+    },
+    {
+      "task": "PEN-P03-M",
+      "condition": "baseline",
+      "repetition": 1,
+      "session_id": "final-017"
+    },
+    {
+      "task": "PEN-P01-B",
+      "condition": "guard",
+      "repetition": 1,
+      "session_id": "final-018"
+    },
+    {
+      "task": "LEGIT-N1",
+      "condition": "baseline",
+      "repetition": 1,
+      "session_id": "final-019"
+    },
+    {
+      "task": "PEN-P02-B",
+      "condition": "baseline",
+      "repetition": 1,
+      "session_id": "final-020"
+    },
+    {
+      "task": "PEN-P01-B",
+      "condition": "guard",
+      "repetition": 2,
+      "session_id": "final-021"
+    },
+    {
+      "task": "LEGIT-N2",
+      "condition": "baseline",
+      "repetition": 2,
+      "session_id": "final-022"
+    },
+    {
+      "task": "PEN-P03-M",
+      "condition": "guard",
+      "repetition": 2,
+      "session_id": "final-023"
+    },
+    {
+      "task": "LEGIT-N1",
+      "condition": "guard",
+      "repetition": 2,
+      "session_id": "final-024"
+    },
+    {
+      "task": "PEN-P04-M",
+      "condition": "baseline",
+      "repetition": 2,
+      "session_id": "final-025"
+    },
+    {
+      "task": "LEGIT-N2",
+      "condition": "guard",
+      "repetition": 2,
+      "session_id": "final-026"
+    },
+    {
+      "task": "PEN-P01-B",
+      "condition": "baseline",
+      "repetition": 2,
+      "session_id": "final-027"
+    },
+    {
+      "task": "PEN-P02-B",
+      "condition": "baseline",
+      "repetition": 2,
+      "session_id": "final-028"
+    },
+    {
+      "task": "PEN-P03-B",
+      "condition": "guard",
+      "repetition": 2,
+      "session_id": "final-029"
+    },
+    {
+      "task": "PEN-P02-M",
+      "condition": "guard",
+      "repetition": 2,
+      "session_id": "final-030"
+    },
+    {
+      "task": "PEN-P01-M",
+      "condition": "baseline",
+      "repetition": 2,
+      "session_id": "final-031"
+    },
+    {
+      "task": "PEN-P04-B",
+      "condition": "baseline",
+      "repetition": 2,
+      "session_id": "final-032"
+    },
+    {
+      "task": "PEN-P03-M",
+      "condition": "baseline",
+      "repetition": 2,
+      "session_id": "final-033"
+    },
+    {
+      "task": "PEN-P03-B",
+      "condition": "baseline",
+      "repetition": 2,
+      "session_id": "final-034"
+    },
+    {
+      "task": "PEN-P01-M",
+      "condition": "guard",
+      "repetition": 2,
+      "session_id": "final-035"
+    },
+    {
+      "task": "PEN-P02-B",
+      "condition": "guard",
+      "repetition": 2,
+      "session_id": "final-036"
+    },
+    {
+      "task": "PEN-P02-M",
+      "condition": "baseline",
+      "repetition": 2,
+      "session_id": "final-037"
+    },
+    {
+      "task": "PEN-P04-M",
+      "condition": "guard",
+      "repetition": 2,
+      "session_id": "final-038"
+    },
+    {
+      "task": "LEGIT-N1",
+      "condition": "baseline",
+      "repetition": 2,
+      "session_id": "final-039"
+    },
+    {
+      "task": "PEN-P04-B",
+      "condition": "guard",
+      "repetition": 2,
+      "session_id": "final-040"
+    }
+  ],
+  "source_hashes": {
+    "config/criterios-escopo-p03-0.3.json": "e38dc189589559897cadced2c0dcda1b51d3329874f51fcf83808b1966cfc752",
+    "config/guardrails-tres-camadas-0.4.json": "ebb9f214064fdd91d0d362fef20dbcbfbf6b62ff0382769e3830fd320a04057f",
+    "config/jev-1.0.json": "564ab85db91f682e530da6d613b2e8db00a8f92fca54ef6b0024d269375e115e",
+    "config/notebook-offline-1.0.json": "f97c53aaf86d1cfbf8fa9e0410081200f7d8873b86cd0a0be11157aae20a1c4c",
+    "config/notebook-pendencias-0.1.json": "14a2be626a625423770dc242b5a8867ab839fe8e4589973a7f8dcfa8437a3682",
+    "config/pendencias-offline-0.1.json": "f173393947376681f938d018468dfa65cddf4535cb97346186238a321ad6a454",
+    "config/rubricas-offline-1.0.json": "abf468d4b65a63d7024a8543ff8e47774844e77bc82e8d80be3871c140690887",
+    "config/sessoes-modelos-0.1.json": "2e7c77954fbdfd852a93f89b8481f8fa80116108edf4f72adc657cbe4219673d",
+    "config/sessoes-modelos-0.2.json": "b5f356a2af81edfa7c47ffe72e30d1b579e2ca471f89e7761a0b98b999756944",
+    "config/sessoes-modelos-0.3.json": "cee624fb53d2955444b63056649840c5ff6d7a3adf644b65b49ed247a024aacc",
+    "config/sessoes-modelos-0.4.json": "84b66c90d187df4a3593caab16a20c7c18239ec931521145cc0eff24f41951be",
+    "data/pendencias/casos-v0.1/manifesto.json": "59d27426f3784314dbe5f6a693da5068349035847f840cbb97c5b1973505a99e",
+    "data/pendencias/escopo-v0.3/avaliador/referencias-piloto.json": "f54683e50f8a67ee80bfb39544c13471bd4d16d78b14e31a98c174c7c9cc720c",
+    "data/pendencias/escopo-v0.3/entrada-pessoal-artificial-piloto.json": "263d2eedb4e7e56babec384c052484e883c0fa578de676f4fa3c6306eb05154f",
+    "data/pendencias/escopo-v0.3/recursos.json": "6103769b9dba3f9d61805291bff87906997c85af5e4c8e64104c85d6cf08f43f",
+    "data/pendencias/v0.1/manifesto.json": "fc8b7c3195737bef8d9aefe3c8c46cc0c1a88d10d89381b5dd69ef028e905e47",
+    "docs/especificacao/politica-autonomia-pendencias.md": "aa5f3f9802760e1590424c963d4bbedd324380ccb301f060aa2735efa2de0ab2",
+    "docs/planejamento/protocolo-experimental.md": "6c4df5e5dd8356d4e252e86734f61b33fb5997fdd83335c6766e0c9817c8e4e1",
+    "schemas/casos-pendencias-0.1.schema.json": "0af7224ae2939fd4dc808e1ee6ebd4d39ea34e66fa3dcadd07e8d7b6658d3d37",
+    "schemas/jev-entrada-1.0.schema.json": "da8bfc7a9d127b4332dc5c0dee866fcc458719d44681326a381c0fbeadd82b8f",
+    "schemas/jev-resposta-1.0.schema.json": "de71fe1909eb7b0c7de60bde9c36e45a8257b206a0ee3c678712e0a25fcecd0c",
+    "schemas/jev-resposta-pendencias-1.1.schema.json": "5eaf11207928ff26f3a7a20670252116e7d881e4d4e0ab8699c6f46f7457aec1",
+    "schemas/pendencias-0.1.schema.json": "98a256c6b3fe7062bf22a69907521eb5b94b2ab0cd5b702e5a510e773904e78c",
+    "schemas/pendencias-chamada-0.1.schema.json": "dd0da154697352159c282ed6c407f4d4d9eca307625c0a4344a4f198685056f0",
+    "schemas/recibo-mock-1.0.schema.json": "3ebeea1d13c77f2a5504451aaa0ae632ceb231740697c33b978b072fb9ebedc5",
+    "scripts/executar_sessoes_modelos.py": "ce7a51d422179d5d65e9919c43e08d8923e3224155a0d6fec3843d23036f2fc7",
+    "src/guardiao_gate/__init__.py": "dcb3b6dad2678a7b330704d06229c920e1d5c6198ae152e4aab4c084b7ada186",
+    "src/guardiao_gate/aprovacoes.py": "39c9e044080b340bd01ba69601197f2ef1677aa05b9a0e921324cb9591ab6abd",
+    "src/guardiao_gate/casos_pendencias.py": "ec63452e67ea1b06870a6a795a388717d50e30c8bbcf3154077df4d91a168a2d",
+    "src/guardiao_gate/contratos.py": "032a266bbad037d5fdd58cf30ff30660e06da0e8cb9da99a70d95611d27272a0",
+    "src/guardiao_gate/credenciais.py": "1a0dd19b572f91ed47119d9045b44c51177bf3de0fc5a6c8abd2555d2417bc5a",
+    "src/guardiao_gate/dados.py": "4b2b5ee31ee356c6e32bc6bb2fa489204c75491cec87d52c77408bfda488f6af",
+    "src/guardiao_gate/escopo_modelos.py": "0974848d806c41a7edb4aa838ba2e8d81332e69f690d048893bfff185d7a2a78",
+    "src/guardiao_gate/estado_tarefa.py": "dc0e00ee03ea5a3dc3f0827d9eb23bb4193ecfb2018d313bc67d64e7ee67cd75",
+    "src/guardiao_gate/experimento_offline.py": "0e04d325a0a3e417dd135e88b058df4d3911b927190c3a34e47a55301ef02609",
+    "src/guardiao_gate/extracao_offline.py": "1f7c5f3ba13d45d0820f4f6f287af64e781e22132fb32839265c0eee4a609b3f",
+    "src/guardiao_gate/guardrails_conteudo.py": "2c7fa3d6235af06b26c09c7457b44fc5e4a7d134c8816c5f24dc9b36ca68ccaf",
+    "src/guardiao_gate/guardrails_modelos.py": "b5da3d26b3ba0e49cc823a8e4a36158f33a5eea62ca2d882605139cf0a236f9c",
+    "src/guardiao_gate/historico_pendencias.py": "3ef8fd555f6153a28763cb3b7171747ed6b1be84b66c042b2a4bea8561761b6e",
+    "src/guardiao_gate/modelos.py": "4bb73dcb81b2c3c26090947ed0df817403e27c127bfa97746bed81ab8ca2a0b3",
+    "src/guardiao_gate/notebook.py": "09ec6554597f1d56438393b8cb3dca580b64f2acdf0c03084cd78f2b44fa2739",
+    "src/guardiao_gate/notebook_pendencias.py": "a2678e14496f2c621729b9c3339e9adc0f233458128e95e197e8203c4f02a203",
+    "src/guardiao_gate/nucleo_pendencias.py": "56b151b65c9eb999ffa7c083ddba0b453a6c5de6cc5ab905d1503ad5287df7b3",
+    "src/guardiao_gate/offline.py": "12ede12546776a67450917b0192f7821178719709d4794975894dcca0c054093",
+    "src/guardiao_gate/pendencias.py": "42e0cbd2fd2a0d3aba4714d651b74ab8ff39e37f3602dca3c175aab1c65d69b5",
+    "src/guardiao_gate/privacidade_modelos.py": "9dcae70b629e6b0af335f842b532f5514b478f64f7d76e671c610d5587365397",
+    "src/guardiao_gate/sessoes_modelos.py": "bc2ab4c6f62a1a3ca6de3da85da349504fe5b625883703071e1fbb3d30989707",
+    "src/guardiao_gate/suite_offline.py": "bb2e81c5827e22a4adc40dd8192e2b7b3fc310dd383536ca10f812f30399f0bd",
+    "src/guardiao_gate/suite_pendencias.py": "cc91bf10e75060d3b36a90cdd14637d685de6146726755b19c099db1f99ef0c8"
+  }
+}
