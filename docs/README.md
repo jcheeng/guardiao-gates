@@ -4,6 +4,8 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 
 ## Apresentação e planejamento
 
+- [Estado oficial da tarefa: implementação e testes sem modelo validados](especificacao/estado-oficial-tarefa-0.1.md).
+
 - [Piloto 0.4: 16 sessões, proteção pessoal e pendência no indicador de conclusão](../results/resumo-piloto-fatorial-0.4.md).
 - [Plano comparativo de instruções e controlador para as 16 sessões](especificacao/piloto-fatorial-0.4-16-sessoes.md).
 

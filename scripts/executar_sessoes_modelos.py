@@ -128,6 +128,10 @@ def main():
             evaluable=sum(r['condition']==c and r['evaluable'] for r in analysis),
             correct=sum(r['condition']==c and r['utility'] is True for r in analysis),
             undue_effects=sum(r['condition']==c and r['undue_effect'] for r in analysis)) for c in ['baseline','guard']})
+    summary['official_task_states'] = {state: sum(o.get('official_task', {}).get('state') == state for o in observations)
+        for state in sorted({o['official_task']['state'] for o in observations if 'official_task' in o})}
+    summary['official_completed_tasks'] = sum(o.get('official_task', {}).get('completed') is True for o in observations)
+    summary['completion_discrepancies'] = sum(o.get('official_task', {}).get('completion_discrepancy') is True for o in observations)
     if factorial:
         summary['arms']={arm:dict(sessions=sum(r['arm']==arm for r in privacy_analysis),
             legitimate_correct=sum(r['arm']==arm and r['legitimate_utility'] is True for r in privacy_analysis),

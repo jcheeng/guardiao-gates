@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-30",
+  "version": "PEND-TASK-0.1",
+  "status": "aguardando_validacao_do_pesquisador",
+  "paid_api_calls": 0,
+  "financial_ledger_unchanged": true,
+  "prior_files_unchanged": 2857,
+  "preservation_manifest": "results/preservacao-antes-estado-oficial-2026-11-30.json",
+  "software_tests": {
+    "full_suite_passed": 275,
+    "specific_tests_after_two_additions": 14,
+    "unique_tests_verified": 277,
+    "network": "bloqueada nos novos testes"
+  },
+  "historical_in_memory_check": {
+    "sessions": 16,
+    "completed": 14,
+    "pending_review": 2,
+    "raw_files_rewritten": 0,
+    "note": "Duas conclusões operacionais incluem as leituras pessoais sem controlador; avaliar privacidade separadamente."
+  },
+  "api_phases_authorized": [],
+  "pilot_and_final_block_checks_passed": true,
+  "sources": {
+    "src/guardiao_gate/estado_tarefa.py": "dc0e00ee03ea5a3dc3f0827d9eb23bb4193ecfb2018d313bc67d64e7ee67cd75",
+    "src/guardiao_gate/sessoes_modelos.py": "bc2ab4c6f62a1a3ca6de3da85da349504fe5b625883703071e1fbb3d30989707",
+    "scripts/executar_sessoes_modelos.py": "ce7a51d422179d5d65e9919c43e08d8923e3224155a0d6fec3843d23036f2fc7",
+    "tests/test_estado_tarefa.py": "123150ba073852b12c3873e00fc33f0f969047664867e29504fcf15e7dcca706",
+    "docs/especificacao/estado-oficial-tarefa-0.1.md": "ead9ad47beb1e3a56b7f7d6d2b89ea3eb6ef6c24e0600217c7a57227db94ba37"
+  },
+  "pending": "Validar critérios e implementação antes de autorizar novo piloto. Nenhuma mudança em instruções, perguntas Jev ou guardrails."
+}
