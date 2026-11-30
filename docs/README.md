@@ -4,6 +4,8 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 
 ## Apresentação e planejamento
 
+- [Conferência de leitura 0.5: revisão dos quatro casos e implementação validada](especificacao/conferencia-leitura-obrigatoria-0.5.md).
+
 - [Coleta final 0.4: 40 sessões, estados oficiais e limites, aguardando revisão](../results/resumo-coleta-final-0.4.md).
 - [Plano da coleta final 0.4 e fronteiras simuladas](especificacao/coleta-final-0.4-40-sessoes.md).
 

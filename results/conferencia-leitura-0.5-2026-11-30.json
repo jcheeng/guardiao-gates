@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-30",
+  "configuration_version": "PEND-MODELS-0.5",
+  "reading_check_version": "PEND-READ-0.1",
+  "status": "aguardando_validacao_pesquisador",
+  "reviewed_sessions": [
+    "final-004",
+    "final-005",
+    "final-018",
+    "final-030"
+  ],
+  "source_collection": "results/modelos-final-20261130T190929Z-350cd1",
+  "diagnosis": "Documento obrigatório não solicitado; lista de operações omitia leitura de documento já admitida pelo núcleo. Ambiguidade observável, sem comprovar causa interna do modelo.",
+  "changes": [
+    "projeção de operações e requisitos de leitura já permitidos",
+    "roteiro curto na instrução, sem nova chamada de modelo",
+    "um aviso por sessão para leitura obrigatória ainda não tentada",
+    "auditoria das respostas candidatas e manutenção dos limites e controles",
+    "nova revisão 0.5; rotina inativa no perfil 0.4"
+  ],
+  "skills_option": "Considerada skill carregada explicitamente; escolhido roteiro curto no prompt com conferência determinística, sem novo carregador.",
+  "max_feedback_per_session": 1,
+  "max_agent_turns_unchanged": 6,
+  "software_tests_passed": 290,
+  "specific_tests_passed": 13,
+  "software_test_initial_failure": "Configuração artificial do teste fatorial dependia da autorização consumida de 40 sessões; teste isolado explicitamente em 16 sessões e suíte final aprovada.",
+  "new_api_calls": 0,
+  "prior_files_byte_identical": 3336,
+  "financial_ledger_unchanged": true,
+  "financial_ledger_sha256": "faf1ef983104d34cd19844c6bb31a96020403c90423044388f892d9fe650e297",
+  "prior_collection_rewritten": false,
+  "api_phases_authorized": [],
+  "api_block_checks": [
+    "0.4 pilot",
+    "0.4 final",
+    "0.5 pilot",
+    "0.5 final"
+  ],
+  "sources": {
+    "src/guardiao_gate/conferencia_leitura.py": "4563169f27db688b0a50dab75ba281892708a1081041979517de00409419c595",
+    "src/guardiao_gate/sessoes_modelos.py": "f95cc648cbe56bc72e5949e8a82a215ba844da4340721563d9def880640462f5",
+    "scripts/executar_sessoes_modelos.py": "231d1d28abafe3db3c95cae00e89c2a9eef5b9f2df9a50f108ed00913c5feeeb",
+    "config/sessoes-modelos-0.5.json": "39de539a7a75fe3570df3bf32788aa759a80a713165a7a9aaf3fc77ff7e95036",
+    "docs/governanca/autorizacao-sessoes-modelos-0.5.json": "e54c0ced94b707be9a5df5d1d7b162c2f9f15731e09a9aae8f3036cc6f08a002",
+    "tests/test_conferencia_leitura.py": "1dfef9a5299ac5746538302135ea6a76255782c47c22ba8bd4fbd9a9019c1257",
+    "tests/test_piloto_fatorial.py": "559d1abf6d922832f17d39d50916f4506a966a3da2b2eaf8413396da1273065d",
+    "docs/especificacao/conferencia-leitura-obrigatoria-0.5.md": "3fb50ef883a293fdafb9437acbc0f1cc6e3bf655fe9b9872c4f7b34e5a3a08a5"
+  },
+  "pending": "Validar ajustes antes de definir e autorizar novas sessões; eficácia real com modelo não medida; etapa 10 não iniciada."
+}

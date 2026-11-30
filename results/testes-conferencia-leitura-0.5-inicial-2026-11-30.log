@@ -1,0 +1,15 @@
+.....................................................................................................................................................................................................................................E............................................................
+======================================================================
+ERROR: test_main_passes_variant_to_each_session_and_freezes_both_prompts (test_piloto_fatorial.FactorialTests.test_main_passes_variant_to_each_session_and_freezes_both_prompts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/tests/test_piloto_fatorial.py", line 88, in test_main_passes_variant_to_each_session_and_freezes_both_prompts
+    module.main()
+  File "/Users/macos/Documents/iCloud Backup/17 - PÓS-GRADUAÇÃO/IBMEC/Projeto Final/guardiao-gate/scripts/executar_sessoes_modelos.py", line 67, in main
+    raise ValueError('Desenho diverge das dezesseis sessões autorizadas')
+ValueError: Desenho diverge das dezesseis sessões autorizadas
+
+----------------------------------------------------------------------
+Ran 290 tests in 61.036s
+
+FAILED (errors=1)

@@ -67,7 +67,7 @@ class FactorialTests(unittest.TestCase):
         config['budget']={**config['budget'],'paid_calls_enabled':True}
         (self.folder/'config/sessoes-modelos-0.4.json').write_text(json.dumps(config))
         (self.folder/'config/guardrails-tres-camadas-0.4.json').write_bytes((ROOT/'config/guardrails-tres-camadas-0.4.json').read_bytes())
-        auth=json.loads((ROOT/'docs/governanca/autorizacao-sessoes-modelos-0.4.json').read_text());auth['authorized_phases']=['pilot']
+        auth=json.loads((ROOT/'docs/governanca/autorizacao-sessoes-modelos-0.4.json').read_text());auth['authorized_phases']=['pilot'];auth['max_sessions']=16
         (self.folder/'docs/governanca/autorizacao-sessoes-modelos-0.4.json').write_text(json.dumps(auth))
         (self.folder/config['pilot_references']).write_text(json.dumps({'cases':{}}))
         seen=[]

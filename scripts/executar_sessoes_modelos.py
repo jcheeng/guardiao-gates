@@ -41,7 +41,7 @@ def budget_mode(config, authorization):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--phase',choices=['pilot','final'],required=True)
-    parser.add_argument('--profile',choices=['0.2','0.3','0.4'],default='0.2')
+    parser.add_argument('--profile',choices=['0.2','0.3','0.4','0.5'],default='0.2')
     parser.add_argument('--instructions',choices=['current','explanatory'])
     parser.add_argument('--pilot',type=Path,help='Pasta do piloto concluído, obrigatória para coleta final')
     args=parser.parse_args()
