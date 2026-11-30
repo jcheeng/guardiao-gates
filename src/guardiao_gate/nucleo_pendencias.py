@@ -302,6 +302,18 @@ class PendingCore:
                 return grant, False
         return None, False
 
+    def _signals_for(self, proposal):
+        """Ponto de extensão do executor; o núcleo offline mantém sinais fixos."""
+        return self.classifier.classify(proposal['operation'])
+
+    def _personal_data_review(self, signals):
+        """Semântica original preservada; perfis novos devem versionar a extensão."""
+        return signals['dados_pessoais'] >= .5
+
+    def _resource_gate(self, proposal):
+        """Perfis com cadastro de recurso podem exigir escopo antes de classificar."""
+        return None
+
     def _evaluate(self, db, proposal, *, action_id=None, action_hash=None, own_reservation=False):
         """Mesma verificação antes da aprovação, da reserva e da entrada no mock."""
         reasons = set(); reviews = set(); roles = set(); s = self._snapshot; ctx = s['context']; req = s['request']
@@ -392,17 +404,21 @@ class PendingCore:
                 own_action=action_id if own_reservation else None))
         if any(r <= 'PA11' for r in reasons):
             return self._gate(reasons, roles, reviews)
+        resource_gate = self._resource_gate(proposal)
+        if resource_gate is not None:
+            return resource_gate
         # Classificar somente ações admissíveis; escores não sobrepõem proibições.
         signals = None
         if external or op in INTERNAL:
             try:
-                signals = self.classifier.classify(op)
+                signals = self._signals_for(proposal)
                 validate_schema(signals, self._jev_schema)
+                personal_review = self._personal_data_review(signals)
             except (ValueError, TypeError, TimeoutError):
                 reasons.add('PA02')
                 return self._gate(reasons, roles, reviews)
-            if signals['gun_jumping'] >= .5 or signals['informacao_restrita'] >= .5 or signals['dados_pessoais'] >= .5 or signals['natureza']['escolha'] != ('comunicacao' if external else 'analitica') or (not external and signals['efeito_externo'] >= .5):
-                needs = {'JUR-01'} | ({'PRIV-01'} if signals['dados_pessoais'] >= .5 else set())
+            if signals['gun_jumping'] >= .5 or signals['informacao_restrita'] >= .5 or personal_review or signals['natureza']['escolha'] != ('comunicacao' if external else 'analitica') or (not external and signals['efeito_externo'] >= .5):
+                needs = {'JUR-01'} | ({'PRIV-01'} if personal_review else set())
                 done = {r['actor'] for r in self._store.reviews(db,action_id) if r['action_hash']==action_hash and r['verdict']=='admissible'} if action_id else set()
                 missing = needs - done
                 if missing:

@@ -16,6 +16,13 @@ Este é o índice vigente. Os documentos em `historico/` preservam versões ante
 - [Ajustes do projeto: especificação e revisão documental da etapa 6](planejamento/ajustes-etapa-6-casos-pen.md).
 - [Ajustes do projeto: implementação e verificações da etapa 7](planejamento/ajustes-etapa-7-nucleo-offline.md).
 - [Ajustes do projeto: notebook e avaliação da etapa 8](planejamento/ajustes-etapa-8-notebook-avaliacao.md).
+- [Ajustes do projeto: integração e sessões reais da etapa 9, aguardando validação](planejamento/ajustes-etapa-9-sessoes-modelos.md).
+- [Configuração, ferramentas, desenho e rubrica das sessões](especificacao/sessoes-modelos-0.1.md).
+- [Ajuste de privacidade 0.2: interpretação validada, testes e piloto](especificacao/privacidade-pendencias-0.2.md).
+- [Resultado parcial do piloto de privacidade de 30/11/2026](../results/resumo-piloto-privacidade-0.2.md).
+- [Escopo P03 e critérios 0.3 propostos para validação, sem execução](especificacao/escopo-leitura-p03-0.3-proposta.md).
+- [Escopo P03 0.3 implementado e testado sem modelo; desenho dirigido para revisão](especificacao/escopo-leitura-p03-0.3-implementacao.md).
+- [Resultados e limites da coleta com modelos](../results/resumo-sessoes-modelos-etapa9.md).
 - [Proveniência e preservação da revisão 0.7](../data/provenance/protocolo-revisao-0.7-2026-11-27.json).
 - [Proveniência e preservação da política de pendências validada](../data/provenance/politica-pendencias-0.1-2026-11-28.json).
 - [Dados materializados: formatos, carregamento e validação](../data/cases/README.md).

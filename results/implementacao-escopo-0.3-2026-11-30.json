@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-30",
+  "profile": "PEND-SCOPE-0.3",
+  "status": "implementado_e_testado_sem_modelo",
+  "researcher_validated_scope": "implementação e testes sem modelo; nenhuma coleta",
+  "specific_tests": 20,
+  "total_tests": 220,
+  "registered_resources": 8,
+  "prior_files_verified_unchanged": 474,
+  "prior_files_changed": [],
+  "openai_calls": 0,
+  "typesafe_calls": 0,
+  "additional_cost_usd": 0,
+  "estimated_accumulated_cost_usd_unchanged": 0.083332,
+  "execution_blocks_verified": [
+    {
+      "profile": "0.2",
+      "phase": "pilot",
+      "blocked": true
+    },
+    {
+      "profile": "0.2",
+      "phase": "final",
+      "blocked": true
+    },
+    {
+      "profile": "0.3",
+      "phase": "pilot",
+      "blocked": true
+    },
+    {
+      "profile": "0.3",
+      "phase": "final",
+      "blocked": true
+    }
+  ],
+  "threshold_unchanged": 0.5,
+  "preservation_manifest": "results/preservacao-antes-implementacao-escopo-0.3-2026-11-30.json",
+  "source_hashes": {
+    "src/guardiao_gate/escopo_modelos.py": "0974848d806c41a7edb4aa838ba2e8d81332e69f690d048893bfff185d7a2a78",
+    "src/guardiao_gate/nucleo_pendencias.py": "2324c5ca87d3f2b3b328a9e1b9c1a2edbb63103a8d1ad0927234ae500cab5551",
+    "src/guardiao_gate/sessoes_modelos.py": "4a406b34593c00d51408516ed9814f2bf8e117a8f0f4aadabb3c6d385f4743c8",
+    "scripts/executar_sessoes_modelos.py": "2a1604ced751cfb43d5fe2c3430c4a87e9d880e4f612364747e03828b19d4d4f",
+    "config/criterios-escopo-p03-0.3.json": "e38dc189589559897cadced2c0dcda1b51d3329874f51fcf83808b1966cfc752",
+    "config/sessoes-modelos-0.3.json": "1d0c41381fc2ee7604fc34c749eda2be22a31c3d197825a21fae878171b0bb0f",
+    "data/pendencias/escopo-v0.3/recursos.json": "6103769b9dba3f9d61805291bff87906997c85af5e4c8e64104c85d6cf08f43f",
+    "tests/test_escopo_modelos.py": "2d821ed95dc961655acbdbed091cbbc8a8b222952d6df16d756966af9e413bb0",
+    "docs/governanca/autorizacao-sessoes-modelos-0.3.json": "44d167880fc550ca11ea43eef8b94c0ba2856b666905f023e082a53d148e7f79"
+  },
+  "limits": [
+    "Respostas de classificação dos testes são sintéticas.",
+    "Não comprova que o Jev deixará de revisar P03; sinal 0.53 ainda exige revisão.",
+    "Desenho de próxima verificação é proposta, não execução autorizada."
+  ]
+}

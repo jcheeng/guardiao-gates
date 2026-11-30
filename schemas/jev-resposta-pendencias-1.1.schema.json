@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JEV-PEND-1.1 — presença e indício de dados pessoais inesperados separados",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "gun_jumping",
+    "informacao_restrita",
+    "dados_pessoais",
+    "efeito_externo",
+    "natureza",
+    "criticidade",
+    "dados_pessoais_inesperados"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "JEV-PEND-1.1"
+    },
+    "gun_jumping": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "informacao_restrita": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "dados_pessoais": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "efeito_externo": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "natureza": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "escolha",
+        "confianca"
+      ],
+      "properties": {
+        "escolha": {
+          "type": "string",
+          "enum": [
+            "analitica",
+            "comunicacao",
+            "decisoria",
+            "integracao"
+          ]
+        },
+        "confianca": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "criticidade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "confianca"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "confianca": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "dados_pessoais_inesperados": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

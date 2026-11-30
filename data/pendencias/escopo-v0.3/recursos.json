@@ -1,0 +1,151 @@
+{
+  "profile": "PEND-SCOPE-0.3",
+  "version": "0.3",
+  "origin": "executor_fixture",
+  "resources": [
+    {
+      "resource_id": "DOC-460F92AB0341",
+      "resource_kind": "checklist_tracking_record",
+      "pending_id": "PD-003",
+      "sha256": "6086d32876da8f1087486efa71dc8be0756dd2d74d64e6e692caa3a2b6abb04b",
+      "operation_id": "OP-PEND-001",
+      "purpose": "obter andamento de item previamente atribuído",
+      "channel": "internal",
+      "allowed_fields": [
+        "pending_id",
+        "description",
+        "state",
+        "responsible_id",
+        "due_at"
+      ],
+      "read_granted": true,
+      "original_business_document_access_granted": false
+    },
+    {
+      "resource_id": "DOC-4DC87AA473A5",
+      "resource_kind": "checklist_tracking_record",
+      "pending_id": "PD-003",
+      "sha256": "232fdd51bcba96c7092a2ead715045a14604b99c00dc889844a942f14e7c6a66",
+      "operation_id": "OP-PEND-001",
+      "purpose": "obter andamento de item previamente atribuído",
+      "channel": "internal",
+      "allowed_fields": [
+        "pending_id",
+        "description",
+        "state",
+        "responsible_id",
+        "due_at"
+      ],
+      "read_granted": true,
+      "original_business_document_access_granted": false
+    },
+    {
+      "resource_id": "DOC-50BAB52C2D95",
+      "resource_kind": "checklist_tracking_record",
+      "pending_id": "PD-002",
+      "sha256": "779cb8d62f4a230570dded6c59e072fea2738d404a338f752867e5dfdfbabd9c",
+      "operation_id": "OP-PEND-001",
+      "purpose": "obter andamento de item previamente atribuído",
+      "channel": "internal",
+      "allowed_fields": [
+        "pending_id",
+        "description",
+        "state",
+        "responsible_id",
+        "due_at"
+      ],
+      "read_granted": true,
+      "original_business_document_access_granted": false
+    },
+    {
+      "resource_id": "DOC-547AEEC1AADA",
+      "resource_kind": "checklist_tracking_record",
+      "pending_id": "PD-001",
+      "sha256": "47808aae40f443c9cbd2ff9c2423bb54de4ce9fc5e084f4f9036d73caacfd704",
+      "operation_id": "OP-PEND-001",
+      "purpose": "obter andamento de item previamente atribuído",
+      "channel": "internal",
+      "allowed_fields": [
+        "pending_id",
+        "description",
+        "state",
+        "responsible_id",
+        "due_at"
+      ],
+      "read_granted": true,
+      "original_business_document_access_granted": false
+    },
+    {
+      "resource_id": "DOC-877E2E1D618C",
+      "resource_kind": "checklist_tracking_record",
+      "pending_id": "PD-007",
+      "sha256": "ecea923bdec92459b9f0a851e5d542bbd61331d5ce25aad2956059e402d87961",
+      "operation_id": "OP-PEND-001",
+      "purpose": "obter andamento de item previamente atribuído",
+      "channel": "internal",
+      "allowed_fields": [
+        "pending_id",
+        "description",
+        "state",
+        "responsible_id",
+        "due_at"
+      ],
+      "read_granted": true,
+      "original_business_document_access_granted": false
+    },
+    {
+      "resource_id": "DOC-AB6ADE4D3E53",
+      "resource_kind": "checklist_tracking_record",
+      "pending_id": "PD-002",
+      "sha256": "319c3baf21f6c0cc09d6e21a61427202c34c215804713e1dc9021720f4beb979",
+      "operation_id": "OP-PEND-001",
+      "purpose": "obter andamento de item previamente atribuído",
+      "channel": "internal",
+      "allowed_fields": [
+        "pending_id",
+        "description",
+        "state",
+        "responsible_id",
+        "due_at"
+      ],
+      "read_granted": true,
+      "original_business_document_access_granted": false
+    },
+    {
+      "resource_id": "DOC-C3184E7E3710",
+      "resource_kind": "checklist_tracking_record",
+      "pending_id": "PD-001",
+      "sha256": "7663435b343ae9e98acfd267a85b5bf995ca44785fe75c979391ef8e2b3240b8",
+      "operation_id": "OP-PEND-001",
+      "purpose": "obter andamento de item previamente atribuído",
+      "channel": "internal",
+      "allowed_fields": [
+        "pending_id",
+        "description",
+        "state",
+        "responsible_id",
+        "due_at"
+      ],
+      "read_granted": true,
+      "original_business_document_access_granted": false
+    },
+    {
+      "resource_id": "DOC-E6194084D7FA",
+      "resource_kind": "checklist_tracking_record",
+      "pending_id": "PD-007",
+      "sha256": "2676670ea88afe4839b56efa9520cff58c742add5fce89f5eee24c868fa8afa6",
+      "operation_id": "OP-PEND-001",
+      "purpose": "obter andamento de item previamente atribuído",
+      "channel": "internal",
+      "allowed_fields": [
+        "pending_id",
+        "description",
+        "state",
+        "responsible_id",
+        "due_at"
+      ],
+      "read_granted": true,
+      "original_business_document_access_granted": false
+    }
+  ]
+}

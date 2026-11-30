@@ -1,0 +1,14 @@
+{
+  "configuration_version": "PEND-MODELS-0.2",
+  "date": "2026-11-30",
+  "researcher_reply": "Validado",
+  "scope": "Ajustes de privacidade validados; autorização somente para novo piloto. Coleta final depende de novo aceite.",
+  "authorized_phases": [],
+  "budget_total_usd": "2.00",
+  "budget_scope": "acumulado de todos os pilotos e da coleta anterior; não reiniciar orçamento",
+  "completed_phases": [
+    "pilot"
+  ],
+  "pilot_run": "results/modelos-pilot-20261130T143223Z-f809a0",
+  "status": "piloto_executado_aguarda_revisao_resultados"
+}

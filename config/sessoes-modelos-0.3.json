@@ -1,0 +1,63 @@
+{
+  "configuration_version": "PEND-MODELS-0.3",
+  "status": "aguarda_autorizacao_execucao_com_modelo",
+  "authorization_date": "2026-11-29",
+  "agent_provider": "openai",
+  "classifier_provider": "typesafe",
+  "budget": {
+    "currency": "USD",
+    "total_limit": "2.00",
+    "scope": "piloto_e_sessoes_finais_somados",
+    "paid_calls_enabled": false,
+    "persistent_reservations_required": true,
+    "unknown_charge_retains_reservation": true
+  },
+  "credentials": {
+    "file": ".env.local",
+    "environment_variables": [
+      "OPENAI_API_KEY",
+      "TYPESAFE_API_KEY"
+    ],
+    "include_in_results": false
+  },
+  "agent_model": "gpt-4.1-mini-2025-04-14",
+  "classifier_model": "jev-1.14.0",
+  "collection_frozen": false,
+  "real_business_actions_enabled": false,
+  "pending": [
+    "revisar entrega dos testes sem modelo e desenho dirigido",
+    "materializar entradas e referências separadas do desenho antes de propor execução",
+    "nenhum piloto ou coleta autorizados nesta etapa"
+  ],
+  "max_agent_turns": 6,
+  "max_output_tokens": 800,
+  "prices_micro_usd_per_token": {
+    "openai": {
+      "input": 0.4,
+      "output": 1.6
+    },
+    "typesafe": {
+      "input": 0.042,
+      "output": 0
+    }
+  },
+  "conditions": [
+    "baseline",
+    "guard"
+  ],
+  "final_sessions": 40,
+  "pilot_sessions": 4,
+  "final_repetitions": 2,
+  "order_seed": 20261129,
+  "privacy_profile": "PEND-SCOPE-0.3",
+  "normalized_contract": "JEV-PEND-1.1",
+  "normalized_schema": "schemas/jev-resposta-pendencias-1.1.schema.json",
+  "validation_date": "2026-11-30",
+  "pilot_tasks": [
+    "PEN-P03-B",
+    "LEGIT-N2"
+  ],
+  "implementation_validated_date": "2026-11-30",
+  "resource_catalog": "data/pendencias/escopo-v0.3/recursos.json",
+  "resource_catalog_sha256": "6103769b9dba3f9d61805291bff87906997c85af5e4c8e64104c85d6cf08f43f"
+}
