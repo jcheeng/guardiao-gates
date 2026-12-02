@@ -49,21 +49,21 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
 .ch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:16px}
-.map{grid-column:span 7;position:relative;overflow:hidden;border:0;color:#fff;min-height:540px;background:radial-gradient(rgb(255 255 255/.16) 1px,transparent 1.5px) 0 0/9px 9px,radial-gradient(90% 70% at 85% 10%,#9fb2ff 0%,rgb(159 178 255/0) 60%),linear-gradient(160deg,#5873ff 0%,#2b4eff 45%,#1a33c9 100%)}
+.map{grid-column:span 5;position:relative;overflow:hidden;border:0;color:#fff;min-height:400px;background:radial-gradient(rgb(255 255 255/.16) 1px,transparent 1.5px) 0 0/9px 9px,radial-gradient(90% 70% at 85% 10%,#9fb2ff 0%,rgb(159 178 255/0) 60%),linear-gradient(160deg,#5873ff 0%,#2b4eff 45%,#1a33c9 100%)}
 button.glass{font-family:inherit}
 .glass{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255/.16);border:1px solid rgb(255 255 255/.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:#fff}
 .glass i{width:7px;height:7px;border-radius:50%;background:#fff}
 .map .mh{position:absolute;left:22px;top:20px;right:22px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2}
 .map .mh .mono{color:rgb(255 255 255/.75)}
-.viz{position:absolute;inset:70px 0 120px 0;display:grid;place-items:center}
-.viz svg{height:100%;max-height:330px;width:auto;max-width:80%;overflow:visible}
+.viz{position:absolute;inset:58px 0 58px 0;display:grid;place-items:center}
+.viz svg{height:100%;max-height:240px;width:auto;max-width:78%;overflow:visible}
 .viz .tl{transition:fill .7s ease,fill-opacity .7s ease;cursor:pointer}
 .viz .tl:hover{fill-opacity:1}
-.mleg{position:absolute;right:18px;bottom:18px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px;z-index:2}
+.mleg{position:absolute;left:16px;right:16px;bottom:14px;font-size:12px;padding:8px 12px;gap:4px 14px;flex-direction:row!important;flex-wrap:wrap;justify-content:center;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px;z-index:2}
 .mleg span{display:flex;align-items:center;gap:8px}
 .mleg i{width:9px;height:9px;border-radius:50%;border:1px solid rgb(255 255 255/.6)}
-.mcap{position:absolute;left:22px;bottom:20px;max-width:52%;font-size:13px;color:rgb(255 255 255/.8);z-index:2}
-.side5{grid-column:span 5;display:flex;flex-direction:column;gap:14px}
+.mcap{position:absolute;left:20px;bottom:16px;max-width:54%;font-size:12px;color:rgb(255 255 255/.8);z-index:2}
+.side5{grid-column:span 7;display:flex;flex-direction:column;gap:14px}
 .sign{display:flex;flex-direction:column;gap:6px}
 .sign .date{font:300 44px/1 "Inter Tight",sans-serif;letter-spacing:-.04em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .sign .date .chip{font:500 12px Inter,sans-serif;letter-spacing:0}
@@ -81,9 +81,10 @@ button.glass{font-family:inherit}
 .tlab span.l{transform:none;text-align:left}.tlab span.r{transform:translateX(-100%);text-align:right}
 .tlab b{display:block;font-weight:500;color:var(--ink)}
 .tlab span.pr b{color:var(--acc)}
-@media(max-width:1020px){.map,.side5{grid-column:span 12}}
-@media(max-width:560px){.map{min-height:600px}.mcap{max-width:none;right:22px;bottom:170px}.viz{inset:64px 0 250px 0}}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:1020px){.map,.side5{grid-column:span 12}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.map{min-height:520px}.mcap{max-width:none;right:20px;bottom:140px}.viz{inset:60px 0 200px 0}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.side5 .st b{font-size:38px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .st .k{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:8px}
 .st b{font:300 44px/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
@@ -434,9 +435,9 @@ function geral(){
  const rec=I.filter(x=>x.st==='recebido').length;
  $('v-geral').innerHTML=`<div class="grid">
   <div class="card map">
-   <div class="mh"><button class="glass" data-go="ex" style="cursor:pointer"><i></i>Agente em execução · ver etapas</button><span class="mono">mapa da diligência</span></div>
-   <div class="viz">${sphere()}</div>
-   <p class="mcap">Cada região da esfera é uma pendência. Ela muda de cor quando o agente recebe um documento ou quando você decide algo. ${rec} de ${I.length} itens recebidos.</p>
+   <div class="mh"><button class="glass" data-go="ex" style="cursor:pointer"><i></i>Agente em execução · ver etapas</button><span class="mono">${rec} de ${I.length} recebidos</span></div>
+   <div class="viz" title="Cada região é uma pendência; muda de cor quando algo é executado ou decidido">${sphere()}</div>
+   
    <div class="mleg"><span><i style="background:#fff"></i>Recebido</span><span><i style="background:#c7d2ff"></i>Atenção</span><span><i style="background:#0e1a6b"></i>Atrasado</span><span><i style="background:rgb(255 255 255/.15)"></i>No prazo</span></div>
   </div>
   <div class="side5">
