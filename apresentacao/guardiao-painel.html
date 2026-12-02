@@ -49,22 +49,40 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
 .ch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:16px}
-.sign{grid-column:span 7;border:0;color:#fff;background:radial-gradient(120% 140% at 12% 0%,#8aa2ff 0%,#4d6bff 36%,#2b4eff 68%,#1d37d6 100%);position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column}
-.sign .eye{color:#fff}.sign .eye::before{background:#fff}
-.sign .date{font:300 clamp(56px,7vw,92px)/1 "Inter Tight",sans-serif;letter-spacing:-.045em;margin-top:18px}
-.sign .sub{font-size:15px;opacity:.9;margin-top:8px}
-.sign .tl{margin-top:auto;padding-top:28px}
-.track{position:relative;height:18px;margin:0 8px}
-.track .ln{position:absolute;left:0;right:0;top:8px;height:2px;background:rgb(255 255 255/.35)}
-.track .fl{position:absolute;left:0;top:8px;height:2px;background:#fff}
-.track .m{position:absolute;top:9px;width:10px;height:10px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
-.track .m.now{width:18px;height:18px;box-shadow:0 0 0 5px rgb(255 255 255/.25)}
-.track .m.tg{background:transparent;border:2px solid #fff}
-.tlab{position:relative;height:34px;margin:10px 8px 0;font:12px/1.35 "Geist Mono",monospace}
-.tlab span{position:absolute;transform:translateX(-50%);white-space:nowrap;text-align:center;opacity:.85}
+.map{grid-column:span 7;position:relative;overflow:hidden;border:0;color:#fff;min-height:540px;background:radial-gradient(rgb(255 255 255/.16) 1px,transparent 1.5px) 0 0/9px 9px,radial-gradient(90% 70% at 85% 10%,#9fb2ff 0%,rgb(159 178 255/0) 60%),linear-gradient(160deg,#5873ff 0%,#2b4eff 45%,#1a33c9 100%)}
+.glass{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255/.16);border:1px solid rgb(255 255 255/.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:#fff}
+.glass i{width:7px;height:7px;border-radius:50%;background:#fff}
+.map .mh{position:absolute;left:22px;top:20px;right:22px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2}
+.map .mh .mono{color:rgb(255 255 255/.75)}
+.viz{position:absolute;inset:70px 0 120px 0;display:grid;place-items:center}
+.viz svg{height:100%;max-height:330px;width:auto;max-width:80%;overflow:visible}
+.viz .tl{transition:fill .7s ease,fill-opacity .7s ease;cursor:pointer}
+.viz .tl:hover{fill-opacity:1}
+.mleg{position:absolute;right:18px;bottom:18px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px;z-index:2}
+.mleg span{display:flex;align-items:center;gap:8px}
+.mleg i{width:9px;height:9px;border-radius:50%;border:1px solid rgb(255 255 255/.6)}
+.mcap{position:absolute;left:22px;bottom:20px;max-width:52%;font-size:13px;color:rgb(255 255 255/.8);z-index:2}
+.side5{grid-column:span 5;display:flex;flex-direction:column;gap:14px}
+.sign{display:flex;flex-direction:column;gap:6px}
+.sign .date{font:300 44px/1 "Inter Tight",sans-serif;letter-spacing:-.04em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sign .date .chip{font:500 12px Inter,sans-serif;letter-spacing:0}
+.sign .sub{font-size:13px;color:var(--ink2)}
+.track{position:relative;height:16px;margin:16px 6px 0}
+.track .ln{position:absolute;left:0;right:0;top:7px;height:2px;background:var(--soft2)}
+.track .fl{position:absolute;left:0;top:7px;height:2px;background:var(--ink)}
+.track .ov{position:absolute;top:7px;height:2px;background:var(--acc)}
+.track .m{position:absolute;top:8px;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
+.track .m.now{width:14px;height:14px;background:var(--card);border:3px solid var(--ink)}
+.track .m.tg{background:var(--card);border:2px solid var(--ink3)}
+.track .m.pr{background:var(--acc)}
+.tlab{position:relative;height:30px;margin:8px 6px 0;font:11px/1.35 "Geist Mono",monospace;color:var(--ink3)}
+.tlab span{position:absolute;transform:translateX(-50%);white-space:nowrap;text-align:center}
 .tlab span.l{transform:none;text-align:left}.tlab span.r{transform:translateX(-100%);text-align:right}
-.tlab b{display:block;font-weight:500;opacity:1}
-.stats{grid-column:span 5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tlab b{display:block;font-weight:500;color:var(--ink)}
+.tlab span.pr b{color:var(--acc)}
+@media(max-width:1020px){.map,.side5{grid-column:span 12}}
+@media(max-width:560px){.map{min-height:600px}.mcap{max-width:none;right:22px;bottom:170px}.viz{inset:64px 0 250px 0}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .st .k{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:8px}
 .st b{font:300 44px/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
@@ -150,7 +168,7 @@ select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .doc svg{color:var(--ink3)}
 .hist div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .foot{margin-top:28px;font-size:12px;color:var(--ink3)}
-@media(max-width:1020px){.sign,.stats,.block,.fronts{grid-column:span 12}.guard{grid-template-columns:repeat(3,minmax(0,1fr))}.guard>div:first-child{grid-column:1/-1}.tr{grid-template-columns:44px minmax(0,2fr) 5em 6.5em 8.5em}.tr .imc{display:none}}
+@media(max-width:1020px){.block,.fronts{grid-column:span 12}.guard{grid-template-columns:repeat(3,minmax(0,1fr))}.guard>div:first-child{grid-column:1/-1}.tr{grid-template-columns:44px minmax(0,2fr) 5em 6.5em 8.5em}.tr .imc{display:none}}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.phases{grid-template-columns:repeat(5,minmax(4.6em,1fr));overflow-x:auto}.tr.hd{display:none}.tr{grid-template-columns:44px minmax(0,1fr) auto;row-gap:8px}.tr .c3,.tr .c4{grid-column:2}.tr .c5{grid-column:3;grid-row:1}.it{grid-template-columns:44px minmax(0,1fr)}.acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.logo{margin-right:4px}.lg{grid-template-columns:44px minmax(0,1fr)}.lg .mono{grid-column:2}}
 @media(max-width:460px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st b{font-size:36px}.guard{grid-template-columns:minmax(0,1fr)}}
 .pillnav>*{flex:none}
@@ -259,26 +277,52 @@ const chip=p=>`<span class="chip ${p[1]}">${p[0]}</span>`;
 const lv=c=>`<span class="lv ${c}"><i></i>${{A:'Alta',M:'Média',B:'Baixa'}[c]}</span>`;
 const dots=n=>`<span class="dots ${n>=3?'max':''}">${[0,1,2].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}<span class="mono">${n}/3</span></span>`;
 const ix=x=>`<span class="ix">${ic(FRI[x.fr])}</span>`;
+const SPH=(()=>{const n=1500,g=Math.PI*(3-Math.sqrt(5)),fill=.96,s0=Math.sqrt(4*Math.PI/n)/2*fill,ax=.38,ay=.3,L=[-.5,-.65,.75],Ln=Math.hypot(...L),out=[];
+ const nm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=g*i;let p=[Math.cos(t)*r,y,Math.sin(t)*r];
+  let[x0,y0,z0]=p;let y1=y0*Math.cos(ax)-z0*Math.sin(ax),z1=y0*Math.sin(ax)+z0*Math.cos(ax);let x2=x0*Math.cos(ay)+z1*Math.sin(ay),z2=-x0*Math.sin(ay)+z1*Math.cos(ay);p=[x2,y1,z2];
+  if(p[2]<=.03)continue;const up=Math.abs(p[1])<.95?[0,1,0]:[1,0,0],u=nm(cr(up,p)),v=cr(p,u),tw=.18*Math.sin(i*1.7);
+  const cu=u.map((q,k)=>q*Math.cos(tw)+v[k]*Math.sin(tw)),cv=v.map((q,k)=>q*Math.cos(tw)-u[k]*Math.sin(tw));
+  const pts=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[p[0]+s0*(a*cu[0]+b*cv[0]),p[1]+s0*(a*cu[1]+b*cv[1])]);
+  out.push({p,s:s0,sh:Math.max(0,(p[0]*L[0]+p[1]*L[1]+p[2]*L[2])/Ln)})}
+ const seeds=[];for(let k=0;k<13;k++){const y=.82-1.64*(k+.5)/13,r=Math.sqrt(1-y*y)*.9,t=2.4*k;seeds.push([Math.cos(t)*r,y,Math.sqrt(Math.max(0,1-y*y-r*r*Math.cos(t)**2))])}
+ out.forEach(o=>{let bi=0,bd=9;seeds.forEach((q,k)=>{const d=(o.p[0]-q[0])**2+(o.p[1]-q[1])**2;if(d<bd){bd=d;bi=k}});o.reg=bi});return out})();
+function stOf(x){const p=prazo(x)[2];return x.st==='recebido'?'done':p==='late'?'late':(p==='risk'||x.st==='validar')?'risk':'wait'}
+const TONE={done:['#ffffff',.55,.45],risk:['#c7d2ff',.45,.45],late:['#0e1a6b',.55,.35],wait:['#ffffff',.08,.16]};
+function sphere(){const R=140,C=200;return`<svg viewBox="0 0 400 400" role="img" aria-label="Mapa da diligência: cada região da esfera é uma pendência">${ring()}${SPH.map((o,j)=>{const x=S.itens[o.reg],t=TONE[stOf(x)];return`<circle class="tl" data-i="${x.id}" cx="${(C+o.p[0]*R).toFixed(1)}" cy="${(C+o.p[1]*R).toFixed(1)}" r="${(o.s*R*(.45+.55*o.p[2])).toFixed(2)}" fill="${t[0]}" fill-opacity="${(t[1]+t[2]*o.sh).toFixed(2)}"/>`}).join('')}</svg>`}
+function ring(){const I=S.itens,c={done:0,risk:0,late:0,wait:0};I.forEach(x=>c[stOf(x)]++);const R=188,C=200,tot=I.length,gap=.035;let a0=-Math.PI/2,o='';const op={done:.95,risk:.6,late:.35,wait:.2};
+ ['done','risk','late','wait'].forEach(k=>{if(!c[k])return;const da=c[k]/tot*2*Math.PI,a1=a0+da-gap,large=da-gap>Math.PI?1:0,p=a=>[C+R*Math.cos(a),C+R*Math.sin(a)];const[x0,y0]=p(a0+gap/2),[x1,y1]=p(a1+gap/2);
+  o+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="#fff" stroke-opacity="${op[k]}" stroke-width="12" stroke-linecap="butt"/>`;
+  const am=a0+da/2,[lx,ly]=[C+(R+30)*Math.cos(am),C+(R+30)*Math.sin(am)];o+=`<text x="${lx.toFixed(0)}" y="${(ly+5).toFixed(0)}" text-anchor="middle" font-size="15" font-weight="600" fill="#fff" font-family="Inter,sans-serif">${Math.round(c[k]/tot*100)}%</text>`;a0+=da});return o}
 function geral(){
  const I=S.itens,ab=I.filter(x=>x.st!=='recebido'),late=ab.filter(x=>prazo(x)[2]==='late'),wait=S.inbox.filter(x=>!x.done).length;
  const maxLate=Math.max(0,...late.filter(x=>x.c==='A').map(x=>-dd(d(x.due),HOJE))),add=Math.round(maxLate*.6),proj=new Date(SIGN.getTime()+add*864e5);
  const span=dd(proj,INI),pos=v=>(dd(v,INI)/span*100).toFixed(1)+'%';
  const frs=[...new Set(I.map(x=>x.fr))];
- const bars=frs.map(f=>{const g=I.filter(x=>x.fr===f).map(x=>{const p=prazo(x)[2];return x.st==='recebido'?'d':p==='late'?'l':(p==='risk'||x.st==='validar')?'r':''}).sort((a,b)=>'dlr'.indexOf(a)-'dlr'.indexOf(b));return`<div class="fr"><span>${f}</span><div class="bars">${g.map(k=>`<i class="${k}"></i>`).join('')}</div><span class="num">${g.length}</span></div>`}).join('');
+ const bars=frs.map(f=>{const g=I.filter(x=>x.fr===f).map(x=>{const k=stOf(x);return k==='done'?'d':k==='late'?'l':k==='risk'?'r':''}).sort((a,b)=>'dlr'.indexOf(a)-'dlr'.indexOf(b));return`<div class="fr"><span>${f}</span><div class="bars">${g.map(k=>`<i class="${k}"></i>`).join('')}</div><span class="num">${g.length}</span></div>`}).join('');
  const trava=ab.filter(x=>x.c==='A').sort((a,b)=>parado(b)-parado(a)).slice(0,5).map((x,k)=>`<div class="row" data-i="${x.id}"><span class="ix"><span class="mono" style="color:var(--ink2)">${p2(k+1)}</span></span><div><div class="t">${x.t}</div><div class="s"><span>${x.r}</span><span>${parado(x)} d parado</span><span>${IMP[x.imp]}</span></div></div>${chip(prazo(x))}</div>`).join('');
+ const rec=I.filter(x=>x.st==='recebido').length;
  $('v-geral').innerHTML=`<div class="grid">
-  <div class="card sign">
-   <div class="ch"><span class="eye">Assinatura prevista</span><span class="mono" style="color:#fff;opacity:.8">alvo 18/12</span></div>
-   <div class="date">${p2(proj.getDate())} de dezembro</div>
-   <p class="sub">${add?`${add} dias além do alvo. Os itens críticos atrasados empurram a rodada de SPA.`:'Dentro do alvo.'}</p>
-   <div class="tl"><div class="track"><div class="ln"></div><div class="fl" style="width:${pos(HOJE)}"></div><span class="m" style="left:0"></span><span class="m tg" style="left:${pos(SIGN)}"></span><span class="m" style="left:100%"></span><span class="m now" style="left:${pos(HOJE)}"></span></div>
-   <div class="tlab"><span class="l" style="left:0"><b>03/11</b>início</span><span style="left:${pos(HOJE)}"><b>hoje</b>30/11</span><span style="left:${pos(SIGN)};top:-56px"><b>18/12</b>alvo</span><span class="r" style="left:100%"><b>${p2(proj.getDate())}/12</b>projeção</span></div></div>
+  <div class="card map">
+   <div class="mh"><span class="glass"><i></i>Agente em execução · ciclo de 30/11</span><span class="mono">mapa da diligência</span></div>
+   <div class="viz">${sphere()}</div>
+   <p class="mcap">Cada região da esfera é uma pendência. Ela muda de cor quando o agente recebe um documento ou quando você decide algo. ${rec} de ${I.length} itens recebidos.</p>
+   <div class="mleg"><span><i style="background:#fff"></i>Recebido</span><span><i style="background:#c7d2ff"></i>Atenção</span><span><i style="background:#0e1a6b"></i>Atrasado</span><span><i style="background:rgb(255 255 255/.15)"></i>No prazo</span></div>
   </div>
-  <div class="stats">
-   <div class="st"><span class="k">Pendências abertas</span><b>${ab.length}</b><small>de ${I.length} itens</small></div>
-   <div class="st att"><span class="k">Atrasadas</span><b>${late.length}</b><small>${late.filter(x=>x.c==='A').length} críticas</small></div>
-   <div class="st"><span class="k">Para você decidir</span><b>${wait}</b><small>o resto o agente resolve</small></div>
-   <div class="st"><span class="k">Cobranças do agente</span><b>${I.reduce((s,x)=>s+x.cob,0)}</b><small>teto de 3 por item</small></div>
+  <div class="side5">
+   <div class="card sign">
+    <div class="ch" style="margin-bottom:4px"><span class="eye">Assinatura prevista</span><span class="mono">alvo 18/12</span></div>
+    <div class="date">${p2(proj.getDate())} dez${add?`<span class="chip att">+${add} dias</span>`:''}</div>
+    <p class="sub">Os itens críticos atrasados empurram a rodada de SPA.</p>
+    <div class="track"><div class="ln"></div><div class="fl" style="width:${pos(HOJE)}"></div><div class="ov" style="left:${pos(SIGN)};right:0"></div><span class="m" style="left:0"></span><span class="m tg" style="left:${pos(SIGN)}"></span><span class="m pr" style="left:100%"></span><span class="m now" style="left:${pos(HOJE)}"></span></div>
+    <div class="tlab"><span class="l" style="left:0"><b>03/11</b>início</span><span style="left:${pos(HOJE)}"><b>hoje</b>30/11</span><span class="r pr" style="left:100%"><b>${p2(proj.getDate())}/12</b>projeção</span></div>
+   </div>
+   <div class="stats">
+    <div class="st"><span class="k">Pendências abertas</span><b>${ab.length}</b><small>de ${I.length} itens</small></div>
+    <div class="st att"><span class="k">Atrasadas</span><b>${late.length}</b><small>${late.filter(x=>x.c==='A').length} críticas</small></div>
+    <div class="st"><span class="k">Para você decidir</span><b>${wait}</b><small>o resto o agente resolve</small></div>
+    <div class="st"><span class="k">Cobranças do agente</span><b>${I.reduce((s,x)=>s+x.cob,0)}</b><small>teto de 3 por item</small></div>
+   </div>
   </div>
   <div class="card block"><div class="ch"><span class="eye">O que trava a assinatura</span><span class="mono">críticos · mais parados primeiro</span></div>${trava}</div>
   <div class="card fronts"><div class="ch"><span class="eye">Andamento por frente</span><span class="mono">cada traço é um item</span></div>${bars}

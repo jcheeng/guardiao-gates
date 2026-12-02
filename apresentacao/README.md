@@ -8,7 +8,7 @@ Duas páginas HTML independentes, sem servidor e sem instalação.
 | `slides-guardiao-gate.html` | Slides da apresentação (16, cerca de 30 min). Setas do teclado ou clique para navegar; tecla N mostra as notas de fala de cada um |
 | `guardiao-painel.html` | Protótipo do painel do escritório de advocacia: visão geral do deal, pendências com criticidade, atraso, cobranças e impacto, caixa de decisões do advogado e trilha |
 
-`img/merge-ink.svg` e `img/merge-white.svg`: ilustração vetorial da fusão (duas esferas de pontos e o “portão” no meio), em versão escura e clara, para usar no TCC ou em outros materiais.
+`img/merge-ink.svg` e `img/merge-white.svg`: ilustração vetorial da fusão (duas esferas de pontos e o “portão” no meio), em versão escura e clara. `img/wave.svg`: fundo de pontos em perspectiva para usar como marca d’água.
 
 **Como abrir:** baixe o arquivo (no GitHub, abra o arquivo e clique em "Download raw file") e dê dois cliques. Abre no navegador. As fontes vêm do Google Fonts; sem internet, a página usa a fonte do sistema.
 
