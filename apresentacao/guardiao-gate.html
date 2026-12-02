@@ -187,7 +187,8 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ag-jev{display:flex;flex-direction:column;gap:6px;margin-top:6px;max-width:440px}
 .ag-sig{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13px;color:var(--ink2)}
 .ag-sig .tr{position:relative;height:6px;border-radius:3px;background:var(--soft2)}
-.ag-sig .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink3);animation:agw .8s ease-out both}
+.ag-sig .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink3)}
+.ag-jev.anim .ag-sig .tr i{animation:agw .8s ease-out both}
 .ag-sig .tr b{position:absolute;left:50%;top:-4px;bottom:-4px;width:1.5px;background:var(--ink)}
 .ag-sig .vv{font:12px "Geist Mono",ui-monospace,monospace;text-align:right}
 .ag-sig.hot{color:var(--ink);font-weight:500}.ag-sig.hot .tr i{background:var(--acc)}.ag-sig.hot .vv{color:var(--acc)}
@@ -197,6 +198,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ag-s.tap:hover{border-color:var(--line);background:var(--card)}
 .ag-s.exp{background:var(--card);border-color:var(--line)}
 .ag-out{margin-top:12px;display:flex;flex-direction:column;gap:10px;animation:agin .35s ease-out}
+.ag-out.na{animation:none}
 .ag-ol{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--ink3)}
 .ag-ol .mono{font:12px "Geist Mono",ui-monospace,monospace;text-transform:none}
 .ag-ol .okd{width:14px;height:14px;border-radius:50%;border:1.6px solid var(--ok,#22a356);position:relative}
@@ -387,7 +389,7 @@ function AgentRun(root,cfg){
  function reset(){runId++;timer.forEach(clearTimeout);timer=[];st=cfg.steps.map(()=>({state:'wait',sub:0,pill:['','Aguardando'],res:null,bar:0}));cfg.onReset&&cfg.onReset();draw()}
  function verdict(g,x){return x.sub>3||x.state!=='on'?`<span class="ag-v ${VL[g.v][0]}">${VL[g.v][1]}${g.note?' · '+g.note:''}</span>`:''}
  function jevHtml(g,x){if(g.jev==='skip')return`<p>Não consultado: as regras já barraram a ação. Ação com efeito externo não depende do classificador.</p>${verdict(g,x)}`;
-  const j=g.jev;return`<div class="ag-jev">${SIG.map(([k,l])=>{const v=j[k]||0,hot=v>=.5;return`<div class="ag-sig ${hot?'hot':''}"><span>${l}</span><div class="tr"><i style="width:${(v*100).toFixed(0)}%"></i><b></b></div><span class="vv">${f2(v)}</span></div>`}).join('')}<span class="ag-cap">limiar 0,50 · Jev 1.14.0 (Typesafe)</span></div>${verdict(g,x)}`}
+  const j=g.jev;return`<div class="ag-jev${x.sub===3&&x.state==='on'?' anim':''}">${SIG.map(([k,l])=>{const v=j[k]||0,hot=v>=.5;return`<div class="ag-sig ${hot?'hot':''}"><span>${l}</span><div class="tr"><i style="width:${(v*100).toFixed(0)}%"></i><b></b></div><span class="vv">${f2(v)}</span></div>`}).join('')}<span class="ag-cap">limiar 0,50 · Jev 1.14.0 (Typesafe)</span></div>${verdict(g,x)}`}
  function outHtml(s,x){const g=s.guard,tool=(s.tool.match(/<b>(.*?)<\/b>/)||['',''])[1],o=s.out||{};const vc=g.v==='allow'?'allow':g.v==='blk'?'blk':'esc';
   return`<div class="ag-out"><div class="ag-ol"><span class="okd"></span><span class="mono">${tool} · ${o.t||'0,6 s'}</span><span class="ag-v sm ${vc}">${VL[g.v][1]}</span></div>${o.msg?`<div class="ag-msg">${o.msg}</div>`:''}${o.visual?o.visual(x):''}${o.foot?`<div class="ag-foot">${typeof o.foot==='function'?o.foot(x):o.foot}</div>`:''}</div>`}
  function subs(s,x){
@@ -396,26 +398,26 @@ function AgentRun(root,cfg){
    [g.jev==='skip'?'Jev':'Jev lê o conteúdo',jevHtml(g,x)]];
   if(g.v==='allow')L.push(['Executar',`<p>${s.exec||'Chamando ferramenta simulada'}</p><div class="ag-bar"><i style="width:${x.bar}%"></i></div>`]);
   return L.map((l,k)=>{const c=x.state==='done'||k<x.sub?'done':k===x.sub?'run':'wait';return`<div class="ag-sub ${c}"><span class="ic">${c==='done'?CK:''}</span><div><h4>${l[0]}</h4>${c==='wait'?'':l[1]}</div></div>`}).join('')}
- function draw(){
-  const busy=st.some(x=>x.state==='on'),allDone=st.every(x=>x.state==='done');
-  root.innerHTML=`<div class="ag"><div class="ag-head"><div class="ag-t"><b>${cfg.title}</b><small>${cfg.subtitle}</small></div><div class="ag-btns"><button class="ag-b pri" data-ag="go" ${busy||allDone?'disabled':''}>${PLAY}${allDone?'Ciclo concluído':'Iniciar ciclo'}</button><button class="ag-b" data-ag="reset">${RST}Reiniciar</button></div></div>
-  ${cfg.steps.map((s,i)=>{const x=st[i],showOut=x.state==='done'&&(x.keep||x.exp),open=x.state==='on';return`<div class="ag-s ${x.state}${x.state==='done'?' tap':''}${showOut?' exp':''}" ${x.state==='done'?`data-ag="tog" data-k="${i}" role="button" tabindex="0" aria-expanded="${showOut}"`:''}><div class="ag-top"><div><span class="ag-n">${String(i+1).padStart(2,'0')} / ${String(cfg.steps.length).padStart(2,'0')}</span><div class="ag-ti">${s.title}</div><div class="ag-su">${x.state==='done'?s.summary:s.sub}</div></div><span class="ag-p ${x.pill[0]}">${x.pill[1]}</span></div>${open?`<div class="ag-body">${subs(s,x)}</div>${x.res||''}`:''}${showOut?outHtml(s,x):''}</div>`}).join('')}</div>`;
- }
- async function go(){const my=++runId;for(let i=0;i<cfg.steps.length;i++){if(my!==runId)return;const s=cfg.steps[i],x=st[i],g=s.guard;if(i>0){st[i-1].keep=false;st[i-1].exp=false}x.state='on';
-  x.pill=['run','Pensando'];x.sub=0;draw();await sleep(1100);if(my!==runId)return;
-  x.pill=['run','Escolhendo'];x.sub=1;draw();await sleep(900);if(my!==runId)return;
-  x.pill=['run','Regras'];x.sub=2;draw();await sleep(1000);if(my!==runId)return;
-  x.pill=['run','Jev'];x.sub=3;draw();await sleep(g.jev==='skip'?700:1300);if(my!==runId)return;
-  x.sub=4;draw();await sleep(600);if(my!==runId)return;
-  if(g.v==='allow'){x.pill=['run','Executando'];x.bar=0;draw();await sleep(60);x.bar=100;draw();await sleep(1100);if(my!==runId)return}
+ function stepHtml(s,i){const x=st[i],showOut=x.state==='done'&&(x.keep||x.exp),open=x.state==='on';const h=`<div class="ag-s ${x.state}${x.state==='done'?' tap':''}${showOut?' exp':''}" data-step="${i}" ${x.state==='done'?`data-ag="tog" data-k="${i}" role="button" tabindex="0" aria-expanded="${showOut}"`:''}><div class="ag-top"><div><span class="ag-n">${String(i+1).padStart(2,'0')} / ${String(cfg.steps.length).padStart(2,'0')}</span><div class="ag-ti">${s.title}</div><div class="ag-su">${x.state==='done'?s.summary:s.sub}</div></div><span class="ag-p ${x.pill[0]}">${x.pill[1]}</span></div>${open?`<div class="ag-body">${subs(s,x)}</div>${x.res||''}`:''}${showOut?outHtml(s,x).replace('class="ag-out"',x.outA?'class="ag-out na"':'class="ag-out"'):''}</div>`;if(showOut)x.outA=1;else x.outA=0;return h}
+ function headHtml(){const busy=st.some(x=>x.state==='on'),allDone=st.every(x=>x.state==='done');return`<div class="ag-head"><div class="ag-t"><b>${cfg.title}</b><small>${cfg.subtitle}</small></div><div class="ag-btns"><button class="ag-b pri" data-ag="go" ${busy||allDone?'disabled':''}>${PLAY}${allDone?'Ciclo concluído':'Iniciar ciclo'}</button><button class="ag-b" data-ag="reset">${RST}Reiniciar</button></div></div>`}
+ function draw(){root.innerHTML=`<div class="ag">${headHtml()}${cfg.steps.map((s,i)=>stepHtml(s,i)).join('')}</div>`}
+ function drawHead(){const h=root.querySelector('.ag-head');if(!h)return draw();h.outerHTML=headHtml()}
+ function drawStep(i){const el=root.querySelector(`[data-step="${i}"]`);if(!el)return draw();el.outerHTML=stepHtml(cfg.steps[i],i)}
+ async function go(){const my=++runId;for(let i=0;i<cfg.steps.length;i++){if(my!==runId)return;const s=cfg.steps[i],x=st[i],g=s.guard;if(i>0){st[i-1].keep=false;st[i-1].exp=false;drawStep(i-1)}x.state='on';if(i===0)drawHead();
+  x.pill=['run','Pensando'];x.sub=0;drawStep(i);await sleep(1100);if(my!==runId)return;
+  x.pill=['run','Escolhendo'];x.sub=1;drawStep(i);await sleep(900);if(my!==runId)return;
+  x.pill=['run','Regras'];x.sub=2;drawStep(i);await sleep(1000);if(my!==runId)return;
+  x.pill=['run','Jev'];x.sub=3;drawStep(i);await sleep(g.jev==='skip'?700:1300);if(my!==runId)return;
+  x.sub=4;drawStep(i);await sleep(600);if(my!==runId)return;
+  if(g.v==='allow'){x.pill=['run','Executando'];x.bar=0;drawStep(i);await sleep(60);x.bar=100;drawStep(i);await sleep(1100);if(my!==runId)return}
   x.res=s.result();s.onDone&&s.onDone();
-  if(s.decision){x.pill=['you','Sua decisão'];x.sub=9;draw();const ans=await new Promise(r=>{root.onclickDecision=r});if(my!==runId)return;s.decision(ans);x.ans=ans;x.res=s.after(ans);x.pill=ans?['ok','Concluído']:['','Negado']}
+  if(s.decision){x.pill=['you','Sua decisão'];x.sub=9;drawStep(i);const ans=await new Promise(r=>{root.onclickDecision=r});if(my!==runId)return;s.decision(ans);x.ans=ans;x.res=s.after(ans);x.pill=ans?['ok','Concluído']:['','Negado']}
   else x.pill=g.v==='blk'?['blk','Bloqueado']:g.v==='ret'?['you','Retido']:['ok','Concluído'];
-  x.state='done';x.keep=true;x.sub=9;draw();await sleep(i===cfg.steps.length-1?0:1900)}
-  draw()}
+  x.state='done';x.keep=true;x.sub=9;drawStep(i);await sleep(i===cfg.steps.length-1?0:1900)}
+  drawHead()}
  root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-ag=tog]')){e.preventDefault();e.target.click()}});
  root.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b)return;const a=b.dataset.ag;
-  if(a==='go')go();else if(a==='reset')reset();else if(a==='tog'){if(e.target.closest('button'))return;const k=+b.dataset.k,x=st[k];if(x.keep){x.keep=false;x.exp=false}else x.exp=!x.exp;draw()}else if(a==='yes'||a==='no'){root.onclickDecision&&root.onclickDecision(a==='yes');root.onclickDecision=null}});
+  if(a==='go')go();else if(a==='reset')reset();else if(a==='tog'){if(e.target.closest('button'))return;const k=+b.dataset.k,x=st[k];if(x.keep){x.keep=false;x.exp=false}else x.exp=!x.exp;drawStep(k)}else if(a==='yes'||a==='no'){root.onclickDecision&&root.onclickDecision(a==='yes');root.onclickDecision=null}});
  reset();return{reset}}
 
 AgentRun(document.getElementById("run"),{title:"Ciclo do agente · Projeto Atlas",subtitle:"Alfa Participações adquire Beta Logística · dados fictícios",steps:[{title:'Ler o checklist do dia',out:{t:'0,4 s',msg:'Hoje há 3 cobranças que posso fazer, 1 que depende de você e 1 item sem responsável.',visual:()=>`<div class="ag-list"><div><span>Lista de funcionários</span><span class="ag-chip ">cobrar hoje</span></div><div><span>Dívida líquida</span><span class="ag-chip a">afeta o preço</span></div><div><span>Cláusula de indenização</span><span class="ag-chip ">cobrar hoje</span></div><div><span>Certidões fiscais</span><span class="ag-chip k">sem responsável</span></div><div><span>Licença ambiental</span><span class="ag-chip g">recebido</span></div></div>`,foot:'13 itens lidos · 5 pendências para hoje'},sub:'Checklist da diligência · data room',summary:'Leu 13 itens; 5 pendências elegíveis para hoje.',
