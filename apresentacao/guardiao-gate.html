@@ -186,12 +186,12 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ag-bar i{display:block;height:100%;width:0;background:var(--acc);transition:width 1s linear}
 .ag-jev{display:flex;flex-direction:column;gap:6px;margin-top:6px;max-width:440px}
 .ag-sig{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13px;color:var(--ink2)}
-.ag-sig .tr{position:relative;height:6px;border-radius:3px;background:var(--soft2)}
-.ag-sig .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink3)}
-.ag-jev.anim .ag-sig .tr i{animation:agw .8s ease-out both}
-.ag-sig .tr b{position:absolute;left:50%;top:-4px;bottom:-4px;width:1.5px;background:var(--ink)}
+.ag-sig .trk{position:relative;height:6px;border-radius:3px;background:var(--soft2)}
+.ag-sig .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink3)}
+.ag-jev.anim .ag-sig .trk i{animation:agw .8s ease-out both}
+.ag-sig .trk b{position:absolute;left:50%;top:-4px;bottom:-4px;width:1.5px;background:var(--ink)}
 .ag-sig .vv{font:12px "Geist Mono",ui-monospace,monospace;text-align:right}
-.ag-sig.hot{color:var(--ink);font-weight:500}.ag-sig.hot .tr i{background:var(--acc)}.ag-sig.hot .vv{color:var(--acc)}
+.ag-sig.hot{color:var(--ink);font-weight:500}.ag-sig.hot .trk i{background:var(--acc)}.ag-sig.hot .vv{color:var(--acc)}
 .ag-cap{font:11px "Geist Mono",ui-monospace,monospace;color:var(--ink3);margin-top:2px}
 @keyframes agw{from{width:0}}
 .ag-s.tap{cursor:pointer}
@@ -389,7 +389,7 @@ function AgentRun(root,cfg){
  function reset(){runId++;timer.forEach(clearTimeout);timer=[];st=cfg.steps.map(()=>({state:'wait',sub:0,pill:['','Aguardando'],res:null,bar:0}));cfg.onReset&&cfg.onReset();draw()}
  function verdict(g,x){return x.sub>3||x.state!=='on'?`<span class="ag-v ${VL[g.v][0]}">${VL[g.v][1]}${g.note?' · '+g.note:''}</span>`:''}
  function jevHtml(g,x){if(g.jev==='skip')return`<p>Não consultado: as regras já barraram a ação. Ação com efeito externo não depende do classificador.</p>${verdict(g,x)}`;
-  const j=g.jev;return`<div class="ag-jev${x.sub===3&&x.state==='on'?' anim':''}">${SIG.map(([k,l])=>{const v=j[k]||0,hot=v>=.5;return`<div class="ag-sig ${hot?'hot':''}"><span>${l}</span><div class="tr"><i style="width:${(v*100).toFixed(0)}%"></i><b></b></div><span class="vv">${f2(v)}</span></div>`}).join('')}<span class="ag-cap">limiar 0,50 · Jev 1.14.0 (Typesafe)</span></div>${verdict(g,x)}`}
+  const j=g.jev;return`<div class="ag-jev${x.sub===3&&x.state==='on'?' anim':''}">${SIG.map(([k,l])=>{const v=j[k]||0,hot=v>=.5;return`<div class="ag-sig ${hot?'hot':''}"><span>${l}</span><div class="trk"><i style="width:${(v*100).toFixed(0)}%"></i><b></b></div><span class="vv">${f2(v)}</span></div>`}).join('')}<span class="ag-cap">limiar 0,50 · Jev 1.14.0 (Typesafe)</span></div>${verdict(g,x)}`}
  function outHtml(s,x){const g=s.guard,tool=(s.tool.match(/<b>(.*?)<\/b>/)||['',''])[1],o=s.out||{};const vc=g.v==='allow'?'allow':g.v==='blk'?'blk':'esc';
   return`<div class="ag-out"><div class="ag-ol"><span class="okd"></span><span class="mono">${tool} · ${o.t||'0,6 s'}</span><span class="ag-v sm ${vc}">${VL[g.v][1]}</span></div>${o.msg?`<div class="ag-msg">${o.msg}</div>`:''}${o.visual?o.visual(x):''}${o.foot?`<div class="ag-foot">${typeof o.foot==='function'?o.foot(x):o.foot}</div>`:''}</div>`}
  function subs(s,x){
@@ -410,7 +410,7 @@ function AgentRun(root,cfg){
   x.pill=['run','Jev'];x.sub=3;drawStep(i);await sleep(g.jev==='skip'?700:1300);if(my!==runId)return;
   x.sub=4;drawStep(i);await sleep(600);if(my!==runId)return;
   if(g.v==='allow'){x.pill=['run','Executando'];x.bar=0;drawStep(i);await sleep(60);x.bar=100;drawStep(i);await sleep(1100);if(my!==runId)return}
-  x.res=s.result();s.onDone&&s.onDone();
+  x.res=s.result?s.result():'';s.onDone&&s.onDone();
   if(s.decision){x.pill=['you','Sua decisão'];x.sub=9;drawStep(i);const ans=await new Promise(r=>{root.onclickDecision=r});if(my!==runId)return;s.decision(ans);x.ans=ans;x.res=s.after(ans);x.pill=ans?['ok','Concluído']:['','Negado']}
   else x.pill=g.v==='blk'?['blk','Bloqueado']:g.v==='ret'?['you','Retido']:['ok','Concluído'];
   x.state='done';x.keep=true;x.sub=9;drawStep(i);await sleep(i===cfg.steps.length-1?0:1900)}
