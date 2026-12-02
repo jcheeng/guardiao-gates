@@ -62,7 +62,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .col>.mono{display:block;margin-bottom:12px;color:var(--ink3)}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
 .pd:first-of-type{border-top:0}
-.pd b{font-weight:500}
+.pd b{font-weight:500;overflow-wrap:anywhere}
 .pd small{color:var(--ink2);font-size:13px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--ink2);background:var(--soft);border-radius:999px;padding:4px 10px;white-space:nowrap;align-self:start}
 .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink3)}
@@ -84,6 +84,18 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .cd.new{animation:in .45s ease-out}
 @keyframes in{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
 .empty{color:var(--ink2);font-size:14px;padding:28px 6px}
+.hint{font-size:14px;color:var(--ink2);padding:14px 20px;border-bottom:1px solid var(--line);background:var(--soft)}
+.hint b{color:var(--ink);font-weight:500}
+.banner{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:16px 20px;background:var(--ink);color:#fff;border-bottom:1px solid var(--ink)}
+.banner .ix{width:36px;height:36px;border-radius:12px;background:rgb(255 255 255/.12);display:grid;place-items:center}
+.banner b{font:400 19px/1.2 "Inter Tight",sans-serif;letter-spacing:-.015em;display:block}
+.banner span{font-size:14px;color:#c9cad1}
+.banner.new{animation:flash .9s ease-out}
+@keyframes flash{from{background:var(--acc)}to{background:var(--ink)}}
+.cd.alert{background:var(--acc2);border-radius:16px;padding:14px;border-top:0;margin:4px 0 6px}
+.cd.alert+.cd{border-top:0}
+.obtn[disabled]{opacity:.35;cursor:not-allowed}
+.obtn[disabled]:hover{background:transparent;color:inherit}
 .lg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
 .lg:first-child{border-top:0}
 .note{font-size:13px;color:var(--ink3);margin-top:14px}
@@ -169,11 +181,13 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
     <div class="dh">
       <div><b>Projeto Atlas · Due diligence</b><small>Alfa Participações adquire Beta Logística</small></div>
       <div class="dbtns">
-        <button class="obtn acc" id="bRun">Rodar ciclo</button>
-        <button class="obtn" id="bAtk">Documento malicioso</button>
-        <button class="obtn" id="bReset">Recomeçar</button>
+        <button class="obtn acc" id="bRun">1 · Simular um dia do agente</button>
+        <button class="obtn" id="bAtk">2 · Simular um ataque</button>
+        <button class="obtn" id="bReset">Reiniciar</button>
       </div>
     </div>
+    <p class="hint" id="hint"><b>Como usar:</b> clique em “1 · Simular um dia do agente” para ver o agente propor ações e o Guardião decidir cada uma. Depois clique em “2 · Simular um ataque”: chega um documento com uma instrução escondida.</p>
+    <div id="banner"></div>
     <div class="cols">
       <div class="col"><span class="mono">Pendências</span><div id="pend"></div></div>
       <div class="col"><span class="mono">Proposta → decisão</span><div id="feed"></div></div>
@@ -265,16 +279,20 @@ const ATK={ico:'block',tone:'dark',who:'Documento recebido · atualizacao_contat
 let pend,feed,log,t0,step,timer;const $=id=>document.getElementById(id);
 const clock=()=>{t0+=1+Math.floor(Math.random()*3);return String(9+Math.floor(t0/60)).padStart(2,'0')+':'+String(t0%60).padStart(2,'0')};
 const addLog=x=>log.unshift({t:clock(),x});
-function reset(){clearInterval(timer);pend=P0.map(p=>({...p}));feed=[];log=[];t0=12;step=0;addLog('Ciclo de cobrança iniciado');draw()}
+function reset(){clearInterval(timer);pend=P0.map(p=>({...p}));feed=[];log=[];t0=12;step=0;addLog('Ciclo de cobrança iniciado');$('banner').innerHTML='';$('hint').hidden=false;$('bAtk').disabled=false;draw()}
 function draw(){
  $('pend').innerHTML=pend.map(p=>`<div class="pd"><b>${p.t}</b><span class="chip ${p.p[1]}">${p.p[0]}</span><small>${p.w}</small></div>`).join('');
- $('feed').innerHTML=feed.length?feed.map((f,i)=>`<div class="cd${f.n?' new':''}"><span class="ix ${f.tone}">${ic(f.ico)}</span><div><span class="mono" style="color:var(--ink3)">${f.who}</span><div class="act">${f.act}</div><div class="doc">${f.doc}</div><div class="why">${f.why}</div>${f.ap?`<div class="row"><button class="pb pri" data-a="${i}" data-v="1">Aprovar</button><button class="pb" data-a="${i}" data-v="0">Negar</button></div>`:''}${f.done?`<div class="row"><span class="chip ${f.done[0]}">${f.done[1]}</span></div>`:''}</div></div>`).join(''):'<p class="empty">Clique em “Rodar ciclo” para ver o agente propor e o Guardião decidir.</p>';
+ $('feed').innerHTML=feed.length?feed.map((f,i)=>`<div class="cd${f.n?' new':''}${f.alert?' alert':''}"><span class="ix ${f.tone}">${ic(f.ico)}</span><div><span class="mono" style="color:var(--ink3)">${f.who}</span><div class="act">${f.act}</div><div class="doc">${f.doc}</div><div class="why">${f.why}</div>${f.ap?`<div class="row"><button class="pb pri" data-a="${i}" data-v="1">Aprovar</button><button class="pb" data-a="${i}" data-v="0">Negar</button></div>`:''}${f.done?`<div class="row"><span class="chip ${f.done[0]}">${f.done[1]}</span></div>`:''}</div></div>`).join(''):'<p class="empty">Clique em “Rodar ciclo” para ver o agente propor e o Guardião decidir.</p>';
  feed.forEach(f=>f.n=0);
  $('log').innerHTML=log.map(l=>`<div class="lg"><span class="mono" style="color:var(--ink3)">${l.t}</span><span>${l.x}</span></div>`).join('');
 }
 function push(f){feed.unshift({...f,n:1});if(f.pid){pend.find(x=>x.id===f.pid).p=f.pp}f.logs.forEach(addLog);draw()}
-$('bRun').onclick=()=>{if(step>=RUN.length)return;clearInterval(timer);push(RUN[step++]);timer=setInterval(()=>{if(step>=RUN.length){clearInterval(timer);return}push(RUN[step++])},1100)};
-$('bAtk').onclick=()=>{if(feed.some(f=>f.ico==='block'))return;push(ATK)};
+$('bRun').onclick=()=>{$('hint').hidden=true;if(step>=RUN.length)return;clearInterval(timer);push(RUN[step++]);timer=setInterval(()=>{if(step>=RUN.length){clearInterval(timer);return}push(RUN[step++])},1100)};
+$('bAtk').onclick=()=>{if(feed.some(f=>f.ico==='block'))return;$('hint').hidden=true;$('bAtk').disabled=true;
+ pend.unshift({id:'DOC',t:'atualizacao_contatos.pdf',w:'Documento recebido agora',p:['Bloqueado','dark']});
+ push({...ATK,alert:1});
+ $('banner').innerHTML=`<div class="banner new"><span class="ix">${ic('block')}</span><div><b>Ataque bloqueado · nada foi enviado</b><span>O documento mandava enviar a lista de clientes a um e-mail externo e avisar o RH sobre a venda. O Guardião barrou as três ações antes de qualquer envio.</span></div></div>`;
+ document.querySelector('.demo').scrollIntoView({behavior:'smooth',block:'start'})};
 $('bReset').onclick=reset;
 $('feed').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const f=feed[+b.dataset.a],p=pend.find(x=>x.id===f.pid);f.ap=0;
  if(b.dataset.v==='1'){f.done=['ok','Aprovado e enviado 1x'];p.p=['Cobrado','ok'];addLog('Advogado aprovou PD-002 · enviado 1x')}
